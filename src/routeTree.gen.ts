@@ -55,6 +55,7 @@ import { Route as AuthenticatedSiswaProfilRouteImport } from './routes/_authenti
 import { Route as AuthenticatedSiswaRiwayatRouteImport } from './routes/_authenticated/siswa.riwayat'
 import { Route as AuthenticatedSiswaStatusRouteImport } from './routes/_authenticated/siswa.status'
 import { Route as AuthenticatedSiswaTugasRouteImport } from './routes/_authenticated/siswa.tugas'
+import { Route as ApiPublicExportStorageLinksRouteImport } from './routes/api/public/export-storage-links'
 import { Route as AuthenticatedSiswaProfilEditRouteImport } from './routes/_authenticated/siswa.profil_.edit'
 import { Route as ApiPublicHooksSyncSheetsRouteImport } from './routes/api/public/hooks/sync-sheets'
 import { Route as ApiPublicCalendarTokenIcsRouteImport } from './routes/api/public/calendar.$token.ics'
@@ -307,6 +308,12 @@ const AuthenticatedSiswaTugasRoute = AuthenticatedSiswaTugasRouteImport.update({
   path: '/siswa/tugas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicExportStorageLinksRoute =
+  ApiPublicExportStorageLinksRouteImport.update({
+    id: '/api/public/export-storage-links',
+    path: '/api/public/export-storage-links',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedSiswaProfilEditRoute =
   AuthenticatedSiswaProfilEditRouteImport.update({
     id: '/siswa/profil_/edit',
@@ -378,6 +385,7 @@ export interface FileRoutesByFullPath {
   '/siswa/riwayat': typeof AuthenticatedSiswaRiwayatRoute
   '/siswa/status': typeof AuthenticatedSiswaStatusRoute
   '/siswa/tugas': typeof AuthenticatedSiswaTugasRoute
+  '/api/public/export-storage-links': typeof ApiPublicExportStorageLinksRoute
   '/siswa/profil/edit': typeof AuthenticatedSiswaProfilEditRoute
   '/api/public/hooks/sync-sheets': typeof ApiPublicHooksSyncSheetsRoute
   '/api/public/calendar/$token/ics': typeof ApiPublicCalendarTokenIcsRoute
@@ -429,6 +437,7 @@ export interface FileRoutesByTo {
   '/siswa/riwayat': typeof AuthenticatedSiswaRiwayatRoute
   '/siswa/status': typeof AuthenticatedSiswaStatusRoute
   '/siswa/tugas': typeof AuthenticatedSiswaTugasRoute
+  '/api/public/export-storage-links': typeof ApiPublicExportStorageLinksRoute
   '/siswa/profil/edit': typeof AuthenticatedSiswaProfilEditRoute
   '/api/public/hooks/sync-sheets': typeof ApiPublicHooksSyncSheetsRoute
   '/api/public/calendar/$token/ics': typeof ApiPublicCalendarTokenIcsRoute
@@ -482,6 +491,7 @@ export interface FileRoutesById {
   '/_authenticated/siswa/riwayat': typeof AuthenticatedSiswaRiwayatRoute
   '/_authenticated/siswa/status': typeof AuthenticatedSiswaStatusRoute
   '/_authenticated/siswa/tugas': typeof AuthenticatedSiswaTugasRoute
+  '/api/public/export-storage-links': typeof ApiPublicExportStorageLinksRoute
   '/_authenticated/siswa/profil_/edit': typeof AuthenticatedSiswaProfilEditRoute
   '/api/public/hooks/sync-sheets': typeof ApiPublicHooksSyncSheetsRoute
   '/api/public/calendar/$token/ics': typeof ApiPublicCalendarTokenIcsRoute
@@ -535,6 +545,7 @@ export interface FileRouteTypes {
     | '/siswa/riwayat'
     | '/siswa/status'
     | '/siswa/tugas'
+    | '/api/public/export-storage-links'
     | '/siswa/profil/edit'
     | '/api/public/hooks/sync-sheets'
     | '/api/public/calendar/$token/ics'
@@ -586,6 +597,7 @@ export interface FileRouteTypes {
     | '/siswa/riwayat'
     | '/siswa/status'
     | '/siswa/tugas'
+    | '/api/public/export-storage-links'
     | '/siswa/profil/edit'
     | '/api/public/hooks/sync-sheets'
     | '/api/public/calendar/$token/ics'
@@ -638,6 +650,7 @@ export interface FileRouteTypes {
     | '/_authenticated/siswa/riwayat'
     | '/_authenticated/siswa/status'
     | '/_authenticated/siswa/tugas'
+    | '/api/public/export-storage-links'
     | '/_authenticated/siswa/profil_/edit'
     | '/api/public/hooks/sync-sheets'
     | '/api/public/calendar/$token/ics'
@@ -656,6 +669,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UndanganRoute: typeof UndanganRoute
   VerifyRoleRoute: typeof VerifyRoleRoute
+  ApiPublicExportStorageLinksRoute: typeof ApiPublicExportStorageLinksRoute
   ApiPublicHooksSyncSheetsRoute: typeof ApiPublicHooksSyncSheetsRoute
   ApiPublicCalendarTokenIcsRoute: typeof ApiPublicCalendarTokenIcsRoute
   ApiPublicGoogleCalendarCallbackRoute: typeof ApiPublicGoogleCalendarCallbackRoute
@@ -985,6 +999,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSiswaTugasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/export-storage-links': {
+      id: '/api/public/export-storage-links'
+      path: '/api/public/export-storage-links'
+      fullPath: '/api/public/export-storage-links'
+      preLoaderRoute: typeof ApiPublicExportStorageLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/siswa/profil_/edit': {
       id: '/_authenticated/siswa/profil_/edit'
       path: '/siswa/profil/edit'
@@ -1109,6 +1130,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   UndanganRoute: UndanganRoute,
   VerifyRoleRoute: VerifyRoleRoute,
+  ApiPublicExportStorageLinksRoute: ApiPublicExportStorageLinksRoute,
   ApiPublicHooksSyncSheetsRoute: ApiPublicHooksSyncSheetsRoute,
   ApiPublicCalendarTokenIcsRoute: ApiPublicCalendarTokenIcsRoute,
   ApiPublicGoogleCalendarCallbackRoute: ApiPublicGoogleCalendarCallbackRoute,
