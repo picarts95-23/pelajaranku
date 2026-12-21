@@ -201,7 +201,7 @@ TEACHER_ACCESS_CODE="${teacherCode.trim()}"
         </div>
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl border-2 border-border bg-card p-6 shadow-magic sm:p-8">
+          className="rounded-3xl border-2 border-border bg-card p-4 shadow-magic sm:p-8">
           <div className="flex items-start gap-3">
             <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-magic shadow-magic">
               <Rocket className="size-6 text-primary-foreground" />
@@ -216,7 +216,7 @@ TEACHER_ACCESS_CODE="${teacherCode.trim()}"
           </div>
 
           {/* Stepper */}
-          <ol className="mt-6 grid grid-cols-4 gap-2 text-xs">
+          <ol className="mt-6 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
             {["URL & Anon", "Service Key", "Admin & Guru", "Selesai"].map((label, i) => {
               const n = i + 1;
               const active = step === n;
@@ -228,7 +228,7 @@ TEACHER_ACCESS_CODE="${teacherCode.trim()}"
                     : "border-border bg-muted text-muted-foreground"
                 }`}>
                   <div className="text-[10px] uppercase tracking-wider">Langkah {n}</div>
-                  <div className="mt-0.5 truncate">{label}</div>
+                  <div className="mt-0.5 leading-tight">{label}</div>
                 </li>
               );
             })}

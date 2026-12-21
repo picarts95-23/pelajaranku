@@ -4,6 +4,7 @@ import { Sparkles, Swords, Trophy, BookOpen, ScrollText, Compass } from "lucide-
 import { Button } from "@/components/ui/button";
 import { LangToggle } from "@/components/lang-toggle";
 import { useLang } from "@/lib/i18n";
+import { ExpandableText } from "@/components/expandable-text";
 
 const heroImg = "/assets/hero-siswi-garden.jpg";
 const bgCourtyard = "/assets/bg-islamic-courtyard.jpg";
@@ -56,7 +57,7 @@ function Landing() {
           <div className="grid size-8 shrink-0 place-items-center rounded-2xl bg-gradient-magic shadow-magic sm:size-10">
             <Compass className="size-5 text-primary-foreground" />
           </div>
-          <span className="whitespace-nowrap font-display text-base font-bold sm:text-xl"><span className="text-gradient-magic">Pelajaranku</span></span>
+          <span className="hidden whitespace-nowrap font-display text-base font-bold min-[360px]:inline sm:text-xl"><span className="text-gradient-magic">Pelajaranku</span></span>
         </Link>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <LangToggle />
@@ -67,7 +68,7 @@ function Landing() {
       </header>
 
       {/* Hero */}
-      <section className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-16 pt-6 md:grid-cols-2 md:pb-24 md:pt-12">
+      <section className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-14 pt-6 sm:px-6 sm:gap-10 sm:pb-16 md:grid-cols-2 md:pb-24 md:pt-12">
         <div className="absolute -left-20 top-20 -z-10 size-72 rounded-full bg-accent/30 blur-3xl" />
         <div className="absolute -right-10 top-40 -z-10 size-80 rounded-full bg-primary/25 blur-3xl" />
 
@@ -79,19 +80,19 @@ function Landing() {
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-accent/30 bg-card px-4 py-1.5 text-xs font-semibold text-accent shadow-soft">
             <Sparkles className="size-3.5" /> {t("tagline")}
           </span>
-          <h1 className="mt-5 font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
+          <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight min-[380px]:text-5xl md:text-6xl lg:text-7xl">
             <span className="text-gradient-hero">{t("heroTitle")}</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">{t("heroSub")}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link to="/auth" search={{ mode: "signup", role: "siswa" }}>
+            <Link to="/auth" search={{ mode: "signup", role: "siswa" }} className="w-full sm:w-auto">
               <Button variant="hero" size="xl" className="w-full sm:w-auto">
                 <Sparkles className="size-5" />
                 {t("startQuest")}
               </Button>
             </Link>
-            <Link to="/auth" search={{ mode: "login" }}>
+            <Link to="/auth" search={{ mode: "login" }} className="w-full sm:w-auto">
               <Button variant="outline" size="xl" className="w-full sm:w-auto">
                 {t("enterGuild")}
               </Button>
@@ -125,7 +126,7 @@ function Landing() {
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -left-4 top-8 rounded-2xl border-2 border-white bg-card px-4 py-2.5 shadow-card-rpg"
+            className="absolute left-2 top-4 rounded-2xl border-2 border-white bg-card px-3 py-2 shadow-card-rpg sm:-left-4 sm:top-8 sm:px-4 sm:py-2.5"
           >
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{t("level")}</div>
             <div className="font-display text-2xl font-bold text-gradient-magic">12</div>
@@ -133,7 +134,7 @@ function Landing() {
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="absolute -right-3 bottom-12 flex items-center gap-2 rounded-2xl border-2 border-white bg-card px-4 py-2.5 shadow-card-rpg"
+            className="absolute right-2 bottom-4 flex items-center gap-2 rounded-2xl border-2 border-white bg-card px-3 py-2 shadow-card-rpg sm:-right-3 sm:bottom-12 sm:px-4 sm:py-2.5"
           >
             <div className="grid size-8 place-items-center rounded-full bg-coin">
               <span className="font-display text-sm font-bold">¢</span>
@@ -217,7 +218,7 @@ function Landing() {
                 <f.icon className="size-7" />
               </div>
               <h3 className="font-display text-xl font-bold">{t(f.key1 as never)}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{t(f.key2 as never)}</p>
+              <ExpandableText className="mt-2 text-sm text-muted-foreground">{t(f.key2 as never)}</ExpandableText>
             </motion.div>
           ))}
         </div>
@@ -263,9 +264,9 @@ function RoleCard({
         {title.charAt(0)}
       </div>
       <h3 className="mt-4 font-display text-2xl font-bold">{title}</h3>
-      <p className="mt-2 text-sm text-muted-foreground">{desc[lang]}</p>
-      <Link to="/auth" search={search as never} className="mt-5 inline-block">
-        <Button variant={variant} size="lg">{cta}</Button>
+      <ExpandableText className="mt-2 text-sm text-muted-foreground" lines={3}>{desc[lang]}</ExpandableText>
+      <Link to="/auth" search={search as never} className="mt-5 block sm:inline-block">
+        <Button variant={variant} size="lg" className="w-full sm:w-auto">{cta}</Button>
       </Link>
     </motion.div>
   );

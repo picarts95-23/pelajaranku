@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { ArrowRight, Award, BookOpen, BookOpenCheck, CalendarDays, ClipboardList, Coins, Flame, GraduationCap, Heart, Megaphone, MessageCircle, ScrollText, Sparkles, Star, Sword, Trophy, UserCircle2 } from "lucide-react";
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType } from "react";
 import { DashboardShell, StatCard } from "@/components/dashboard-shell";
 import { RekapNilaiSiswa } from "@/components/rekap-nilai-siswa";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { resolveAvatar } from "@/lib/character-roster";
 import { format } from "date-fns";
 import { isActiveStudentWork } from "@/lib/student-work";
+import { ExpandableText } from "@/components/expandable-text";
 
 export const Route = createFileRoute("/_authenticated/dashboard/siswa")({
   head: () => ({ meta: [{ title: "Dashboard Siswa · Pelajaranku" },
@@ -97,8 +98,8 @@ function SiswaDashboard() {
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/siswa/tugas"><Button size="sm" variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20">{t("navMyQuests")}</Button></Link>
-              <Link to="/siswa/kelas"><Button size="sm" variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20">{t("myClasses")}</Button></Link>
+              <Link to="/siswa/tugas" className="w-full sm:w-auto"><Button size="sm" variant="outline" className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 sm:w-auto">{t("navMyQuests")}</Button></Link>
+              <Link to="/siswa/kelas" className="w-full sm:w-auto"><Button size="sm" variant="outline" className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 sm:w-auto">{t("myClasses")}</Button></Link>
             </div>
           </div>
           <motion.div
@@ -129,7 +130,7 @@ function SiswaDashboard() {
       </section>
 
       <section className="mt-6 grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg">
+        <div className="lg:col-span-2 rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-xl font-bold flex items-center gap-2"><ScrollText className="size-5 text-accent" /> {t("myQuests")}</h2>
             <Link to="/siswa/tugas"><Button size="sm" variant="ghost">{lang === "id" ? "Lihat semua" : "View all"} →</Button></Link>
@@ -151,7 +152,7 @@ function SiswaDashboard() {
           )}
         </div>
 
-        <div className="rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg">
+        <div className="rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
           <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><Trophy className="size-5 text-coin" /> {t("leaderboard")}</h2>
           {leaderboardError ? <div role="alert" className="py-8 text-center text-sm text-destructive"><p>{lang === "id" ? "Peringkat gagal dimuat." : "Could not load ranking."}</p><Button variant="outline" className="mt-3" onClick={() => void retryLeaderboard()}>{lang === "id" ? "Coba lagi" : "Try again"}</Button></div> : leaderboardPending ? <div role="status" className="py-8 text-center text-sm text-muted-foreground">{lang === "id" ? "Memuat peringkat…" : "Loading ranking…"}</div> : leaderboard.length === 0 ? <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div> : (
             <ul className="space-y-2">
@@ -220,16 +221,19 @@ function FeatureCard({
 }: {
   to?: string; href?: string; icon: ComponentType<{ className?: string }>; title: string; desc: string; tint: string;
 }) {
-  const inner: ReactNode = (
-    <div className="group relative h-full overflow-hidden rounded-2xl border-2 border-border bg-card p-5 shadow-card-rpg transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-magic">
-      <div className={`mb-3 grid size-12 place-items-center rounded-xl shadow-soft ${tint}`}>
-        <Icon className="size-6" />
+  const titleClass = "rounded-md font-display text-base font-bold leading-snug hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-lg";
+  return (
+    <article className="group relative h-full overflow-hidden rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-magic sm:p-5">
+      <div className="flex items-start gap-3 sm:block">
+        <div className={`grid size-11 shrink-0 place-items-center rounded-xl shadow-soft sm:mb-3 sm:size-12 ${tint}`}>
+          <Icon className="size-6" />
+        </div>
+        <div className="min-w-0 flex-1 pr-4">
+          <h3>{to ? <Link to={to} className={titleClass}>{title}</Link> : <a href={href} className={titleClass}>{title}</a>}</h3>
+          <ExpandableText className="mt-1 text-sm text-muted-foreground">{desc}</ExpandableText>
+        </div>
       </div>
-      <div className="font-display text-lg font-bold">{title}</div>
-      <div className="mt-1 text-sm text-muted-foreground">{desc}</div>
-      <ArrowRight className="absolute right-4 top-5 size-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
-    </div>
+      <ArrowRight aria-hidden="true" className="absolute right-4 top-5 size-4 text-muted-foreground opacity-70 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+    </article>
   );
-  if (to) return <Link to={to} className="block h-full">{inner}</Link>;
-  return <a href={href} className="block h-full">{inner}</a>;
 }

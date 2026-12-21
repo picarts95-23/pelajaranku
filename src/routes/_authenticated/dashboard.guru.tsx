@@ -10,6 +10,7 @@ import { useLang } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveAvatar } from "@/lib/character-roster";
 import { SheetBackupCard } from "@/components/sheet-backup-card";
+import { ExpandableText } from "@/components/expandable-text";
 import { format } from "date-fns";
 
 export const Route = createFileRoute("/_authenticated/dashboard/guru")({
@@ -162,14 +163,14 @@ function GuruDashboard() {
     <DashboardShell accent="guru">
       <motion.section
         initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-        className="relative overflow-hidden rounded-3xl border-2 border-border bg-gradient-magic p-6 text-primary-foreground shadow-magic sm:p-8"
+        className="relative overflow-hidden rounded-3xl border-2 border-border bg-gradient-magic p-4 text-primary-foreground shadow-magic sm:p-8"
       >
         <div className="absolute -right-10 -top-10 size-48 rounded-full bg-white/20 blur-3xl" />
         <div className="absolute -left-10 -bottom-10 size-56 rounded-full bg-guru/40 blur-3xl" />
         <div className="relative grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
           <div>
             <div className="text-sm font-display font-semibold uppercase tracking-wider opacity-80">{t("dashboard")} · {t("guru")}</div>
-            <h1 className="mt-1 font-display text-3xl font-bold sm:text-4xl">
+            <h1 className="mt-1 font-display text-2xl font-bold leading-tight sm:text-4xl">
               {lang === "id"
                 ? `Selamat datang kembali, ${profile?.full_name ?? "Bapak/Ibu Guru"} 🌟`
                 : `Welcome back, ${profile?.full_name ?? "Teacher"} 🌟`}
@@ -180,8 +181,8 @@ function GuruDashboard() {
                 : `Subject: ${profile?.subject ?? "—"} · May your teaching today be blessed.`}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/guru/kelas"><Button variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20">{t("navClasses")}</Button></Link>
-              <Link to="/guru/tugas"><Button variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20">{t("navAssignments")}</Button></Link>
+              <Link to="/guru/kelas" className="w-full sm:w-auto"><Button variant="outline" className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 sm:w-auto">{t("navClasses")}</Button></Link>
+              <Link to="/guru/tugas" className="w-full sm:w-auto"><Button variant="outline" className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 sm:w-auto">{t("navAssignments")}</Button></Link>
             </div>
           </div>
           <motion.div
@@ -216,7 +217,7 @@ function GuruDashboard() {
 
 
       {recentSubs.length > 0 && (
-        <section className="mt-6 rounded-3xl border-2 border-guru/40 bg-guru/5 p-5 shadow-card-rpg">
+        <section className="mt-6 rounded-3xl border-2 border-guru/40 bg-guru/5 p-4 shadow-card-rpg sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-lg font-bold flex items-center gap-2">
               <ClipboardCheck className="size-5 text-guru" /> {lang === "id" ? "Pengumpulan Baru Siswa" : "New Student Submissions"}
@@ -238,7 +239,7 @@ function GuruDashboard() {
         </section>
       )}
 
-      <section className="mt-6 rounded-3xl border-2 border-destructive/40 bg-destructive/5 p-5 shadow-card-rpg">
+      <section className="mt-6 rounded-3xl border-2 border-destructive/40 bg-destructive/5 p-4 shadow-card-rpg sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-lg font-bold flex items-center gap-2">
             <AlertTriangle className="size-5 text-destructive" />
@@ -254,7 +255,7 @@ function GuruDashboard() {
               : "No students have missed a deadline."}
           </p>
         ) : (
-          <div className="max-h-[360px] overflow-auto rounded-2xl border-2 border-border bg-card">
+          <div className="app-table-scroll max-h-[360px] overflow-auto rounded-2xl border-2 border-border bg-card" tabIndex={0} role="region" aria-label={lang === "id" ? "Tabel siswa yang belum mengerjakan; geser untuk semua kolom" : "Missed assignments table; scroll for all columns"}>
             <table className="w-full min-w-[640px] text-sm">
               <thead className="sticky top-0 bg-muted/80 text-left text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
@@ -292,7 +293,7 @@ function GuruDashboard() {
             {lang === "id" ? "Geser untuk lihat semua fitur" : "Scroll to see all tools"}
           </span>
         </div>
-        <div className="max-h-[440px] overflow-y-auto rounded-3xl border-2 border-border bg-muted/20 p-3 shadow-inner">
+          <div className="rounded-3xl border-2 border-border bg-muted/20 p-2 shadow-inner sm:max-h-[440px] sm:overflow-y-auto sm:p-3">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <FeatureCard
               to="/guru/kelas"
@@ -391,12 +392,12 @@ function GuruDashboard() {
       </section>
 
       <section className="mt-6 grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg">
+        <div className="lg:col-span-2 rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
           <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><BookOpen className="size-5 text-guru" /> {t("assignments")}</h2>
           {recentAssignments.length === 0 ? (
             <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border-2 border-border">
+            <div className="app-table-scroll overflow-x-auto rounded-2xl border-2 border-border" tabIndex={0} role="region" aria-label={lang === "id" ? "Tabel tugas terbaru; geser untuk semua kolom" : "Recent assignments table; scroll for all columns"}>
               <table className="w-full min-w-[520px] text-sm">
                 <thead className="bg-muted/60 text-left text-xs uppercase tracking-wider text-muted-foreground">
                   <tr><th className="px-4 py-3">{lang === "id" ? "Judul" : "Title"}</th><th className="px-4 py-3">{lang === "id" ? "Kelas" : "Class"}</th><th className="px-4 py-3">{lang === "id" ? "Deadline" : "Due"}</th><th className="px-4 py-3 text-right">{t("submissions")}</th></tr>
@@ -416,7 +417,7 @@ function GuruDashboard() {
           )}
         </div>
 
-        <div className="rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg">
+        <div className="rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
           <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><GraduationCap className="size-5 text-accent" /> {lang === "id" ? "Murid Terbaik per Kelas" : "Top Students per Class"}</h2>
           {topByClass.length === 0 ? <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div> : (
             <div className="max-h-[420px] space-y-4 overflow-y-auto pr-1">
@@ -455,20 +456,19 @@ function FeatureCard({
   to: string; icon: React.ReactNode; title: string; desc: string; tint: string;
 }) {
   return (
-    <Link
-      to={to}
-      className="group relative overflow-hidden rounded-2xl border-2 border-border bg-card p-5 shadow-card-rpg transition-all hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-magic"
-    >
+    <article className="group relative overflow-hidden rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg transition-all hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-magic sm:p-5">
       <div className="flex items-start gap-3">
-        <div className={`grid size-11 place-items-center rounded-xl text-white shadow-soft ${tint}`}>
+        <div className={`grid size-11 shrink-0 place-items-center rounded-xl text-white shadow-soft ${tint}`}>
           {icon}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="font-display text-base font-bold">{title}</div>
-          <p className="mt-1 text-xs text-muted-foreground">{desc}</p>
+          <h3 className="font-display text-base font-bold leading-snug">
+            <Link to={to} className="rounded-md hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{title}</Link>
+          </h3>
+          <ExpandableText className="mt-1 text-xs text-muted-foreground">{desc}</ExpandableText>
         </div>
-        <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground" />
+        <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground" />
       </div>
-    </Link>
+    </article>
   );
 }

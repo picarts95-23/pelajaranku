@@ -31,6 +31,7 @@ import { AdminOnboarding } from "@/components/admin-onboarding";
 import { TeacherInvitesPanel } from "@/components/teacher-invites-panel";
 import { StoragePanel } from "@/components/storage-panel";
 import { TeacherSignupSettings } from "@/components/teacher-signup-settings";
+import { ExpandableText } from "@/components/expandable-text";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -189,8 +190,8 @@ function AdminPage() {
   return (
     <div className="min-h-screen bg-muted/30">
       <header className="border-b-2 border-border bg-card">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-4">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
+          <div className="flex min-w-0 items-center gap-3">
             <div className="grid size-11 place-items-center rounded-2xl bg-gradient-magic shadow-magic">
               <ShieldCheck className="size-6 text-primary-foreground" />
             </div>
@@ -199,7 +200,7 @@ function AdminPage() {
               <div className="text-xs text-muted-foreground">Kelola akun pengguna</div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex w-full items-center justify-between gap-2 border-t border-border pt-3 sm:w-auto sm:justify-end sm:border-t-0 sm:pt-0">
             <LangToggle />
             <Button variant="outline" size="sm" onClick={() => signOut().then(() => navigate({ to: "/auth", replace: true }))}>
               <LogOut className="size-4" /> Keluar
@@ -208,25 +209,23 @@ function AdminPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-5 px-5 py-6">
+      <main className="mx-auto max-w-5xl space-y-5 px-4 py-5 sm:px-5 sm:py-6">
         <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl border-2 border-border bg-card p-5 shadow-card-rpg">
+          className="rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-5">
           <div className="flex flex-wrap items-start gap-4">
             <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-magic shadow-magic">
               <Database className="size-6 text-primary-foreground" />
             </div>
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-lg font-bold leading-tight">Paket setup untuk pembeli</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                <strong>Unduh Paket Setup Lengkap</strong> untuk mendapatkan satu file ZIP berisi:
-                panduan pembeli, panduan self-hosting, file SQL skema, template <code className="rounded bg-muted px-1 py-0.5 text-xs">.env</code>,
-                langkah aktivasi lisensi, dan ringkasan 6 langkah. Pembeli tinggal ekstrak dan ikuti — tanpa perlu bertanya.
-              </p>
+              <ExpandableText className="mt-1 text-sm text-muted-foreground" lines={3}>
+                {"Unduh Paket Setup Lengkap untuk mendapatkan satu file ZIP berisi panduan pembeli, panduan self-hosting, file SQL skema, template .env, langkah aktivasi lisensi, dan ringkasan 6 langkah. Pembeli tinggal ekstrak dan ikuti — tanpa perlu bertanya."}
+              </ExpandableText>
               <p className="mt-1 text-xs text-muted-foreground">
                 Ingin file mentah SQL saja? Gunakan tombol <em>Unduh skema (.sql)</em>.
               </p>
             </div>
-            <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+            <div className="grid w-full gap-2 sm:flex sm:w-auto sm:shrink-0">
               <Button variant="outline" onClick={downloadSchema} disabled={exporting || packing}>
                 {exporting ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
                 Skema (.sql)
@@ -247,7 +246,7 @@ function AdminPage() {
         <StoragePanel />
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl border-2 border-border bg-card p-5 shadow-card-rpg">
+          className="rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-5">
           <div className="flex flex-wrap items-center gap-2">
             {([
               ["all", `Aktif (${counts.all})`],
@@ -290,18 +289,18 @@ function AdminPage() {
                 <img src={u.avatar_url ?? "/favicon.ico"} alt="" width={40} height={40}
                   className="size-10 shrink-0 rounded-xl border border-border object-cover" />
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="truncate font-display font-semibold">{u.full_name ?? "(tanpa nama)"}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="min-w-0 font-display font-semibold leading-snug">{u.full_name ?? "(tanpa nama)"}</span>
                     <Badge variant={u.role === "admin" ? "default" : "secondary"} className="shrink-0">
                       {roleLabel[u.role ?? ""] ?? "—"}
                     </Badge>
                     {u.archived_at && <Badge variant="outline" className="shrink-0">Arsip</Badge>}
                   </div>
-                  <div className="truncate text-xs text-muted-foreground">
+                  <div className="break-words text-xs leading-relaxed text-muted-foreground">
                     {u.email ?? "—"}{u.class_name ? ` · ${u.class_name}` : ""}{u.subject ? ` · ${u.subject}` : ""}
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="grid w-full grid-cols-3 items-center gap-2 sm:flex sm:w-auto sm:shrink-0">
                   <Button variant="secondary" size="sm" disabled={passwordMut.isPending || deleteMut.isPending || archiveMut.isPending}
                     onClick={() => { setPwUser(u); setNewPw(""); setShowPw(true); }}>
                     <KeyRound className="size-4" /> Password
