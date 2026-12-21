@@ -94,7 +94,7 @@ export function IosInstallPrompt() {
           style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}
           aria-label="Panduan pasang di iPhone"
         >
-          <Home className="h-3.5 w-3.5 text-primary" />
+          <Home className="h-3.5 w-3.5 text-primary-ink" />
           Pasang di iPhone
           <span
             role="button"
@@ -112,7 +112,7 @@ export function IosInstallPrompt() {
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Home className="h-5 w-5 text-primary" />
+              <Home className="h-5 w-5 text-primary-ink" />
               Pasang Pelajaranku di iPhone
             </DialogTitle>
             <DialogDescription>
@@ -124,7 +124,7 @@ export function IosInstallPrompt() {
           {safari ? (
             <ol className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold">1</span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-ink font-semibold">1</span>
                 <span className="flex-1">
                   Ketuk tombol <b>Bagikan</b>{" "}
                   <Share className="inline h-4 w-4 align-text-bottom" /> di bilah bawah Safari
@@ -132,7 +132,7 @@ export function IosInstallPrompt() {
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold">2</span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-ink font-semibold">2</span>
                 <span className="flex-1">
                   Gulir ke bawah lalu pilih{" "}
                   <b>Tambahkan ke Layar Utama</b>{" "}
@@ -140,13 +140,13 @@ export function IosInstallPrompt() {
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold">3</span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-ink font-semibold">3</span>
                 <span className="flex-1">
                   Ketuk <b>Tambah</b> di pojok kanan atas. Ikon <b>Pelajaranku</b> akan muncul di Layar Utama.
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold">4</span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-ink font-semibold">4</span>
                 <span className="flex-1">
                   Buka Pelajaranku dari ikon tersebut — kini tampil layar penuh dan siap
                   dipakai walau tanpa internet.
@@ -155,7 +155,7 @@ export function IosInstallPrompt() {
             </ol>
           ) : (
             <div className="space-y-3 text-sm">
-              <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-amber-900">
+              <p className="rounded-md border border-theme-amber-300 bg-theme-amber-50 p-3 text-theme-amber-900">
                 Di iPhone/iPad, fitur <b>Tambahkan ke Layar Utama</b> hanya tersedia lewat{" "}
                 <b>Safari</b>. Silakan buka Pelajaranku di Safari terlebih dahulu.
               </p>

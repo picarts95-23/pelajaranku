@@ -76,20 +76,20 @@ function SiswaProfil() {
         initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
         className="relative overflow-hidden rounded-3xl border-2 border-border bg-gradient-hero p-6 text-primary-foreground shadow-magic sm:p-8"
       >
-        <div className="absolute -right-10 -top-10 size-48 rounded-full bg-white/20 blur-3xl" />
+        <div className="absolute -right-10 -top-10 size-48 rounded-full bg-card/20 blur-3xl" />
         <div className="absolute -left-10 -bottom-10 size-56 rounded-full bg-accent/40 blur-3xl" />
         <div className="relative grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }}
             className="relative justify-self-center"
           >
-            <div className="absolute inset-0 -z-10 rounded-full bg-white/30 blur-2xl" />
+            <div className="absolute inset-0 -z-10 rounded-full bg-card/30 blur-2xl" />
             <img
               src={avatar}
               alt={lang === "id" ? "Avatar siswi faceless berjilbab panjang" : "Faceless muslimah student avatar with long hijab"}
               width={208}
               height={208}
-              className="size-44 sm:size-52 rounded-3xl object-contain bg-white/20 ring-4 ring-white/40 drop-shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
+              className="size-44 sm:size-52 rounded-3xl object-contain bg-card/20 ring-4 ring-card/40 drop-shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
             />
           </motion.div>
           <div>
@@ -99,11 +99,11 @@ function SiswaProfil() {
             <h1 className="mt-1 font-display text-3xl font-bold sm:text-4xl">{profile?.full_name ?? "Siswi"} ✨</h1>
             {p?.username && <div className="mt-1 font-display text-sm opacity-90">@{p.username}</div>}
             <div className="mt-3 flex flex-wrap gap-2 text-sm">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 backdrop-blur">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-card/15 px-3 py-1 backdrop-blur">
                 <GraduationCap className="size-4" /> {lang === "id" ? "Kelas" : "Class"} {profile?.class_name ?? "—"}
               </span>
               {profile?.school_id_number && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 backdrop-blur">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-card/15 px-3 py-1 backdrop-blur">
                   <IdCard className="size-4" /> NIS {profile.school_id_number}
                 </span>
               )}
@@ -111,7 +111,7 @@ function SiswaProfil() {
                 <Star className="size-4" /> Level {level}
               </span>
               {character && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 backdrop-blur">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-card/15 px-3 py-1 backdrop-blur">
                   <Sparkles className="size-4" /> {character.name} · {character.archetype}
                 </span>
               )}
@@ -126,7 +126,7 @@ function SiswaProfil() {
                 <span className="font-display font-semibold">{lang === "id" ? "Menuju Level" : "To Level"} {level + 1}</span>
                 <span className="opacity-90">{xpInLevel} / 100 XP</span>
               </div>
-              <div className="h-3 overflow-hidden rounded-full bg-white/25">
+              <div className="h-3 overflow-hidden rounded-full bg-card/25">
                 <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 1.1, ease: "easeOut" }} className="h-full rounded-full bg-xp shadow-glow" />
               </div>
             </div>
@@ -143,7 +143,7 @@ function SiswaProfil() {
 
       <section className="mt-6 rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg">
         <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2">
-          <User2 className="size-5 text-accent" /> {lang === "id" ? "Biodata" : "Biodata"}
+          <User2 className="size-5 text-accent-ink" /> {lang === "id" ? "Biodata" : "Biodata"}
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <BioItem icon={<User2 className="size-4" />} label={lang === "id" ? "Nama Akun" : "Username"} value={p?.username ? `@${p.username}` : null} lang={lang} />
@@ -165,7 +165,7 @@ function SiswaProfil() {
       <section className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg">
           <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2">
-            <Sparkles className="size-5 text-accent" /> {lang === "id" ? "Progress Belajar" : "Learning Progress"}
+            <Sparkles className="size-5 text-accent-ink" /> {lang === "id" ? "Progress Belajar" : "Learning Progress"}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <ProgressRow
@@ -193,7 +193,7 @@ function SiswaProfil() {
 
         <div className="rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg">
           <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2">
-            <Award className="size-5 text-coin" /> {lang === "id" ? "Badge Diraih" : "Earned Badges"}
+            <Award className="size-5 text-coin-ink" /> {lang === "id" ? "Badge Diraih" : "Earned Badges"}
           </h2>
           {(stats?.badges ?? []).length === 0 ? (
             <div className="text-center py-8 text-sm text-muted-foreground">
@@ -236,7 +236,7 @@ function ProgressRow({ label, value, max }: { label: string; value: number; max:
 function BioItem({ icon, label, value, lang }: { icon: ReactNode; label: string; value?: string | null; lang: string }) {
   return (
     <div className="flex items-start gap-3 rounded-2xl border-2 border-border bg-muted/30 p-3">
-      <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-magic text-white">{icon}</div>
+      <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-magic text-on-color">{icon}</div>
       <div className="min-w-0">
         <div className="font-display text-xs font-bold uppercase tracking-wide text-muted-foreground">{label}</div>
         <div className="truncate font-display font-semibold">{value || (lang === "id" ? "Belum diisi" : "Not set")}</div>

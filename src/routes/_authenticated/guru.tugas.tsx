@@ -370,7 +370,7 @@ function GuruTugasPage() {
                       </Label>
                       {form.options.map((opt, i) => (
                         <div key={i} className="flex items-center gap-2">
-                          <span className="font-display text-sm font-bold text-guru">{String.fromCharCode(65 + i)}.</span>
+                          <span className="font-display text-sm font-bold text-guru-ink">{String.fromCharCode(65 + i)}.</span>
                           <Input value={opt} onChange={(e) => { const o = [...form.options]; o[i] = e.target.value; setForm({ ...form, options: o }); }} placeholder={lang === "id" ? `Pilihan ${i + 1}` : `Option ${i + 1}`} />
                           {form.options.length > 2 && (
                             <Button type="button" size="icon" variant="ghost" className="size-8 shrink-0" onClick={() => setForm({ ...form, options: form.options.filter((_, idx) => idx !== i) })}><X className="size-4 text-destructive" /></Button>
@@ -412,7 +412,7 @@ function GuruTugasPage() {
 
                   {/* Answer key — hidden from students */}
                   <div>
-                    <Label className="flex items-center gap-1.5"><KeyRound className="size-3.5 text-guru" /> {lang === "id" ? "Kunci Jawaban (rahasia)" : "Answer Key (secret)"}</Label>
+                    <Label className="flex items-center gap-1.5"><KeyRound className="size-3.5 text-guru-ink" /> {lang === "id" ? "Kunci Jawaban (rahasia)" : "Answer Key (secret)"}</Label>
                     {form.answer_format === "multiple_choice" ? (
                       <Select value={form.answer_key} onValueChange={(v) => setForm({ ...form, answer_key: v })}>
                         <SelectTrigger><SelectValue placeholder={lang === "id" ? "Pilih jawaban benar" : "Select correct answer"} /></SelectTrigger>
@@ -432,7 +432,7 @@ function GuruTugasPage() {
                               onClick={() => { const next = checked ? keys.filter((k) => k !== o) : [...keys, o]; setForm({ ...form, answer_key: next.join(", ") }); }}
                               className={`flex w-full items-center gap-2 rounded-lg border-2 p-2 text-left text-sm transition-colors ${checked ? "border-guru bg-guru/10" : "border-border hover:border-guru/40"}`}
                             >
-                              <span className={`grid size-5 shrink-0 place-items-center rounded-md border-2 ${checked ? "border-guru bg-guru text-white" : "border-border text-transparent"}`}>✓</span>
+                              <span className={`grid size-5 shrink-0 place-items-center rounded-md border-2 ${checked ? "border-guru bg-guru text-on-color" : "border-border text-transparent"}`}>✓</span>
                               {String.fromCharCode(65 + i)}. {o}
                             </button>
                           );
@@ -507,9 +507,9 @@ function GuruTugasPage() {
                                   <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
                                 </div>
                                 <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                                  <span className="rounded-full bg-xp/15 px-2 py-0.5 font-display font-bold text-xp">+{a.xp_reward} XP</span>
-                                  {a.exam_type && a.exam_type !== "harian" && <span className="rounded-full bg-guru/15 px-2 py-0.5 font-display font-bold uppercase text-guru">{a.exam_type}</span>}
-                                  {a.halaqoh_kind && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-display font-bold text-emerald-700">🕌 {a.halaqoh_kind}</span>}
+                                  <span className="rounded-full bg-xp/15 px-2 py-0.5 font-display font-bold text-xp-ink">+{a.xp_reward} XP</span>
+                                  {a.exam_type && a.exam_type !== "harian" && <span className="rounded-full bg-guru/15 px-2 py-0.5 font-display font-bold uppercase text-guru-ink">{a.exam_type}</span>}
+                                  {a.halaqoh_kind && <span className="rounded-full bg-theme-emerald-500/15 px-2 py-0.5 font-display font-bold text-theme-emerald-700">🕌 {a.halaqoh_kind}</span>}
                                   {pending > 0 && <span className="rounded-full bg-destructive/15 px-2 py-0.5 font-display font-bold text-destructive">{pending} {lang === "id" ? "perlu nilai" : "to grade"}</span>}
                                 </div>
                               </button>
@@ -719,16 +719,16 @@ function AssignmentDetail({ assignment, onDelete, onEdited, onDuplicated, initia
         <ChevronRight className="size-3" />
         <span className="rounded-full bg-muted px-2 py-0.5">📚 {assignment.subject || (lang === "id" ? "Umum" : "General")}</span>
         <ChevronRight className="size-3" />
-        <span className="rounded-full bg-guru/15 px-2 py-0.5 text-guru">📝 {assignment.title}</span>
+        <span className="rounded-full bg-guru/15 px-2 py-0.5 text-guru-ink">📝 {assignment.title}</span>
       </div>
       <div className="mb-3 grid min-w-0 grid-cols-1 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0">
-          <h2 className="font-display text-xl font-bold flex items-start gap-2"><ScrollText className="mt-1 size-5 shrink-0 text-guru" /><span className="min-w-0">{assignment.title}</span></h2>
+          <h2 className="font-display text-xl font-bold flex items-start gap-2"><ScrollText className="mt-1 size-5 shrink-0 text-guru-ink" /><span className="min-w-0">{assignment.title}</span></h2>
           {assignment.description && <p className="mt-1 text-sm text-muted-foreground">{assignment.description}</p>}
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            {fmtLabel && <span className="rounded-full bg-guru/10 px-2.5 py-0.5 text-xs font-display font-bold text-guru">{fmtLabel.emoji} {lang === "id" ? fmtLabel.labelId : fmtLabel.labelEn}</span>}
+            {fmtLabel && <span className="rounded-full bg-guru/10 px-2.5 py-0.5 text-xs font-display font-bold text-guru-ink">{fmtLabel.emoji} {lang === "id" ? fmtLabel.labelId : fmtLabel.labelEn}</span>}
             {assignment.answer_format === "muroja" && (
-              <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-display font-bold text-emerald-600">
+              <span className="rounded-full bg-theme-emerald-500/10 px-2.5 py-0.5 text-xs font-display font-bold text-theme-emerald-600">
                 📖 {assignment.muroja_juz ? `Juz ${assignment.muroja_juz} · ` : ""}{assignment.muroja_surah}{assignment.muroja_ayat ? ` : ${assignment.muroja_ayat}` : ""}
               </span>
             )}
@@ -755,16 +755,16 @@ function AssignmentDetail({ assignment, onDelete, onEdited, onDuplicated, initia
               `\n${lang === "id" ? "Kerjakan di aplikasi Pelajaranku ya 🌟" : "Complete it in the Pelajaranku app 🌟"}`,
             ].filter(Boolean).join("\n")}
           />
-          <Button size="sm" variant="ghost" disabled={!answerKeyReady} onClick={() => setEditOpen(true)} aria-label="Edit Tugas" title={lang === "id" ? "Edit" : "Edit"}><Pencil className="size-4 text-guru" /></Button>
+          <Button size="sm" variant="ghost" disabled={!answerKeyReady} onClick={() => setEditOpen(true)} aria-label="Edit Tugas" title={lang === "id" ? "Edit" : "Edit"}><Pencil className="size-4 text-guru-ink" /></Button>
 
-          <Button size="sm" variant="ghost" onClick={() => dupMut.mutate()} disabled={dupMut.isPending} title={lang === "id" ? "Duplikat tugas serupa" : "Duplicate similar assignment"}><Copy className="size-4 text-guru" /></Button>
+          <Button size="sm" variant="ghost" onClick={() => dupMut.mutate()} disabled={dupMut.isPending} title={lang === "id" ? "Duplikat tugas serupa" : "Duplicate similar assignment"}><Copy className="size-4 text-guru-ink" /></Button>
           <Button size="sm" variant="ghost" onClick={onDelete}><Trash2 className="size-4 text-destructive" /></Button>
         </div>
       </div>
 
       {answerKey && !isQuiz && (
         <div className="mb-3 rounded-xl border border-guru/30 bg-guru/5 p-3 text-sm">
-          <div className="flex items-center gap-1.5 font-display font-bold text-guru"><KeyRound className="size-4" /> {lang === "id" ? "Kunci Jawaban" : "Answer Key"} <span className="text-xs font-normal text-muted-foreground">🔒 {lang === "id" ? "rahasia guru" : "teacher only"}</span></div>
+          <div className="flex items-center gap-1.5 font-display font-bold text-guru-ink"><KeyRound className="size-4" /> {lang === "id" ? "Kunci Jawaban" : "Answer Key"} <span className="text-xs font-normal text-muted-foreground">🔒 {lang === "id" ? "rahasia guru" : "teacher only"}</span></div>
           <p className="mt-1 whitespace-pre-wrap text-foreground/80">{answerKey}</p>
         </div>
       )}
@@ -772,7 +772,7 @@ function AssignmentDetail({ assignment, onDelete, onEdited, onDuplicated, initia
       {isQuiz && Array.isArray(assignment.questions) && (
         <div className="mb-3 rounded-xl border border-accent/30 bg-accent/5 p-3 text-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="font-display font-bold text-accent">📝 {assignment.questions.length} {lang === "id" ? "soal · koreksi otomatis + audio" : "questions · auto-grade + audio"}</div>
+            <div className="font-display font-bold text-accent-ink">📝 {assignment.questions.length} {lang === "id" ? "soal · koreksi otomatis + audio" : "questions · auto-grade + audio"}</div>
             <Button size="sm" variant="outline" className="h-7" onClick={() => setReviewOpen(true)}>
               <Search className="size-3.5" /> {lang === "id" ? "Tinjau soal" : "Review questions"}
             </Button>
@@ -811,7 +811,7 @@ function AssignmentDetail({ assignment, onDelete, onEdited, onDuplicated, initia
               <button
                 key={f.v}
                 onClick={() => setStatusFilter(f.v)}
-                className={`rounded-full border-2 px-2.5 py-1 text-xs font-display font-bold transition ${statusFilter === f.v ? "border-guru bg-guru/10 text-guru" : "border-border text-muted-foreground hover:border-guru/40"}`}
+                className={`rounded-full border-2 px-2.5 py-1 text-xs font-display font-bold transition ${statusFilter === f.v ? "border-guru bg-guru/10 text-guru-ink" : "border-border text-muted-foreground hover:border-guru/40"}`}
               >
                 {f.label} ({f.n})
               </button>
@@ -826,8 +826,8 @@ function AssignmentDetail({ assignment, onDelete, onEdited, onDuplicated, initia
                   <div className="flex items-center justify-between gap-2">
                    <span className="truncate font-display font-semibold">👤 {s.profile?.full_name ?? "—"}</span>
                    <div className="flex shrink-0 items-center gap-2">
-                    {s.status === "submitted" && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-700">{lang === "id" ? "perlu nilai" : "to grade"}</span>}
-                    <span className="font-display font-bold text-primary">{s.score ?? 0}<span className="text-xs text-muted-foreground">/{assignment.max_score}</span></span>
+                    {s.status === "submitted" && <span className="rounded-full bg-theme-amber-500/15 px-2 py-0.5 text-xs font-bold text-theme-amber-700">{lang === "id" ? "perlu nilai" : "to grade"}</span>}
+                    <span className="font-display font-bold text-primary-ink">{s.score ?? 0}<span className="text-xs text-muted-foreground">/{assignment.max_score}</span></span>
                     <Button size="sm" variant="outline" className="h-7" onClick={() => setGrading(s)}>{lang === "id" ? "Nilai" : "Grade"}</Button>
                   </div>
                   </div>
@@ -939,13 +939,13 @@ function GradeRow({ sub, maxScore, isVoice, onGrade }: { sub: any; maxScore: num
     <div className="rounded-xl border border-border bg-muted/30 p-3">
       <div className="flex items-center justify-between gap-2">
         <div className="font-display font-semibold">👤 {sub.profile?.full_name ?? "—"}</div>
-        <span className={`rounded-full px-2 py-0.5 text-xs font-display font-bold ${sub.status === "graded" ? "bg-xp/20 text-xp" : "bg-primary/15 text-primary"}`}>{sub.status === "graded" ? `✅ ${t("graded")}` : `📤 ${t("submitted")}`}</span>
+        <span className={`rounded-full px-2 py-0.5 text-xs font-display font-bold ${sub.status === "graded" ? "bg-xp/20 text-xp-ink" : "bg-primary/15 text-primary-ink"}`}>{sub.status === "graded" ? `✅ ${t("graded")}` : `📤 ${t("submitted")}`}</span>
       </div>
       {sub.content && <p className="mt-2 whitespace-pre-wrap text-sm">{sub.content}</p>}
       {isVoice ? (
         sub.file_url ? (
           <div className="mt-2">
-            <div className="mb-1 flex items-center gap-1.5 text-xs font-display font-bold text-quest">🎙️ {lang === "id" ? "Rekaman jawaban siswa" : "Student voice answer"}</div>
+            <div className="mb-1 flex items-center gap-1.5 text-xs font-display font-bold text-quest-ink">🎙️ {lang === "id" ? "Rekaman jawaban siswa" : "Student voice answer"}</div>
             {voiceUrl ? (
               <audio controls preload="metadata" src={voiceUrl} className="w-full" />
             ) : voiceError ? (
@@ -959,7 +959,7 @@ function GradeRow({ sub, maxScore, isVoice, onGrade }: { sub: any; maxScore: num
         )
       ) : isPrivatePhoto ? (
         <div className="mt-2">
-          <div className="mb-1 flex items-center gap-1.5 text-xs font-display font-bold text-primary">
+          <div className="mb-1 flex items-center gap-1.5 text-xs font-display font-bold text-primary-ink">
             📎 {lang === "id" ? "Jawaban siswa (foto/berkas)" : "Student answer (photos/files)"}
             {privatePhotoPaths.length > 1 && <span className="rounded-full bg-primary/15 px-2 py-0.5">{privatePhotoPaths.length} {lang === "id" ? "lampiran" : "attachments"}</span>}
           </div>
@@ -986,7 +986,7 @@ function GradeRow({ sub, maxScore, isVoice, onGrade }: { sub: any; maxScore: num
                         href={f.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs text-primary underline"
+                        className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs text-primary-ink underline"
                       >
                         📄 {lang === "id" ? "Buka berkas" : "Open file"} {docs.length > 1 ? `#${i + 1}` : ""} ({f.path.split(".").pop()?.toUpperCase()})
                       </a>
@@ -1005,7 +1005,7 @@ function GradeRow({ sub, maxScore, isVoice, onGrade }: { sub: any; maxScore: num
         ) : /\.(mp4|webm|mov|ogg)(\?|$)/i.test(publicUrl) ? (
           <video controls src={publicUrl} className="mt-2 max-h-64 w-full rounded-xl border-2 border-border" />
         ) : (
-          <a href={publicUrl} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-primary underline">📎 {lang === "id" ? "Lihat lampiran" : "View attachment"}</a>
+          <a href={publicUrl} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-primary-ink underline">📎 {lang === "id" ? "Lihat lampiran" : "View attachment"}</a>
         )
       ))}
 
@@ -1034,9 +1034,9 @@ function GradeRow({ sub, maxScore, isVoice, onGrade }: { sub: any; maxScore: num
       {user?.id && (
         <div className="mt-3">
           <div className="mb-1 flex items-center justify-between gap-2">
-            <div className="text-xs font-display font-bold text-guru">🎙️ {lang === "id" ? "Koreksi audio / gambar / video (opsional)" : "Audio / image / video correction (optional)"}</div>
+            <div className="text-xs font-display font-bold text-guru-ink">🎙️ {lang === "id" ? "Koreksi audio / gambar / video (opsional)" : "Audio / image / video correction (optional)"}</div>
             {feedbackMedia.media_url && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-display font-bold text-emerald-700">
+              <span className="inline-flex items-center gap-1 rounded-full bg-theme-emerald-500/15 px-2 py-0.5 text-[11px] font-display font-bold text-theme-emerald-700">
                 <CheckCircle2 className="size-3" /> {lang === "id" ? "File siap dikirim" : "File ready to send"}
               </span>
             )}
@@ -1070,7 +1070,7 @@ function RevisionHistoryPanel({ submissionId }: { submissionId: string }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-1.5 text-xs font-display font-bold text-muted-foreground hover:text-guru"
+        className="inline-flex items-center gap-1.5 text-xs font-display font-bold text-muted-foreground hover:text-guru-ink"
       >
         <History className="size-3.5" /> {lang === "id" ? "Riwayat revisi penilaian" : "Grade revision history"} {open ? "▾" : "▸"}
       </button>
@@ -1083,7 +1083,7 @@ function RevisionHistoryPanel({ submissionId }: { submissionId: string }) {
               <div key={r.id} className="rounded-lg border border-border bg-card/60 p-2 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-display font-bold">v{revs.length - i} · {format(new Date(r.created_at), "dd MMM yyyy HH:mm")}</span>
-                  <span className="font-display font-bold text-primary">{r.score ?? "—"}</span>
+                  <span className="font-display font-bold text-primary-ink">{r.score ?? "—"}</span>
                 </div>
                 {r.feedback && <p className="mt-1 whitespace-pre-wrap text-foreground/80">{r.feedback}</p>}
                 {r.feedback_media_url && <MediaViewer mediaType={r.feedback_media_type} mediaUrl={r.feedback_media_url} />}
@@ -1195,7 +1195,7 @@ function AssignmentEditDialog({ assignment, initialAnswerKey, onClose, onSaved }
             <Textarea value={description} onChange={(e) => setDescription(e.target.value)} /></div>
           {assignment.answer_format === "quiz" && <div className="rounded-lg border-2 border-border bg-muted/30 p-3"><div className="flex items-center justify-between gap-3"><div><Label htmlFor="edit-interactive-quiz">{lang === "id" ? "Mode Interaktif" : "Interactive Mode"}</Label><p className="mt-0.5 text-xs text-muted-foreground">{lang === "id" ? "Tampilkan satu soal per layar." : "Show one question per screen."}</p></div><Switch id="edit-interactive-quiz" checked={interactiveMode} onCheckedChange={setInteractiveMode} /></div>{interactiveMode && <div className="mt-3"><Label htmlFor="edit-question-time-limit">{lang === "id" ? "Waktu per soal (detik)" : "Time per question (seconds)"}</Label><Input id="edit-question-time-limit" type="number" min={10} max={300} value={questionTimeLimit} onChange={(e) => setQuestionTimeLimit(Math.max(10, Math.min(300, Number(e.target.value) || 30)))} /></div>}</div>}
           <div>
-            <Label className="flex items-center gap-1.5"><KeyRound className="size-3.5 text-guru" /> {lang === "id" ? "Kunci Jawaban (rahasia)" : "Answer Key (secret)"}</Label>
+            <Label className="flex items-center gap-1.5"><KeyRound className="size-3.5 text-guru-ink" /> {lang === "id" ? "Kunci Jawaban (rahasia)" : "Answer Key (secret)"}</Label>
             <Textarea value={answerKey} onChange={(e) => setAnswerKey(e.target.value)} placeholder={lang === "id" ? "Hanya guru yang dapat melihat ini" : "Only teachers can see this"} />
             <p className="mt-1 text-xs text-muted-foreground">🔒 {lang === "id" ? "Kunci jawaban tidak terlihat oleh siswa." : "Never visible to students."}</p>
           </div>

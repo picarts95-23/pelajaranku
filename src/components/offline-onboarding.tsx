@@ -102,12 +102,12 @@ export function OfflineOnboarding() {
         onClick={() => setOpen(true)}
         aria-label="Info mode offline"
         className={cn(
-          "fixed bottom-3 left-3 z-40 flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold shadow-md backdrop-blur transition-all",
+          "fixed bottom-2 left-2 z-40 flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold shadow-md backdrop-blur transition-all",
           "sm:bottom-4 sm:left-4 sm:px-3 sm:text-xs",
-          ready === "ready" && online && "border-emerald-400/60 bg-emerald-50/95 text-emerald-800",
-          ready === "ready" && !online && "border-amber-400/60 bg-amber-50/95 text-amber-800",
-          ready !== "ready" && online && "border-slate-300/70 bg-white/90 text-slate-700",
-          ready !== "ready" && !online && "border-red-400/60 bg-red-50/95 text-red-800",
+          ready === "ready" && online && "border-theme-emerald-400/60 bg-theme-emerald-50/95 text-theme-emerald-800",
+          ready === "ready" && !online && "border-theme-amber-400/60 bg-theme-amber-50/95 text-theme-amber-800",
+          ready !== "ready" && online && "border-theme-slate-300/70 bg-card/90 text-theme-slate-700",
+          ready !== "ready" && !online && "border-theme-red-400/60 bg-theme-red-50/95 text-theme-red-800",
         )}
         style={{ paddingBottom: "max(0.25rem, env(safe-area-inset-bottom))" }}
       >
@@ -115,23 +115,23 @@ export function OfflineOnboarding() {
           online ? (
             <>
               <CheckCircle2 className="size-3.5" aria-hidden />
-              <span>Siap offline</span>
+              <span className="hidden sm:inline">Siap offline</span>
             </>
           ) : (
             <>
               <WifiOff className="size-3.5" aria-hidden />
-              <span>Mode offline aktif</span>
+              <span className="hidden sm:inline">Mode offline aktif</span>
             </>
           )
         ) : online ? (
           <>
             <Wifi className="size-3.5" aria-hidden />
-            <span>{ready === "unavailable" ? "Offline belum tersedia" : "Menyiapkan offline…"}</span>
+            <span className="hidden sm:inline">{ready === "unavailable" ? "Offline belum tersedia" : "Menyiapkan offline…"}</span>
           </>
         ) : (
           <>
             <WifiOff className="size-3.5" aria-hidden />
-            <span>Tanpa koneksi</span>
+            <span className="hidden sm:inline">Tanpa koneksi</span>
           </>
         )}
       </button>
@@ -142,7 +142,7 @@ export function OfflineOnboarding() {
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl">
-              <Smartphone className="size-5 text-primary" />
+              <Smartphone className="size-5 text-primary-ink" />
               Cara Kerja Offline
             </DialogTitle>
             <DialogDescription>
@@ -176,14 +176,14 @@ export function OfflineOnboarding() {
               className={cn(
                 "mt-4 flex items-start gap-2 rounded-lg border p-3",
                 ready === "ready"
-                  ? "border-emerald-300 bg-emerald-50 text-emerald-900"
-                  : "border-slate-200 bg-slate-50 text-slate-700",
+                  ? "border-theme-emerald-300 bg-theme-emerald-50 text-theme-emerald-900"
+                  : "border-theme-slate-200 bg-theme-slate-50 text-theme-slate-700",
               )}
             >
               {ready === "ready" ? (
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-theme-emerald-600" />
               ) : (
-                <Download className="mt-0.5 size-5 shrink-0 text-slate-500" />
+                <Download className="mt-0.5 size-5 shrink-0 text-theme-slate-500" />
               )}
               <div className="text-xs sm:text-sm">
                 <div className="font-semibold">
@@ -218,7 +218,7 @@ export function OfflineOnboarding() {
 function StepRow({ n, title, body }: { n: number; title: string; body: string }) {
   return (
     <div className="flex gap-3">
-      <div className="grid size-7 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+      <div className="grid size-7 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary-ink">
         {n}
       </div>
       <div className="min-w-0">

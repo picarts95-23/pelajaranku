@@ -366,7 +366,7 @@ function GuruRppPage() {
             <div key={p.id} className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-magic text-white"><NotebookPen className="size-4" /></div>
+                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-magic text-on-color"><NotebookPen className="size-4" /></div>
                   <div className="min-w-0">
                     <div className="font-display font-bold">{p.week_label || (lang === "id" ? "RPP Pekanan" : "Weekly Plan")}</div>
                     <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">

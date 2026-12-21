@@ -61,9 +61,9 @@ export function PracticeGenerator({ onReady, subjectOptions = [] }: { onReady: (
         <p className="font-display font-semibold">Paket Latihan Soal Literasi</p>
         <p className="mt-1 text-sm text-muted-foreground">Soal muncul satu per satu dengan stimulus, petunjuk, umpan balik instan, dan pembahasan.</p>
         <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5"><CircleDot className="size-3.5 text-primary" />Pilihan Ganda</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5"><ListChecks className="size-3.5 text-primary" />Pilihan Ganda Kompleks</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5"><Table2 className="size-3.5 text-primary" />Tabel Pernyataan Benar/Salah</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5"><CircleDot className="size-3.5 text-primary-ink" />Pilihan Ganda</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5"><ListChecks className="size-3.5 text-primary-ink" />Pilihan Ganda Kompleks</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5"><Table2 className="size-3.5 text-primary-ink" />Tabel Pernyataan Benar/Salah</span>
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -159,7 +159,7 @@ export function PracticeTutor({ questions, onRestart, meta, classId, persist = f
       <div className="rounded-2xl border bg-card p-6 shadow-sm space-y-4 text-center">
         {battle && <BattleOutcome victory={victory} boss={boss} exp={practiceExp(correctCount, victory)} expNote="EXP latihan mandiri ini hanya untuk sesi ini dan tidak menambah EXP profil." />}
         <p className="text-sm text-muted-foreground">Skor latihan</p>
-        <p className="font-display text-5xl font-bold text-primary">{score}</p>
+        <p className="font-display text-5xl font-bold text-primary-ink">{score}</p>
         <p>{correctCount} dari {questions.length} benar</p>
         <div className="grid gap-2 sm:grid-cols-3">
           {PRACTICE_TYPES.filter((type) => questions.some((q) => q.type === type)).map((type) => {
@@ -168,7 +168,7 @@ export function PracticeTutor({ questions, onRestart, meta, classId, persist = f
             return <div key={type} className="rounded-xl bg-muted p-3 text-left"><p className="text-xs text-muted-foreground">{PRACTICE_TYPE_LABEL[type]}</p><p className="font-display text-lg font-bold">{correct}/{indexes.length} benar</p></div>;
           })}
         </div>
-        {persist && <div className={cn("rounded-xl p-3 text-sm", saveState === "saved" ? "bg-quest/10 text-quest" : saveState === "error" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground")}>
+        {persist && <div className={cn("rounded-xl p-3 text-sm", saveState === "saved" ? "bg-quest/10 text-quest-ink" : saveState === "error" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground")}>
           {saveState === "saving" || saveState === "idle" ? "Menyimpan nilai tambahan dan jurnal..." : saveMessage}
           {saveState === "error" && <div className="mt-2"><Button size="sm" variant="outline" onClick={() => void persistResult()}>Coba simpan lagi</Button></div>}
         </div>}
@@ -214,7 +214,7 @@ export function PracticeTutor({ questions, onRestart, meta, classId, persist = f
     <div className="rounded-2xl border bg-card p-5 shadow-sm space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
         <span>Soal {idx + 1} / {questions.length}</span>
-        <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{PRACTICE_TYPE_LABEL[q.type]}</span>
+        <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-ink">{PRACTICE_TYPE_LABEL[q.type]}</span>
         {q.concept && <span className="min-w-0 flex-1 truncate text-right">{q.concept}</span>}
       </div>
       <label className="flex items-center gap-2 text-sm font-semibold">
@@ -259,13 +259,13 @@ export function PracticeTutor({ questions, onRestart, meta, classId, persist = f
                   className={cn("min-h-11 rounded-lg border-2 px-3 py-2 text-sm font-semibold transition",
                     !answered && "hover:border-primary",
                     !answered && selected && "border-primary bg-primary/5",
-                    answered && correctChoice && "border-quest bg-quest/10 text-quest",
+                    answered && correctChoice && "border-quest bg-quest/10 text-quest-ink",
                     answered && selected && !correctChoice && "border-destructive bg-destructive/10 text-destructive")}>
                   {value ? "Benar" : "Salah"}{selected ? " ✓" : ""}
                 </button>;
               })}
             </div>
-            {answered && <p className={cn("flex items-center gap-1.5 text-xs font-semibold", tableDraft[statementIndex] === statement.answer ? "text-quest" : "text-destructive")}>
+            {answered && <p className={cn("flex items-center gap-1.5 text-xs font-semibold", tableDraft[statementIndex] === statement.answer ? "text-quest-ink" : "text-destructive")}>
               {tableDraft[statementIndex] === statement.answer ? <CheckCircle2 className="size-4" /> : <XCircle className="size-4" />}
               {tableDraft[statementIndex] === statement.answer ? "Pernyataan ini kamu jawab dengan tepat." : `Kunci pernyataan ini: ${statement.answer ? "Benar" : "Salah"}.`}
             </p>}
@@ -287,7 +287,7 @@ export function PracticeTutor({ questions, onRestart, meta, classId, persist = f
       {answered && (
         <div className={cn("rounded-xl p-4 space-y-2", isCorrect ? "bg-quest/10" : "bg-destructive/10")}>
           <p className="flex items-start gap-2 font-semibold">
-            {isCorrect ? <CheckCircle2 className="size-5 shrink-0 text-quest" /> : <XCircle className="size-5 shrink-0 text-destructive" />}
+            {isCorrect ? <CheckCircle2 className="size-5 shrink-0 text-quest-ink" /> : <XCircle className="size-5 shrink-0 text-destructive" />}
             <span>{isCorrect ? `Benar! +${practicePoints(true, hints)} poin` : `Belum tepat. Kunci jawaban: ${practiceCorrectAnswer(q)}`}</span>
           </p>
           {q.explanation && <p className="text-sm whitespace-pre-wrap">{q.explanation}</p>}
@@ -312,13 +312,13 @@ export function PracticeReviewList({ questions, selected, onToggle }: {
         <label key={i} className="flex gap-3 rounded-2xl border bg-card p-4 cursor-pointer">
           <Checkbox checked={selected.has(i)} onCheckedChange={() => onToggle(i)} className="mt-1" />
           <div className="min-w-0 flex-1 space-y-2">
-            <span className="inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">{PRACTICE_TYPE_LABEL[q.type]}</span>
+            <span className="inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary-ink">{PRACTICE_TYPE_LABEL[q.type]}</span>
             {q.stimulus && <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground whitespace-pre-wrap">{q.stimulus}</p>}
             <p className="font-semibold">{i + 1}. {q.question}</p>
-            {q.type === "statement_table" ? <ol className="space-y-1 text-sm">{q.statements.map((statement, statementIndex) => <li key={statementIndex}>{statementIndex + 1}. {statement.text} <b className="text-quest">({statement.answer ? "Benar" : "Salah"})</b></li>)}</ol>
+            {q.type === "statement_table" ? <ol className="space-y-1 text-sm">{q.statements.map((statement, statementIndex) => <li key={statementIndex}>{statementIndex + 1}. {statement.text} <b className="text-quest-ink">({statement.answer ? "Benar" : "Salah"})</b></li>)}</ol>
               : <ul className="text-sm">{q.options.map((option, optionIndex) => {
                 const correct = q.type === "multiple_choice" ? optionIndex === q.correctIndex : q.correctIndices.includes(optionIndex);
-                return <li key={optionIndex} className={cn(correct && "font-bold text-quest")}>{String.fromCharCode(65 + optionIndex)}. {option}</li>;
+                return <li key={optionIndex} className={cn(correct && "font-bold text-quest-ink")}>{String.fromCharCode(65 + optionIndex)}. {option}</li>;
               })}</ul>}
             {q.explanation && <p className="text-xs text-muted-foreground">Pembahasan: {q.explanation}</p>}
           </div>

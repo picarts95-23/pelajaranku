@@ -266,10 +266,10 @@ export function QuizGradeDialog({
           {/* Automatic scoring rule summary */}
           {(auto.objective > 0 || auto.manual > 0) && (
             <div className="flex flex-wrap items-center gap-2 rounded-xl border-2 border-primary/30 bg-primary/5 p-3 text-xs font-semibold">
-              <span className="text-primary">{lang === "id" ? "Skor" : "Scoring"}:</span>
-              {auto.objective > 0 && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-emerald-700">✓ {auto.correct}/{auto.objective} {lang === "id" ? "benar (otomatis)" : "correct (auto)"} · {auto.autoScore} {lang === "id" ? "poin" : "pts"}</span>}
-              {auto.manual > 0 && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-amber-700">✍️ {Object.keys(manualScores).length}/{auto.manual} {lang === "id" ? "jawaban dinilai" : "answers scored"} · {manualTotal} {lang === "id" ? "poin" : "pts"}</span>}
-               <span className="rounded-full bg-primary/15 px-2 py-0.5 text-primary">{lang === "id" ? "total" : "total"}: {Math.min(quiz.max_score, calculatedScore)}/{quiz.max_score}</span>
+              <span className="text-primary-ink">{lang === "id" ? "Skor" : "Scoring"}:</span>
+              {auto.objective > 0 && <span className="rounded-full bg-theme-emerald-500/15 px-2 py-0.5 text-theme-emerald-700">✓ {auto.correct}/{auto.objective} {lang === "id" ? "benar (otomatis)" : "correct (auto)"} · {auto.autoScore} {lang === "id" ? "poin" : "pts"}</span>}
+              {auto.manual > 0 && <span className="rounded-full bg-theme-amber-500/15 px-2 py-0.5 text-theme-amber-700">✍️ {Object.keys(manualScores).length}/{auto.manual} {lang === "id" ? "jawaban dinilai" : "answers scored"} · {manualTotal} {lang === "id" ? "poin" : "pts"}</span>}
+               <span className="rounded-full bg-primary/15 px-2 py-0.5 text-primary-ink">{lang === "id" ? "total" : "total"}: {Math.min(quiz.max_score, calculatedScore)}/{quiz.max_score}</span>
                <span className="w-full text-[11px] font-normal text-muted-foreground">{lang === "id" ? "Poin setiap soal mengikuti pengaturan guru. Jawaban audio, gambar, dan esai dinilai terpisah." : "Each question uses its configured points. Audio, image, and essay answers are scored separately."}</span>
                <Button type="button" size="sm" variant="outline" className="h-6 px-2" onClick={() => { setScore(Math.min(quiz.max_score, calculatedScore)); setScoreTouched(true); }}>{lang === "id" ? "Terapkan total" : "Apply total"}</Button>
             </div>
@@ -283,9 +283,9 @@ export function QuizGradeDialog({
               <div key={i} className="rounded-xl border-2 border-border bg-muted/20 p-3 text-sm">
                  <div className="flex items-start justify-between gap-2">
                   <p className="font-display font-bold">{i + 1}. {q.q} <span className="ml-1 rounded bg-muted px-1.5 py-0.5 text-xs font-normal text-muted-foreground">{Q_TYPE_LABEL(q.type, lang)}</span></p>
-                  {verdict === "correct" && <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-700">✓ {lang === "id" ? "Benar" : "Correct"}</span>}
+                  {verdict === "correct" && <span className="shrink-0 rounded-full bg-theme-emerald-500/15 px-2 py-0.5 text-xs font-bold text-theme-emerald-700">✓ {lang === "id" ? "Benar" : "Correct"}</span>}
                   {verdict === "wrong" && <span className="shrink-0 rounded-full bg-destructive/15 px-2 py-0.5 text-xs font-bold text-destructive">✗ {lang === "id" ? "Salah" : "Wrong"}</span>}
-                  {verdict === "manual" && <span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-700">✍️ {lang === "id" ? "Manual" : "Manual"}</span>}
+                  {verdict === "manual" && <span className="shrink-0 rounded-full bg-theme-amber-500/15 px-2 py-0.5 text-xs font-bold text-theme-amber-700">✍️ {lang === "id" ? "Manual" : "Manual"}</span>}
                   {verdict === "empty" && <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-bold text-muted-foreground">{lang === "id" ? "Kosong" : "Empty"}</span>}
                 </div>
                  <p className="mt-1 text-[11px] text-muted-foreground">{questionPoints(q)} {lang === "id" ? "poin" : "pts"} · {q.indicator || (lang === "id" ? "Umum" : "General")}</p>
@@ -317,11 +317,11 @@ export function QuizGradeDialog({
                   )}
                 </div>
                 {objective && verdict === "wrong" && (
-                  <p className="mt-1 text-xs text-emerald-700">{lang === "id" ? "Kunci:" : "Key:"} {keyText(q, key, lang)}</p>
+                  <p className="mt-1 text-xs text-theme-emerald-700">{lang === "id" ? "Kunci:" : "Key:"} {keyText(q, key, lang)}</p>
                 )}
                 {verdict === "manual" && (
                   <div className="mt-2 flex items-center gap-2 border-t border-dashed border-border pt-2">
-                    <Label className="text-xs font-bold text-amber-700">⭐ {lang === "id" ? "Nilai soal ini" : "Score this answer"}</Label>
+                    <Label className="text-xs font-bold text-theme-amber-700">⭐ {lang === "id" ? "Nilai soal ini" : "Score this answer"}</Label>
                     <Input
                       type="number"
                       min={0}
@@ -356,8 +356,8 @@ export function QuizGradeDialog({
           <div><Label>{lang === "id" ? "Catatan / Koreksi" : "Feedback"}</Label><Textarea rows={2} value={feedback} onChange={(e) => setFeedback(e.target.value)} /></div>
 
           {halaqoh && (
-            <div className="rounded-xl border-2 border-emerald-500/30 bg-emerald-500/5 p-3">
-              <label className="flex items-center gap-2 text-sm font-semibold text-emerald-700">
+            <div className="rounded-xl border-2 border-theme-emerald-500/30 bg-theme-emerald-500/5 p-3">
+              <label className="flex items-center gap-2 text-sm font-semibold text-theme-emerald-700">
                 <input type="checkbox" checked={maba.sendMutabaah} onChange={(e) => setMaba({ ...maba, sendMutabaah: e.target.checked })} />
                 <BookOpenCheck className="size-4" /> {lang === "id" ? "Catat otomatis ke Mutaba'ah Tahfidz" : "Auto-record to Mutaba'ah"}
               </label>
@@ -383,7 +383,7 @@ export function QuizGradeDialog({
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={maba.focus} onChange={(e) => setMaba({ ...maba, focus: e.target.checked })} /> {lang === "id" ? "Fokus" : "Focused"}</label>
                     <label className="flex items-center gap-1.5"><input type="checkbox" checked={maba.etika} onChange={(e) => setMaba({ ...maba, etika: e.target.checked })} /> {lang === "id" ? "Adab/etika" : "Etiquette"}</label>
                   </div>
-                  <p className="text-xs font-semibold text-emerald-700">{lang === "id" ? "Nilai Tahfidz" : "Tahfidz total"}: {total} · {predikatOf(total, lang)}</p>
+                  <p className="text-xs font-semibold text-theme-emerald-700">{lang === "id" ? "Nilai Tahfidz" : "Tahfidz total"}: {total} · {predikatOf(total, lang)}</p>
                 </div>
               )}
             </div>

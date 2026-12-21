@@ -429,7 +429,7 @@ export function QuestionEditorList({
 
           {isHalaqohType(q.type) ? (
             <div className="mt-2 space-y-2">
-              <div className="rounded-lg bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+              <div className="rounded-lg bg-theme-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-theme-emerald-700">
                 <BookOpenCheck className="mr-1 inline size-3.5" />
                 {lang === "id" ? "Soal Halaqoh — penilaian otomatis masuk ke Mutaba'ah saat dikirim sebagai Tugas mapel Halaqoh." : "Halaqoh item — auto-records to Mutaba'ah."}
               </div>
@@ -466,9 +466,9 @@ export function QuestionEditorList({
               {uploadImage && (
                 <div className="mt-2">
                   <input type="file" accept="image/*" onChange={(e) => uploadImage(e, qi)} disabled={uploadingIdx === qi}
-                    className="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-guru file:px-3 file:py-1.5 file:text-white" />
+                    className="block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-guru file:px-3 file:py-1.5 file:text-on-color" />
                   {uploadingIdx === qi && <p className="mt-1 text-xs text-muted-foreground">{lang === "id" ? "Mengunggah…" : "Uploading…"}</p>}
-                   {q.image_url && <p className="mt-1 text-xs text-emerald-600">✅ {lang === "id" ? "Gambar soal siap" : "Question image attached"}</p>}
+                   {q.image_url && <p className="mt-1 text-xs text-theme-emerald-600">✅ {lang === "id" ? "Gambar soal siap" : "Question image attached"}</p>}
                 </div>
               )}
 
@@ -488,7 +488,7 @@ export function QuestionEditorList({
                           onClick={() => isComplex
                             ? setQ(qi, { correctIndices: q.correctIndices.includes(oi) ? q.correctIndices.filter((x) => x !== oi) : [...q.correctIndices, oi] })
                             : setQ(qi, { correctIndex: oi })}
-                          className={`grid size-6 shrink-0 place-items-center border-2 ${isComplex ? "rounded-md" : "rounded-full"} ${checked ? "border-emerald-500 bg-emerald-500 text-white" : "border-muted-foreground/40"}`}>
+                          className={`grid size-6 shrink-0 place-items-center border-2 ${isComplex ? "rounded-md" : "rounded-full"} ${checked ? "border-theme-emerald-500 bg-theme-emerald-500 text-on-color" : "border-muted-foreground/40"}`}>
                           {checked && <Check className="size-3.5" />}
                         </button>
                         <Input value={opt} onChange={(e) => setOpt(qi, oi, e.target.value)} placeholder={`${lang === "id" ? "Pilihan" : "Option"} ${String.fromCharCode(65 + oi)}`} />
@@ -504,7 +504,7 @@ export function QuestionEditorList({
                 <div className="mt-2 flex gap-2">
                   {["Benar", "Salah"].map((val) => (
                     <button key={val} type="button" onClick={() => setQ(qi, { answer: val })}
-                      className={`flex-1 rounded-lg border-2 px-3 py-2 text-sm font-semibold ${q.answer === val ? "border-emerald-500 bg-emerald-500/10 text-emerald-700" : "border-border"}`}>
+                      className={`flex-1 rounded-lg border-2 px-3 py-2 text-sm font-semibold ${q.answer === val ? "border-theme-emerald-500 bg-theme-emerald-500/10 text-theme-emerald-700" : "border-border"}`}>
                       {val}
                     </button>
                   ))}
@@ -519,15 +519,15 @@ export function QuestionEditorList({
               )}
 
               {q.type === "voice" && (
-                <p className="mt-2 rounded-lg bg-quest/10 px-3 py-1.5 text-xs font-semibold text-quest"><Mic className="mr-1 inline size-3.5" />{lang === "id" ? "Siswa menjawab dengan rekaman suara (dinilai manual)." : "Voice answer (manual)."}</p>
+                <p className="mt-2 rounded-lg bg-quest/10 px-3 py-1.5 text-xs font-semibold text-quest-ink"><Mic className="mr-1 inline size-3.5" />{lang === "id" ? "Siswa menjawab dengan rekaman suara (dinilai manual)." : "Voice answer (manual)."}</p>
               )}
 
               {q.type === "essay" && (
-                <p className="mt-2 rounded-lg bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700">{lang === "id" ? "Esai — dinilai manual oleh guru." : "Essay — graded manually."}</p>
+                <p className="mt-2 rounded-lg bg-theme-amber-500/10 px-3 py-1.5 text-xs font-semibold text-theme-amber-700">{lang === "id" ? "Esai — dinilai manual oleh guru." : "Essay — graded manually."}</p>
               )}
 
               {q.type === "image" && (
-                <p className="mt-2 rounded-lg bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-700">🖼️ {lang === "id" ? "Siswa menjawab dengan mengunggah foto/gambar (dinilai manual)." : "Photo/image answer (manual)."}</p>
+                <p className="mt-2 rounded-lg bg-theme-sky-500/10 px-3 py-1.5 text-xs font-semibold text-theme-sky-700">🖼️ {lang === "id" ? "Siswa menjawab dengan mengunggah foto/gambar (dinilai manual)." : "Photo/image answer (manual)."}</p>
               )}
             </>
           )}

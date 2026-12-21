@@ -350,7 +350,7 @@ function GuruMutabaahPage() {
 
                   {isIqro ? (
                     <div className="rounded-xl border-2 border-guru/30 bg-guru/5 p-3 space-y-3">
-                      <p className="font-display text-sm font-bold text-guru">{lang === "id" ? "📖 Detail Bacaan Iqro" : "Iqro Reading Detail"}</p>
+                      <p className="font-display text-sm font-bold text-guru-ink">{lang === "id" ? "📖 Detail Bacaan Iqro" : "Iqro Reading Detail"}</p>
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div><Label>{lang === "id" ? "Jilid" : "Jilid"} <span className="text-destructive">*</span></Label>
                           <Select value={form.iqro_jilid} onValueChange={(v) => setForm({ ...form, iqro_jilid: v })}>
@@ -382,7 +382,7 @@ function GuruMutabaahPage() {
                                   ...form,
                                   iqro_letters: on ? form.iqro_letters.filter((x) => x !== h) : [...form.iqro_letters, h],
                                 })}
-                                className={`min-w-9 rounded-lg border-2 px-2.5 py-1.5 text-lg leading-none transition ${on ? "border-guru bg-guru text-white shadow-md" : "border-border bg-card hover:border-guru/50"}`}
+                                className={`min-w-9 rounded-lg border-2 px-2.5 py-1.5 text-lg leading-none transition ${on ? "border-guru bg-guru text-on-color shadow-md" : "border-border bg-card hover:border-guru/50"}`}
                                 aria-pressed={on}
                               >
                                 {h}
@@ -392,7 +392,7 @@ function GuruMutabaahPage() {
                         </div>
                         {form.iqro_letters.length > 0 && (
                           <p className="mt-1.5 text-xs text-muted-foreground">
-                            {lang === "id" ? "Terpilih" : "Selected"}: <span className="font-display font-bold text-guru">{form.iqro_letters.length}</span> — {form.iqro_letters.join(" · ")}
+                            {lang === "id" ? "Terpilih" : "Selected"}: <span className="font-display font-bold text-guru-ink">{form.iqro_letters.length}</span> — {form.iqro_letters.join(" · ")}
                           </p>
                         )}
                       </div>
@@ -450,7 +450,7 @@ function GuruMutabaahPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between rounded-xl bg-gradient-magic px-4 py-3 text-white">
+                  <div className="flex items-center justify-between rounded-xl bg-gradient-magic px-4 py-3 text-on-color">
                     <span className="font-display text-sm font-bold">{lang === "id" ? "Nilai Total" : "Total Score"}</span>
                     <span className="font-display text-2xl font-bold">{total} <span className="text-sm opacity-90">· {predikat}</span></span>
                   </div>
@@ -485,7 +485,7 @@ function GuruMutabaahPage() {
       <div className="mb-6 rounded-3xl border-2 border-guru/30 bg-guru/5 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-display text-sm font-bold text-guru">{lang === "id" ? "Akumulasi Nilai Harian Halaqoh" : "Halaqoh Daily Accumulation"}</p>
+            <p className="font-display text-sm font-bold text-guru-ink">{lang === "id" ? "Akumulasi Nilai Harian Halaqoh" : "Halaqoh Daily Accumulation"}</p>
             <p className="text-xs text-muted-foreground">{lang === "id" ? "Ziyadah 30% · Muroja'ah 40% · Tilawah 30% → tersinkron otomatis ke Rekap Nilai." : "Ziyadah 30% · Muroja'ah 40% · Tilawah 30% → auto-synced to Rekap Nilai."}</p>
           </div>
           <div className="w-full sm:w-56">
@@ -499,15 +499,15 @@ function GuruMutabaahPage() {
           (accumStudents as any[]).length === 0 ? (
             <p className="mt-3 text-xs text-muted-foreground">{lang === "id" ? "Belum ada siswa di kelas ini." : "No students in this class."}</p>
           ) : (
-            <div className="mt-3 overflow-x-auto rounded-2xl border-2 border-border bg-card">
-              <table className="w-full min-w-[480px] text-sm">
+            <div className="app-table-scroll mt-3 max-w-full overflow-x-auto rounded-2xl border-2 border-border bg-card" role="region" aria-label={lang === "id" ? "Akumulasi nilai Halaqoh. Geser horizontal untuk melihat semua kolom." : "Halaqoh grade totals. Scroll horizontally to see every column."} tabIndex={0}>
+              <table className="w-full min-w-max text-sm">
                 <thead className="bg-muted/60 text-left text-xs uppercase tracking-wider text-muted-foreground">
                   <tr>
-                    <th className="px-3 py-2">{lang === "id" ? "Siswa" : "Student"}</th>
-                    <th className="px-3 py-2 text-center">Ziyadah<br /><span className="normal-case">30%</span></th>
-                    <th className="px-3 py-2 text-center">Muroja'ah<br /><span className="normal-case">40%</span></th>
-                    <th className="px-3 py-2 text-center">Tilawah<br /><span className="normal-case">30%</span></th>
-                    <th className="px-3 py-2 text-center font-bold">{lang === "id" ? "Nilai Harian" : "Daily"}</th>
+                    <th className="sticky left-0 z-20 min-w-[180px] max-w-[240px] whitespace-nowrap bg-muted px-3 py-2 shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">{lang === "id" ? "Siswa" : "Student"}</th>
+                    <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">Ziyadah <span className="normal-case">30%</span></th>
+                    <th className="min-w-24 whitespace-nowrap px-3 py-2 text-center">Muroja'ah <span className="normal-case">40%</span></th>
+                    <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">Tilawah <span className="normal-case">30%</span></th>
+                    <th className="min-w-24 whitespace-nowrap px-3 py-2 text-center font-bold">{lang === "id" ? "Nilai Harian" : "Daily"}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -515,11 +515,11 @@ function GuruMutabaahPage() {
                     const a = (accum as HalaqohDaily[]).find((x) => x.student_id === s.id);
                     return (
                       <tr key={s.id} className="border-t border-border">
-                        <td className="px-3 py-2 font-display font-semibold">{s.full_name}</td>
+                        <td className="sticky left-0 z-10 min-w-[180px] max-w-[240px] bg-card px-3 py-2 font-display font-semibold shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">{s.full_name}</td>
                         <td className="px-3 py-2 text-center">{a?.ziyadah ?? "—"}</td>
                         <td className="px-3 py-2 text-center">{a?.murojaah ?? "—"}</td>
                         <td className="px-3 py-2 text-center">{a?.tilawah ?? "—"}</td>
-                        <td className="px-3 py-2 text-center font-display text-lg font-bold text-guru">{a?.daily ?? 0}</td>
+                        <td className="px-3 py-2 text-center font-display text-lg font-bold text-guru-ink">{a?.daily ?? 0}</td>
                       </tr>
                     );
                   })}
@@ -597,8 +597,8 @@ function GuruMutabaahPage() {
 }
 
 function SummaryCard({ label, value, tone }: { label: string; value: number | string; tone?: "guru" | "primary" }) {
-  const cls = tone === "guru" ? "border-guru/40 bg-guru/5 text-guru"
-    : tone === "primary" ? "border-primary/40 bg-primary/5 text-primary"
+  const cls = tone === "guru" ? "border-guru/40 bg-guru/5 text-guru-ink"
+    : tone === "primary" ? "border-primary/40 bg-primary/5 text-primary-ink"
     : "border-border bg-card text-foreground";
   return (
     <div className={`rounded-2xl border-2 p-3 ${cls}`}>
@@ -627,7 +627,7 @@ function ComponentScore({ title, hint, score, onScore, countLabel, count, onCoun
         </div>
       </div>
       <div className={`mt-1.5 flex items-center gap-1 text-xs ${over ? "text-destructive font-semibold" : "text-muted-foreground"}`}>
-        {over ? <AlertTriangle className="size-3.5" /> : <CheckCircle2 className="size-3.5 text-emerald-600" />}
+        {over ? <AlertTriangle className="size-3.5" /> : <CheckCircle2 className="size-3.5 text-theme-emerald-600" />}
         {countLabel}: {count} · {lang === "id" ? "batas toleransi" : "tolerance"} {tolerance}
         {over && (lang === "id" ? " — melebihi batas!" : " — exceeded!")}
       </div>
@@ -637,8 +637,8 @@ function ComponentScore({ title, hint, score, onScore, countLabel, count, onCoun
 
 function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <button type="button" onClick={() => onChange(!checked)} className={`flex items-center gap-1.5 rounded-full border-2 px-3 py-1 font-semibold ${checked ? "border-emerald-500 bg-emerald-500/10 text-emerald-700" : "border-border text-muted-foreground"}`}>
-      <span className={`grid size-4 place-items-center rounded-full ${checked ? "bg-emerald-500 text-white" : "bg-muted"}`}>{checked && <CheckCircle2 className="size-3" />}</span>
+    <button type="button" onClick={() => onChange(!checked)} className={`flex items-center gap-1.5 rounded-full border-2 px-3 py-1 font-semibold ${checked ? "border-theme-emerald-500 bg-theme-emerald-500/10 text-theme-emerald-700" : "border-border text-muted-foreground"}`}>
+      <span className={`grid size-4 place-items-center rounded-full ${checked ? "bg-theme-emerald-500 text-on-color" : "bg-muted"}`}>{checked && <CheckCircle2 className="size-3" />}</span>
       {label}
     </button>
   );
@@ -670,7 +670,7 @@ export function RecordCard({ r, lang, onEdit, onDelete, showStudent }: { r: any;
     <div className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
-          <div className={`grid size-10 shrink-0 place-items-center rounded-xl text-white ${isIqro ? "bg-gradient-to-br from-amber-500 to-orange-600" : "bg-gradient-magic"}`}>
+          <div className={`grid size-10 shrink-0 place-items-center rounded-xl text-on-color ${isIqro ? "bg-linear-to-br from-theme-amber-500 to-theme-orange-600" : "bg-gradient-magic"}`}>
             <BookOpenCheck className="size-5" />
           </div>
           <div className="min-w-0">
@@ -685,14 +685,14 @@ export function RecordCard({ r, lang, onEdit, onDelete, showStudent }: { r: any;
             <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
               {showStudent && r.profiles?.full_name && <span className="font-semibold text-foreground">{r.profiles.full_name} ·</span>}
               <span>{format(new Date(r.session_date), "dd MMM yyyy")}</span>
-              <span className={`rounded-full px-2 py-0.5 font-display ${isIqro ? "bg-amber-500/15 text-amber-700 dark:text-amber-400" : "bg-quest/15 text-quest"}`}>
+              <span className={`rounded-full px-2 py-0.5 font-display ${isIqro ? "bg-theme-amber-500/15 text-theme-amber-700 dark:text-theme-amber-400" : "bg-quest/15 text-quest-ink"}`}>
                 {setoranLabel(r.session_type, lang)}
               </span>
             </div>
             {isIqro && letters.length > 0 && (
               <div className="mt-1.5 flex flex-wrap gap-1">
                 {letters.map((h, i) => (
-                  <span key={`${h}-${i}`} className="rounded-md bg-amber-500/10 px-1.5 py-0.5 text-base leading-none text-amber-700 dark:text-amber-400">{h}</span>
+                  <span key={`${h}-${i}`} className="rounded-md bg-theme-amber-500/10 px-1.5 py-0.5 text-base leading-none text-theme-amber-700 dark:text-theme-amber-400">{h}</span>
                 ))}
               </div>
             )}
@@ -700,12 +700,12 @@ export function RecordCard({ r, lang, onEdit, onDelete, showStudent }: { r: any;
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <div className="text-right">
-            <div className="font-display text-2xl font-bold text-primary">{r.total_score}</div>
+            <div className="font-display text-2xl font-bold text-primary-ink">{r.total_score}</div>
             <div className="text-xs font-semibold text-muted-foreground">{r.predikat ?? "—"}</div>
           </div>
           {onEdit && (
             <Button size="icon" variant="ghost" onClick={onEdit} title={lang === "id" ? "Revisi penilaian" : "Revise"}>
-              <Pencil className="size-4 text-guru" />
+              <Pencil className="size-4 text-guru-ink" />
             </Button>
           )}
           {onDelete && <Button size="icon" variant="ghost" onClick={onDelete} title={lang === "id" ? "Hapus" : "Delete"}><Trash2 className="size-4 text-destructive" /></Button>}

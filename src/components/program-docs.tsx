@@ -279,7 +279,7 @@ export function ProgramPanel({ kind }: { kind: ProgramKind }) {
               <div key={d.id} className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-magic text-white">
+                    <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-magic text-on-color">
                       {isAnnual ? <CalendarRange className="size-4" /> : <FileSpreadsheet className="size-4" />}
                     </div>
                     <div className="min-w-0">
@@ -356,7 +356,7 @@ export function ProgramPanel({ kind }: { kind: ProgramKind }) {
                   </div>
                 )}
 
-                <div className="mt-2 text-xs font-display font-semibold text-guru">
+                <div className="mt-2 text-xs font-display font-semibold text-guru-ink">
                   {lang === "id" ? "Total alokasi" : "Total hours"}: {totalHours} {lang === "id" ? "jam" : "hrs"} · {items.length} {lang === "id" ? "baris" : "rows"}
                 </div>
                 {d.notes && <p className="mt-2 whitespace-pre-wrap text-sm text-foreground/80">{d.notes}</p>}

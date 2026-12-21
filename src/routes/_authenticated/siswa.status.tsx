@@ -206,7 +206,7 @@ function StatusCard({ status }: { status: any }) {
           </div>
 
           <button type="button" onClick={() => setShowComments((v) => !v)}
-            className="mt-3 inline-flex items-center gap-1.5 text-sm font-display font-semibold text-muted-foreground hover:text-accent">
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-display font-semibold text-muted-foreground hover:text-accent-ink">
             <MessageCircle className="size-4" /> {status.comments.length} {lang === "id" ? "Komentar" : "Comments"}
           </button>
 

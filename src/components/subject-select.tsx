@@ -168,7 +168,7 @@ export function MultiSubjectSelect({
                 type="button"
                 onClick={() => toggle(s.name)}
                 className={`inline-flex items-center gap-1 rounded-full border-2 px-3 py-1 text-sm font-display font-semibold transition ${
-                  active ? "border-guru bg-guru/15 text-guru" : "border-border bg-card text-muted-foreground hover:border-foreground/30"
+                  active ? "border-guru bg-guru/15 text-guru-ink" : "border-border bg-card text-muted-foreground hover:border-foreground/30"
                 }`}
               >
                 {active && <Check className="size-3.5" />} {s.name}

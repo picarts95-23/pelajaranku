@@ -151,14 +151,14 @@ function AnnouncementCard({ a, onDelete, onPin, lang }: { a: any; onDelete: () =
     <div className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-3">
-          <div className="grid size-10 place-items-center rounded-xl bg-gradient-magic text-white"><Megaphone className="size-4" /></div>
+          <div className="grid size-10 place-items-center rounded-xl bg-gradient-magic text-on-color"><Megaphone className="size-4" /></div>
           <div>
-            <div className="flex items-center gap-2 font-display font-bold">{a.pinned && <Pin className="size-3.5 text-guru" />}{a.title}</div>
+            <div className="flex items-center gap-2 font-display font-bold">{a.pinned && <Pin className="size-3.5 text-guru-ink" />}{a.title}</div>
             <div className="text-xs text-muted-foreground">{a.classes?.name} · {format(new Date(a.created_at), "dd MMM yyyy HH:mm")}</div>
           </div>
         </div>
         <div className="flex gap-1">
-          <Button size="sm" variant="ghost" onClick={onPin} title={lang === "id" ? "Sematkan" : "Pin"}><Pin className={`size-4 ${a.pinned ? "text-guru" : "text-muted-foreground"}`} /></Button>
+          <Button size="sm" variant="ghost" onClick={onPin} title={lang === "id" ? "Sematkan" : "Pin"}><Pin className={`size-4 ${a.pinned ? "text-guru-ink" : "text-muted-foreground"}`} /></Button>
           <Button size="sm" variant="ghost" onClick={onDelete}><Trash2 className="size-4 text-destructive" /></Button>
         </div>
       </div>
@@ -183,7 +183,7 @@ function AnnouncementCard({ a, onDelete, onPin, lang }: { a: any; onDelete: () =
           <ul className="space-y-2">
             {a.comments.map((c: any) => (
               <li key={c.id} className="rounded-lg bg-card p-2 text-sm shadow-soft">
-                <div className="font-display font-semibold text-primary">{c.name}</div>
+                <div className="font-display font-semibold text-primary-ink">{c.name}</div>
                 <div className="text-foreground/80">{c.body}</div>
               </li>
             ))}

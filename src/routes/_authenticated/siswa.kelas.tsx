@@ -104,9 +104,9 @@ function SiswaKelasPage() {
           {enrollments.map((e: any) => (
             <div key={e.id} className="flex flex-col rounded-2xl border-2 border-border bg-card p-5 shadow-card-rpg">
               <div className="flex items-start justify-between gap-3">
-                <div className="grid size-12 place-items-center rounded-xl bg-gradient-hero text-white"><BookOpen className="size-5" /></div>
+                <div className="grid size-12 place-items-center rounded-xl bg-gradient-hero text-on-color"><BookOpen className="size-5" /></div>
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-siswa/15 px-2.5 py-1 text-xs font-semibold text-siswa">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-siswa/15 px-2.5 py-1 text-xs font-semibold text-siswa-ink">
                     <Check className="size-3.5" /> {t("joinedStatus")}
                   </span>
                   <Button size="sm" variant="ghost" className="h-8 w-8 p-0" onClick={() => { if (confirm(lang === "id" ? "Keluar dari kelas ini?" : "Leave this class?")) leaveMut.mutate(e.id); }}><LogOut className="size-4 text-destructive" /></Button>
@@ -116,7 +116,7 @@ function SiswaKelasPage() {
               {(e.classes?.subjects && e.classes.subjects.length > 0) ? (
                 <div className="mt-1 flex flex-wrap gap-1">
                   {e.classes.subjects.map((s: string) => (
-                    <span key={s} className="rounded-full bg-siswa/15 px-2 py-0.5 text-xs font-semibold text-siswa">{s}</span>
+                    <span key={s} className="rounded-full bg-siswa/15 px-2 py-0.5 text-xs font-semibold text-siswa-ink">{s}</span>
                   ))}
                 </div>
               ) : (

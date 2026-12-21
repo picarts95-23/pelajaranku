@@ -12,6 +12,7 @@ import { AiAssistant } from "@/components/ai-assistant";
 import { useAuth } from "@/lib/auth-context";
 import { useLang, type Key } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { ExpandableText } from "@/components/expandable-text";
 import { resolveAvatar } from "@/lib/character-roster";
 import { supabase } from "@/integrations/supabase/client";
 import { useUnseenCount } from "@/lib/notifications";
@@ -100,7 +101,7 @@ export function DashboardShell({
       <header className="sticky top-0 z-40 border-b-2 border-border bg-card/85 backdrop-blur-lg">
         <div className="dashboard-topbar mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 sm:flex sm:justify-between sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
-            <Button size="icon" variant="ghost" className="lg:hidden" onClick={() => setOpen((v) => !v)} aria-label="Menu">
+            <Button size="icon" variant="ghost" className="lg:hidden" onClick={() => setOpen((v) => !v)} aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open} aria-controls="dashboard-navigation">
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </Button>
             <Link to="/" className="flex items-center gap-2">
@@ -135,8 +136,8 @@ export function DashboardShell({
 
       <div className="mx-auto flex max-w-[1400px] gap-6 px-2 sm:px-4 lg:px-6">
         {/* Sidebar */}
-        <aside className={cn(
-          "dashboard-sidebar fixed left-0 z-30 flex w-64 shrink-0 flex-col border-r-2 border-border bg-card p-3 transition-transform lg:sticky lg:translate-x-0",
+        <aside id="dashboard-navigation" aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} className={cn(
+          "dashboard-sidebar fixed left-0 z-30 flex w-[min(16rem,calc(100vw-2.5rem))] shrink-0 flex-col border-r-2 border-border bg-card p-3 shadow-magic transition-transform lg:sticky lg:w-64 lg:translate-x-0 lg:shadow-none",
           open ? "translate-x-0" : "-translate-x-full",
         )}>
           <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pr-1">
@@ -153,16 +154,16 @@ export function DashboardShell({
                     "flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-display font-semibold transition-all",
                     active
                       ? accent === "guru"
-                        ? "bg-guru text-white shadow-soft"
-                        : "bg-siswa text-white shadow-soft"
+                        ? "bg-guru text-on-color shadow-soft"
+                        : "bg-siswa text-on-color shadow-soft"
                       : "text-foreground/80 hover:bg-muted",
                   )}
                 >
-                  <Icon className="size-4" /> <span className="flex-1">{t(item.key)}</span>
+                  <Icon className="size-5 shrink-0" /> <span className="min-w-0 flex-1 leading-snug">{t(item.key)}</span>
                   {badge > 0 && (
                     <span className={cn(
                       "grid min-w-5 place-items-center rounded-full px-1.5 text-[10px] font-bold",
-                      active ? "bg-white text-siswa" : "bg-destructive text-white",
+                      active ? "bg-card text-siswa-ink" : "bg-destructive text-on-color",
                     )}>
                       {badge > 9 ? "9+" : badge}
                     </span>
@@ -207,13 +208,13 @@ export function StatCard({
   icon: ReactNode; label: string; value: string | number; tint: string; sub?: string;
 }) {
   return (
-    <div className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
+    <div className="h-full rounded-2xl border-2 border-border bg-card p-3 shadow-card-rpg sm:p-4">
       <div className="flex items-center gap-3">
-        <div className={`grid size-12 place-items-center rounded-xl ${tint} text-white shadow-soft`}>{icon}</div>
-        <div className="min-w-0">
-          <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
-          <div className="font-display text-2xl font-bold leading-tight">{value}</div>
-          {sub && <div className="text-xs text-muted-foreground">{sub}</div>}
+        <div className={`grid size-11 shrink-0 place-items-center rounded-xl sm:size-12 ${tint} text-on-color shadow-soft`}>{icon}</div>
+        <div className="min-w-0 flex-1">
+          <div className="text-xs font-semibold uppercase leading-snug tracking-wide text-muted-foreground">{label}</div>
+          <div className="font-display text-2xl font-bold leading-tight tabular-nums">{value}</div>
+          {sub && <div className="text-xs leading-snug text-muted-foreground">{sub}</div>}
         </div>
       </div>
     </div>
@@ -226,19 +227,19 @@ export function PageHeader({
   title: string; subtitle?: string; actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6 grid min-w-0 grid-cols-1 items-end gap-3 sm:flex sm:justify-between">
+    <div className="mb-5 grid min-w-0 grid-cols-1 items-start gap-3 sm:mb-6 sm:flex sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="font-display text-2xl font-bold sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
+        <h1 className="font-display text-2xl font-bold leading-tight sm:text-3xl">{title}</h1>
+        {subtitle && <ExpandableText className="mt-1 text-sm text-muted-foreground">{subtitle}</ExpandableText>}
       </div>
-      {actions && <div className="flex min-w-0 flex-wrap gap-2 sm:shrink-0">{actions}</div>}
+      {actions && <div className="flex min-w-0 flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">{actions}</div>}
     </div>
   );
 }
 
 export function EmptyState({ message }: { message: string }) {
   return (
-    <div className="rounded-2xl border-2 border-dashed border-border bg-muted/30 p-10 text-center text-sm text-muted-foreground">
+    <div className="rounded-2xl border-2 border-dashed border-border bg-muted/30 p-6 text-center text-sm text-muted-foreground sm:p-10">
       {message}
     </div>
   );

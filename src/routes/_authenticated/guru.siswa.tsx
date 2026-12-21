@@ -144,23 +144,23 @@ function GuruSiswaPage() {
       {filtered.length === 0 ? (
         <EmptyState message={t("empty")} />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border-2 border-border bg-card shadow-card-rpg">
-          <table className="w-full min-w-[520px] text-sm">
+        <div className="app-table-scroll max-w-full overflow-x-auto rounded-2xl border-2 border-border bg-card shadow-card-rpg" role="region" aria-label={lang === "id" ? "Daftar siswa. Geser horizontal untuk melihat semua kolom." : "Student list. Scroll horizontally to see every column."} tabIndex={0}>
+          <table className="w-full min-w-max text-sm">
             <thead className="bg-muted/60 text-left text-xs uppercase tracking-wider text-muted-foreground">
               <tr>
-                <th className="px-4 py-3">{t("fullName")}</th>
-                <th className="px-4 py-3 hidden sm:table-cell">{t("schoolId")}</th>
-                <th className="px-4 py-3 hidden md:table-cell">{t("navClasses")}</th>
-                <th className="px-4 py-3 text-right">{t("level")}</th>
-                <th className="px-4 py-3 text-right">{t("xp")}</th>
-                <th className="px-4 py-3 text-right hidden sm:table-cell">{t("coins")}</th>
-                <th className="px-4 py-3 text-right" />
+                <th className="sticky left-0 z-20 min-w-[190px] max-w-[240px] whitespace-nowrap bg-muted px-4 py-3 shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">{t("fullName")}</th>
+                <th className="hidden whitespace-nowrap px-4 py-3 sm:table-cell">{t("schoolId")}</th>
+                <th className="hidden whitespace-nowrap px-4 py-3 md:table-cell">{t("navClasses")}</th>
+                <th className="min-w-16 whitespace-nowrap px-4 py-3 text-right">{t("level")}</th>
+                <th className="min-w-16 whitespace-nowrap px-4 py-3 text-right">{t("xp")}</th>
+                <th className="hidden min-w-16 whitespace-nowrap px-4 py-3 text-right sm:table-cell">{t("coins")}</th>
+                <th className="min-w-[112px] whitespace-nowrap px-4 py-3 text-right" />
               </tr>
             </thead>
             <tbody>
               {filtered.map((s) => (
                 <tr key={s.id} className="border-t border-border">
-                  <td className="px-4 py-3 font-display font-semibold">
+                  <td className="sticky left-0 z-10 min-w-[190px] max-w-[240px] bg-card px-4 py-3 font-display font-semibold shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">
                     <div className="flex items-center gap-3">
                       <img
                         src={resolveAvatar(s, "siswa")}
@@ -179,17 +179,17 @@ function GuruSiswaPage() {
                     )}
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 font-display text-xs font-bold text-primary">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 font-display text-xs font-bold text-primary-ink">
                       <Star className="size-3" /> {s.level}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <span className="inline-flex items-center gap-1 font-display text-xs font-bold text-xp">
+                    <span className="inline-flex items-center gap-1 font-display text-xs font-bold text-xp-ink">
                       <Trophy className="size-3" /> {s.xp}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right hidden sm:table-cell">
-                    <span className="inline-flex items-center gap-1 text-xs text-coin font-display font-bold"><Coins className="size-3" /> {s.coins}</span>
+                    <span className="inline-flex items-center gap-1 text-xs text-coin-ink font-display font-bold"><Coins className="size-3" /> {s.coins}</span>
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex justify-end gap-2">
@@ -233,9 +233,9 @@ function GuruSiswaPage() {
               </div>
 
               <div className="grid grid-cols-3 gap-2">
-                <StatBox icon={<Star className="size-4 text-primary" />} label={t("level")} value={selected.level} />
-                <StatBox icon={<Trophy className="size-4 text-xp" />} label={t("xp")} value={selected.xp} />
-                <StatBox icon={<Coins className="size-4 text-coin" />} label={t("coins")} value={selected.coins} />
+                <StatBox icon={<Star className="size-4 text-primary-ink" />} label={t("level")} value={selected.level} />
+                <StatBox icon={<Trophy className="size-4 text-xp-ink" />} label={t("xp")} value={selected.xp} />
+                <StatBox icon={<Coins className="size-4 text-coin-ink" />} label={t("coins")} value={selected.coins} />
               </div>
 
               <dl className="grid gap-3 text-sm">

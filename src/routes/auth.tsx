@@ -161,14 +161,14 @@ function AuthPage() {
       <div className="absolute -left-20 top-10 -z-10 size-72 rounded-full bg-accent/30 blur-3xl" />
       <div className="absolute -right-10 bottom-10 -z-10 size-80 rounded-full bg-primary/25 blur-3xl" />
 
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5">
         <Link to="/" className="flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" /> {lang === "id" ? "Kembali" : "Back"}
         </Link>
         <LangToggle />
       </header>
 
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 pb-12 md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-10 sm:px-6 sm:pb-12 md:grid-cols-2">
         {/* Left poster */}
         <motion.div
           initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}
@@ -205,7 +205,7 @@ function AuthPage() {
         {/* Form */}
         <motion.div
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-          className="rounded-3xl border-2 border-border bg-card p-6 shadow-magic sm:p-8"
+          className="rounded-3xl border-2 border-border bg-card p-4 shadow-magic sm:p-8"
         >
           {/* Mode switch */}
           {reset === "success" && (
@@ -222,13 +222,13 @@ function AuthPage() {
           )}
 
           {/* Mode switch */}
-          <div className="mb-6 inline-flex rounded-full border-2 border-border bg-muted p-1">
+          <div className="mb-6 flex w-full rounded-full border-2 border-border bg-muted p-1">
             {(["login", "signup"] as const).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
-                className={`rounded-full px-5 py-2 text-sm font-display font-semibold transition-all ${
+                className={`min-h-11 flex-1 rounded-full px-4 py-2 text-sm font-display font-semibold transition-all ${
                   mode === m
                     ? "bg-gradient-magic text-primary-foreground shadow-soft"
                     : "text-muted-foreground"
@@ -251,7 +251,7 @@ function AuthPage() {
                 }[r];
                 return (
                   <button key={r} type="button" onClick={() => setRole(r)}
-                    className={`rounded-2xl border-2 px-3 py-3 text-left font-display transition-all ${
+                    className={`min-w-0 rounded-2xl border-2 px-2 py-3 text-left font-display transition-all sm:px-3 ${
                       role === r ? `${meta.border} ${meta.bg} shadow-soft` : "border-border bg-card hover:border-foreground/30"
                     }`}>
                     <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{meta.emoji} {r === "admin" ? "Admin" : r === "guru" ? "Guru" : "Siswi"}</div>
@@ -272,7 +272,7 @@ function AuthPage() {
                   menaikkan peran Anda menjadi admin secara otomatis.
                 </p>
                 <p className="mt-2 text-muted-foreground">
-                  Belum mengatur email admin? Jalankan <a href="/setup" className="font-semibold text-primary underline-offset-2 hover:underline">Wizard Setup</a> untuk konfigurasi awal.
+                  Belum mengatur email admin? Jalankan <a href="/setup" className="font-semibold text-primary-ink underline-offset-2 hover:underline">Wizard Setup</a> untuk konfigurasi awal.
                 </p>
               </div>
               <Button type="button" className="w-full" onClick={() => setMode("login")}>

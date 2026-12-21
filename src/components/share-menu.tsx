@@ -33,10 +33,10 @@ export function ShareMenu({ message, subject, url, label }: ShareMenuProps) {
   const title = subject ?? (lang === "id" ? "Info Tugas" : "Assignment Info");
 
   const targets = [
-    { key: "wa", label: "WhatsApp", icon: MessageCircle, href: `https://wa.me/?text=${enc}`, cls: "text-emerald-600" },
-    { key: "tg", label: "Telegram", icon: Send, href: `https://t.me/share/url?url=${encodeURIComponent(url ?? "")}&text=${enc}`, cls: "text-sky-600" },
-    { key: "fb", label: "Facebook", icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url ?? (typeof window !== "undefined" ? window.location.origin : ""))}&quote=${enc}`, cls: "text-blue-600" },
-    { key: "mail", label: "Email", icon: Mail, href: `mailto:?subject=${encodeURIComponent(title)}&body=${enc}`, cls: "text-amber-600" },
+    { key: "wa", label: "WhatsApp", icon: MessageCircle, href: `https://wa.me/?text=${enc}`, cls: "text-theme-emerald-600" },
+    { key: "tg", label: "Telegram", icon: Send, href: `https://t.me/share/url?url=${encodeURIComponent(url ?? "")}&text=${enc}`, cls: "text-theme-sky-600" },
+    { key: "fb", label: "Facebook", icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url ?? (typeof window !== "undefined" ? window.location.origin : ""))}&quote=${enc}`, cls: "text-theme-blue-600" },
+    { key: "mail", label: "Email", icon: Mail, href: `mailto:?subject=${encodeURIComponent(title)}&body=${enc}`, cls: "text-theme-amber-600" },
   ];
 
   const copy = async () => {
@@ -65,7 +65,7 @@ export function ShareMenu({ message, subject, url, label }: ShareMenuProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="sm" variant="ghost" title={lang === "id" ? "Bagikan info tugas" : "Share assignment"}>
-          <Share2 className="size-4 text-guru" />
+          <Share2 className="size-4 text-guru-ink" />
           {label && <span className="ml-1 text-xs">{label}</span>}
         </Button>
       </DialogTrigger>
@@ -94,7 +94,7 @@ export function ShareMenu({ message, subject, url, label }: ShareMenuProps) {
               <span className="text-xs">{lang === "id" ? "Salin" : "Copy"}</span>
             </Button>
             <Button variant="outline" className="justify-start gap-2" onClick={nativeShare}>
-              <Share2 className="size-4 text-guru" />
+              <Share2 className="size-4 text-guru-ink" />
               <span className="text-xs">{lang === "id" ? "Bagikan…" : "Share…"}</span>
             </Button>
           </div>

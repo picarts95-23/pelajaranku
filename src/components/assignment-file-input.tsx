@@ -78,14 +78,14 @@ export function AssignmentFileInput({
   return (
     <div className="rounded-xl border-2 border-dashed border-border p-3 space-y-2">
       <Label className="flex items-center gap-1.5 text-xs">
-        <Paperclip className="size-3.5 text-guru" />
+        <Paperclip className="size-3.5 text-guru-ink" />
         {label ?? (lang === "id" ? "Lampiran Berkas (Word/PDF/PPT/Excel/Gambar, maks 20 MB)" : "File attachment (Word/PDF/PPT/Excel/Image, max 20 MB)")}
       </Label>
 
       {value.attachment_url ? (
         <div className="flex items-center justify-between gap-2 rounded-lg bg-muted/50 px-3 py-2 text-xs">
           <span className="flex min-w-0 items-center gap-1.5">
-            <FileText className="size-4 shrink-0 text-guru" />
+            <FileText className="size-4 shrink-0 text-guru-ink" />
             <span className="truncate">{value.attachment_name || value.attachment_url}</span>
           </span>
           <Button type="button" size="icon" variant="ghost" className="size-7 shrink-0" onClick={() => onChange(emptyAttachment())}>
@@ -98,7 +98,7 @@ export function AssignmentFileInput({
           accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.odp,.ods,.txt,.csv,.rtf,.zip,image/*,application/pdf"
           onChange={onFile}
           disabled={uploading}
-          className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-guru file:px-3 file:py-1.5 file:text-white"
+          className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-guru file:px-3 file:py-1.5 file:text-on-color"
         />
       )}
 

@@ -124,7 +124,7 @@ export function RekapHalaqoh({ classId, students }: { classId: string; students:
     <div className="rounded-3xl border-2 border-guru/30 bg-card p-4 shadow-card-rpg sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-display text-base font-bold flex items-center gap-2 sm:text-lg">
-          <BookOpenCheck className="size-5 text-guru" />
+          <BookOpenCheck className="size-5 text-guru-ink" />
           {lang === "id" ? "Rekap Kelas Halaqoh (Mutaba'ah)" : "Halaqoh Class Recap (Mutaba'ah)"}
         </h3>
         {withData.length > 0 && (
@@ -161,27 +161,27 @@ export function RekapHalaqoh({ classId, students }: { classId: string; students:
             <Stat label={lang === "id" ? "Total Setoran" : "Sessions"} value={classAvg.sessions} plain />
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border-2 border-border">
-            <table className="w-full min-w-[820px] text-sm">
+          <div className="app-table-scroll max-w-full overflow-x-auto rounded-2xl border-2 border-border" role="region" aria-label={lang === "id" ? "Rekap Halaqoh. Geser horizontal untuk melihat semua kolom." : "Halaqoh recap. Scroll horizontally to see every column."} tabIndex={0}>
+            <table className="w-full min-w-max text-sm">
               <thead className="bg-muted/60 text-left text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2">#</th>
-                  <th className="px-3 py-2">{lang === "id" ? "Nama" : "Name"}</th>
-                  <th className="px-3 py-2 text-center">{lang === "id" ? "Setoran" : "Sessions"}</th>
-                  <th className="px-3 py-2 text-center">Ziyadah</th>
-                  <th className="px-3 py-2 text-center">Muroja'ah</th>
-                  <th className="px-3 py-2 text-center">Tilawah</th>
-                  <th className="px-3 py-2 text-center">Iqro</th>
-                  <th className="px-3 py-2 text-center">{lang === "id" ? "Halaman" : "Pages"}</th>
-                  <th className="px-3 py-2 text-center">{lang === "id" ? "Akumulasi" : "Accum."}</th>
-                  <th className="px-3 py-2 text-center">{lang === "id" ? "Progres" : "Trend"}</th>
+                  <th className="sticky left-0 z-30 w-12 min-w-12 whitespace-nowrap bg-muted px-3 py-2">#</th>
+                  <th className="sticky left-12 z-30 min-w-[180px] max-w-[240px] whitespace-nowrap bg-muted px-3 py-2 shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">{lang === "id" ? "Nama" : "Name"}</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">{lang === "id" ? "Setoran" : "Sessions"}</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">Ziyadah</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">Muroja'ah</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">Tilawah</th>
+                  <th className="min-w-16 whitespace-nowrap px-3 py-2 text-center">Iqro</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">{lang === "id" ? "Halaman" : "Pages"}</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">{lang === "id" ? "Akumulasi" : "Accum."}</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">{lang === "id" ? "Progres" : "Trend"}</th>
                 </tr>
               </thead>
               <tbody>
                 {perStudent.map((s, i) => (
                   <tr key={s.id} className="border-t border-border">
-                    <td className="px-3 py-2 text-muted-foreground">{i + 1}</td>
-                    <td className="px-3 py-2">
+                    <td className="sticky left-0 z-10 w-12 min-w-12 bg-card px-3 py-2 text-muted-foreground">{i + 1}</td>
+                    <td className="sticky left-12 z-10 min-w-[180px] max-w-[240px] bg-card px-3 py-2 shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">
                       <div className="font-display font-semibold">{s.name}</div>
                       {s.lastDate && (
                         <div className="text-[11px] text-muted-foreground">
@@ -202,7 +202,7 @@ export function RekapHalaqoh({ classId, students }: { classId: string; students:
                       {s.delta == null ? (
                         <span className="text-xs text-muted-foreground">—</span>
                       ) : s.delta > 1 ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600"><TrendingUp className="size-3.5" />+{s.delta}</span>
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-theme-emerald-600"><TrendingUp className="size-3.5" />+{s.delta}</span>
                       ) : s.delta < -1 ? (
                         <span className="inline-flex items-center gap-1 text-xs font-semibold text-destructive"><TrendingDown className="size-3.5" />{s.delta}</span>
                       ) : (
@@ -230,7 +230,7 @@ function Stat({ label, value, big, plain }: { label: string; value: number | nul
   return (
     <div className={`rounded-2xl border-2 px-3 py-2 text-center ${big ? "border-guru/40 bg-guru/5" : "border-border bg-muted/30"}`}>
       <div className="text-[10px] font-display font-bold uppercase tracking-wide text-muted-foreground">{label}</div>
-      <div className={`font-display font-bold ${big ? "text-2xl text-guru" : "text-lg"}`}>{value ?? "—"}</div>
+      <div className={`font-display font-bold ${big ? "text-2xl text-guru-ink" : "text-lg"}`}>{value ?? "—"}</div>
       {!plain && value != null && big && (
         <div className="text-[10px] text-muted-foreground">{predikatOf(value, "id")}</div>
       )}

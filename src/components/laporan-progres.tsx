@@ -12,9 +12,9 @@ import { predikatOf } from "@/lib/mutabaah";
 const isHalaqoh = (subject?: string | null) => !!subject && /halaqoh|tahfidz|qur'?an/i.test(subject);
 
 function predicate(score: number, lang: string) {
-  if (score >= 90) return { label: "A", tone: "text-emerald-600" };
-  if (score >= 80) return { label: "B", tone: "text-xp" };
-  if (score >= 70) return { label: "C", tone: "text-coin" };
+  if (score >= 90) return { label: "A", tone: "text-theme-emerald-600" };
+  if (score >= 80) return { label: "B", tone: "text-xp-ink" };
+  if (score >= 70) return { label: "C", tone: "text-coin-ink" };
   return { label: lang === "id" ? "Perlu Perbaikan" : "Needs work", tone: "text-destructive" };
 }
 
@@ -183,7 +183,7 @@ export function LaporanProgres() {
             return (
               <div key={s.subject} className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
                 <div className="flex items-center gap-2">
-                  {s.halaqoh ? <BookOpenCheck className="size-5 text-emerald-600" /> : <BarChart3 className="size-5 text-guru" />}
+                  {s.halaqoh ? <BookOpenCheck className="size-5 text-theme-emerald-600" /> : <BarChart3 className="size-5 text-guru-ink" />}
                   <h3 className="truncate font-display font-bold">{s.subject}</h3>
                 </div>
                 <div className="mt-2 flex items-end justify-between">
@@ -201,7 +201,7 @@ export function LaporanProgres() {
 
       <div className="rounded-2xl border-2 border-border bg-card shadow-card-rpg">
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-          <Users2 className="size-5 text-guru" />
+          <Users2 className="size-5 text-guru-ink" />
           <h3 className="font-display font-bold">{lang === "id" ? "Progres per Siswa" : "Per-Student Progress"}</h3>
         </div>
         {perStudent.length === 0 ? (
@@ -228,8 +228,8 @@ export function LaporanProgres() {
                         {s.avg != null ? <span className={`font-display font-bold ${p?.tone}`}>{s.avg}% · {p?.label}</span> : <span className="text-muted-foreground">—</span>}
                       </td>
                       <td className="px-4 py-3 text-center text-muted-foreground">{s.count}</td>
-                      <td className="px-4 py-3 text-right"><span className="rounded-full bg-xp/15 px-2 py-0.5 font-display text-xs font-bold text-xp">{s.xp.toLocaleString()}</span></td>
-                      <td className="px-4 py-3 text-right"><span className="rounded-full bg-coin/15 px-2 py-0.5 font-display text-xs font-bold text-coin">{s.coins.toLocaleString()}</span></td>
+                      <td className="px-4 py-3 text-right"><span className="rounded-full bg-xp/15 px-2 py-0.5 font-display text-xs font-bold text-xp-ink">{s.xp.toLocaleString()}</span></td>
+                      <td className="px-4 py-3 text-right"><span className="rounded-full bg-coin/15 px-2 py-0.5 font-display text-xs font-bold text-coin-ink">{s.coins.toLocaleString()}</span></td>
                     </tr>
                   );
                 })}
@@ -240,15 +240,15 @@ export function LaporanProgres() {
       </div>
 
       {halaqohActive && filteredMutabaah.length > 0 && (
-        <div className="mt-6 rounded-2xl border-2 border-emerald-500/30 bg-emerald-500/5 shadow-card-rpg">
-          <div className="flex items-center gap-2 border-b border-emerald-500/20 px-4 py-3">
-            <BookOpenCheck className="size-5 text-emerald-600" />
-            <h3 className="font-display font-bold text-emerald-700">{lang === "id" ? "Detail Mutaba'ah Halaqoh Qur'an" : "Halaqoh Qur'an Mutaba'ah Detail"}</h3>
+        <div className="mt-6 rounded-2xl border-2 border-theme-emerald-500/30 bg-theme-emerald-500/5 shadow-card-rpg">
+          <div className="flex items-center gap-2 border-b border-theme-emerald-500/20 px-4 py-3">
+            <BookOpenCheck className="size-5 text-theme-emerald-600" />
+            <h3 className="font-display font-bold text-theme-emerald-700">{lang === "id" ? "Detail Mutaba'ah Halaqoh Qur'an" : "Halaqoh Qur'an Mutaba'ah Detail"}</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-emerald-500/20 text-left text-xs text-muted-foreground">
+                <tr className="border-b border-theme-emerald-500/20 text-left text-xs text-muted-foreground">
                   <th className="px-4 py-2 font-display">{lang === "id" ? "Siswa" : "Student"}</th>
                   <th className="px-4 py-2 font-display">{lang === "id" ? "Jenis" : "Type"}</th>
                   <th className="px-4 py-2 font-display">Surah</th>
@@ -261,14 +261,14 @@ export function LaporanProgres() {
               </thead>
               <tbody>
                 {filteredMutabaah.slice(0, 100).map((m: any, i: number) => (
-                  <tr key={i} className="border-b border-emerald-500/10 last:border-0">
+                  <tr key={i} className="border-b border-theme-emerald-500/10 last:border-0">
                     <td className="px-4 py-2.5 font-display font-semibold">{profName(m.student_id)}</td>
                     <td className="px-4 py-2.5 capitalize text-muted-foreground">{m.setoran_kind || m.session_type}</td>
                     <td className="px-4 py-2.5 text-muted-foreground">{m.surah ?? "—"}{m.pages_count != null ? ` · ${m.pages_count} hlm` : ""}</td>
                     <td className="px-4 py-2.5 text-center">{m.tajwid_score}</td>
                     <td className="px-4 py-2.5 text-center">{m.kelancaran_score}</td>
                     <td className="px-4 py-2.5 text-center">{m.fashohah_score}</td>
-                    <td className="px-4 py-2.5 text-center font-display font-bold text-emerald-700">{m.total_score} · {predikatOf(m.total_score, lang)}</td>
+                    <td className="px-4 py-2.5 text-center font-display font-bold text-theme-emerald-700">{m.total_score} · {predikatOf(m.total_score, lang)}</td>
                     <td className="px-4 py-2.5 text-muted-foreground">{m.session_date}</td>
                   </tr>
                 ))}

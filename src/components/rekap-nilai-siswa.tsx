@@ -6,12 +6,13 @@ import { useLang } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { computeTpRecap, type Weights } from "@/lib/tp-recap";
 import { applyStudentProgress, type ProgressRecord } from "@/lib/student-progress";
+import { ExpandableText } from "@/components/expandable-text";
 
 function predicate(score: number | null, lang: string) {
   if (score === null) return { label: "—", tone: "text-muted-foreground", bar: "bg-muted" };
-  if (score >= 90) return { label: "A", tone: "text-emerald-600", bar: "bg-emerald-500" };
-  if (score >= 80) return { label: "B", tone: "text-xp", bar: "bg-xp" };
-  if (score >= 70) return { label: "C", tone: "text-coin", bar: "bg-coin" };
+  if (score >= 90) return { label: "A", tone: "text-theme-emerald-600", bar: "bg-theme-emerald-500" };
+  if (score >= 80) return { label: "B", tone: "text-xp-ink", bar: "bg-xp" };
+  if (score >= 70) return { label: "C", tone: "text-coin-ink", bar: "bg-coin" };
   return { label: lang === "id" ? "Perlu Perbaikan" : "Needs work", tone: "text-destructive", bar: "bg-destructive" };
 }
 
@@ -83,18 +84,18 @@ export function RekapNilaiSiswa({ compact = false }: { compact?: boolean }) {
   const shown = compact ? rows.slice(0, 4) : rows;
   return (
     <div className="rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
-      <h2 className="mb-1 flex items-center gap-2 font-display text-lg font-bold sm:text-xl"><BarChart3 className="size-5 text-accent" />{lang === "id" ? "Rekap Nilai & TP per Mata Pelajaran" : "Grade & Objective Recap"}</h2>
+      <h2 className="mb-1 flex items-center gap-2 font-display text-lg font-bold sm:text-xl"><BarChart3 className="size-5 text-accent-ink" />{lang === "id" ? "Rekap Nilai & TP per Mata Pelajaran" : "Grade & Objective Recap"}</h2>
       <p className="mb-4 text-xs text-muted-foreground">Nilai akhir dihitung dari TP sumatif, adab, dan absensi sesuai bobot sekolah. Latihan AI merupakan nilai tambahan.</p>
       {isLoading ? <div className="py-6 text-center text-sm text-muted-foreground">Memuat…</div> : !shown.length ? <div className="rounded-2xl border-2 border-dashed border-border bg-muted/30 p-5 text-center text-sm text-muted-foreground">Belum ada rekap. Gabung kelas dan kerjakan tugas dulu, ya!</div> : <div className="space-y-3">
         {shown.map((r) => {
           const pred = predicate(r.final, lang);
           return <div key={r.key} className="rounded-2xl border-2 border-border bg-muted/30 p-3 sm:p-4">
-            <div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="flex items-center gap-1.5 truncate font-display font-bold"><GraduationCap className="size-4 shrink-0 text-accent" />{r.subject}</div><div className="truncate text-xs text-muted-foreground">{r.className}</div></div><div className="shrink-0 text-right"><div className={`font-display text-2xl font-bold leading-none ${pred.tone}`}>{r.final ?? "—"}</div><div className={`text-[11px] font-display font-bold ${pred.tone}`}>{pred.label}</div></div></div>
+            <div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="flex items-center gap-1.5 font-display font-bold leading-snug"><GraduationCap className="size-4 shrink-0 text-accent-ink" /><span className="min-w-0">{r.subject}</span></div><div className="text-xs text-muted-foreground">{r.className}</div></div><div className="shrink-0 text-right"><div className={`font-display text-2xl font-bold leading-none ${pred.tone}`}>{r.final ?? "—"}</div><div className={`text-[11px] font-display font-bold ${pred.tone}`}>{pred.label}</div></div></div>
             <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-muted"><div className={`h-full rounded-full ${pred.bar}`} style={{ width: `${Math.min(100, r.final ?? 0)}%` }} /></div>
-            {r.tp.length > 0 && <div className="mt-3 grid gap-2 sm:grid-cols-2">{r.tp.map((tp) => <div key={tp.code} className="rounded-xl border border-border bg-card px-3 py-2" title={tp.description}><div className="flex justify-between gap-2 text-sm"><span className="font-display font-bold">{tp.code}</span><span className="font-bold text-primary">{tp.score ?? "—"}</span></div><p className="line-clamp-2 text-xs text-muted-foreground">{tp.description}</p></div>)}</div>}
+            {r.tp.length > 0 && <div className="mt-3 grid gap-2 sm:grid-cols-2">{r.tp.map((tp) => <div key={tp.code} className="rounded-xl border border-border bg-card px-3 py-2" title={tp.description}><div className="flex justify-between gap-2 text-sm"><span className="font-display font-bold">{tp.code}</span><span className="font-bold text-primary-ink">{tp.score ?? "—"}</span></div><ExpandableText className="text-xs text-muted-foreground">{tp.description}</ExpandableText></div>)}</div>}
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"><Metric label="Sumatif TP" weight={`${r.weights.sumatif}%`} value={r.sumatif} /><Metric label="Adab" weight={`${r.weights.adab}%`} value={r.adab} icon={<HeartHandshake className="size-3" />} /><Metric label="Kehadiran" weight={`${r.weights.absensi}%`} value={r.kehadiran} /><Metric label="Latihan AI" weight="Tambahan" value={r.ai} icon={<Sparkles className="size-3" />} /></div>
-            {r.aiFeedback && <div className="mt-3 rounded-xl bg-accent/30 p-3 text-sm"><b>Umpan balik Latihan AI terbaru:</b> {r.aiFeedback}</div>}
-            <p className="mt-3 text-sm text-muted-foreground"><b>Deskripsi:</b> {r.description}</p>
+            {r.aiFeedback && <div className="mt-3 rounded-xl bg-accent/30 p-3 text-sm"><b>Umpan balik Latihan AI terbaru:</b><ExpandableText className="mt-1" lines={3}>{r.aiFeedback}</ExpandableText></div>}
+            <div className="mt-3 text-sm text-muted-foreground"><b>Deskripsi:</b><ExpandableText className="mt-1" lines={3}>{r.description}</ExpandableText></div>
           </div>;
         })}
         {compact && rows.length > shown.length && <div className="flex items-center gap-1 pt-1 text-xs text-muted-foreground"><ChevronRight className="size-3.5" />+{rows.length - shown.length} mata pelajaran lain di halaman Nilai</div>}
@@ -105,5 +106,5 @@ export function RekapNilaiSiswa({ compact = false }: { compact?: boolean }) {
 }
 
 function Metric({ label, weight, value, icon }: { label: string; weight: string; value: number | null; icon?: React.ReactNode }) {
-  return <div className="rounded-xl border border-border bg-card px-2 py-1.5 text-center"><div className="flex items-center justify-center gap-1 text-[10px] font-display font-bold uppercase tracking-wide text-muted-foreground">{icon}{label}<span className="normal-case opacity-70">{weight}</span></div><div className="font-display text-base font-bold">{value ?? "—"}</div></div>;
+  return <div className="rounded-xl border border-border bg-card px-2 py-2 text-center"><div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-0.5 text-[11px] font-display font-bold uppercase leading-snug tracking-wide text-muted-foreground sm:text-xs">{icon}<span>{label}</span><span className="normal-case opacity-70">{weight}</span></div><div className="mt-0.5 font-display text-lg font-bold tabular-nums">{value ?? "—"}</div></div>;
 }

@@ -77,7 +77,7 @@ function LoadingPortal() {
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
-          className="mx-auto grid size-24 place-items-center rounded-full border-4 border-white/40 bg-gradient-magic shadow-glow"
+          className="mx-auto grid size-24 place-items-center rounded-full border-4 border-card/40 bg-gradient-magic shadow-glow"
         >
           <Compass className="size-10 text-primary-foreground" />
         </motion.div>

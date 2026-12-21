@@ -143,13 +143,13 @@ function EditProfil() {
       >
         <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
           <img src={previewSrc} alt="Preview karakter" width={176} height={176}
-               className="size-40 sm:size-44 rounded-3xl object-contain bg-white/20 ring-4 ring-white/40" />
+               className="size-40 sm:size-44 rounded-3xl object-contain bg-card/20 ring-4 ring-card/40" />
           <div>
             <div className="text-sm font-display uppercase tracking-wider opacity-80">{lang === "id" ? "Pratinjau" : "Preview"}</div>
             <h1 className="mt-1 font-display text-3xl font-bold">{form.full_name || (lang === "id" ? "Nama lengkap" : "Full name")}</h1>
             {form.username && <div className="text-sm opacity-90">@{form.username}</div>}
             {selectedChar && (
-              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-sm">
+              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-card/20 px-3 py-1 text-sm">
                 <Sparkles className="size-3.5" /> {selectedChar.name} · {selectedChar.archetype}
               </div>
             )}

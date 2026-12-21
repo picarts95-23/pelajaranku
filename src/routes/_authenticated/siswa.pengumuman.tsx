@@ -125,9 +125,9 @@ function StudentAnnouncementCard({ a, userId, lang, onReact, onComment, onDelete
   return (
     <div className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
       <div className="flex items-center gap-3">
-        <div className="grid size-10 place-items-center rounded-xl bg-gradient-sunset text-white"><Megaphone className="size-4" /></div>
+        <div className="grid size-10 place-items-center rounded-xl bg-gradient-sunset text-on-color"><Megaphone className="size-4" /></div>
         <div>
-          <div className="flex items-center gap-2 font-display font-bold">{a.pinned && <Pin className="size-3.5 text-accent" />}{a.title}</div>
+          <div className="flex items-center gap-2 font-display font-bold">{a.pinned && <Pin className="size-3.5 text-accent-ink" />}{a.title}</div>
           <div className="text-xs text-muted-foreground">{a.classes?.name} · {format(new Date(a.created_at), "dd MMM yyyy HH:mm")}</div>
         </div>
       </div>
@@ -159,7 +159,7 @@ function StudentAnnouncementCard({ a, userId, lang, onReact, onComment, onDelete
             {a.comments.map((c: any) => (
               <li key={c.id} className="flex items-start justify-between gap-2 rounded-lg bg-card p-2 text-sm shadow-soft">
                 <div className="min-w-0">
-                  <div className="font-display font-semibold text-primary">{c.name}{c.user_id === userId && (lang === "id" ? " (Kamu)" : " (You)")}</div>
+                  <div className="font-display font-semibold text-primary-ink">{c.name}{c.user_id === userId && (lang === "id" ? " (Kamu)" : " (You)")}</div>
                   <div className="text-foreground/80">{c.body}</div>
                 </div>
                 {c.user_id === userId && (

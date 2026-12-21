@@ -292,15 +292,15 @@ function GuruPresensiPage() {
           <div className="mb-2 text-xs text-muted-foreground">
             {t("totalMeetings")}: <span className="font-display font-bold text-foreground">{recap.totalMeetings}</span>
           </div>
-          <div className="overflow-x-auto rounded-2xl border-2 border-border bg-card shadow-card-rpg">
-            <table className="w-full text-sm">
+          <div className="app-table-scroll max-w-full overflow-x-auto rounded-2xl border-2 border-border bg-card shadow-card-rpg" role="region" aria-label={lang === "id" ? "Tabel presensi. Geser horizontal untuk melihat semua kolom." : "Attendance table. Scroll horizontally to see every column."} tabIndex={0}>
+            <table className="w-full min-w-max text-sm">
               <thead className="bg-muted/60 text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-3 text-left w-10">#</th>
-                  <th className="px-3 py-3 text-left">{t("fullName")}</th>
-                  <th className="px-3 py-3 text-left">{t("status")}</th>
-                  <th className="px-3 py-3 text-left">{t("keterangan")}</th>
-                  <th className="px-3 py-3 text-right">{t("attendanceScore")}</th>
+                  <th className="sticky left-0 z-30 w-12 min-w-12 whitespace-nowrap bg-muted px-3 py-3 text-left">#</th>
+                  <th className="sticky left-12 z-30 min-w-[180px] max-w-[240px] whitespace-nowrap bg-muted px-3 py-3 text-left shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">{t("fullName")}</th>
+                  <th className="min-w-[250px] whitespace-nowrap px-3 py-3 text-left">{t("status")}</th>
+                  <th className="min-w-[180px] whitespace-nowrap px-3 py-3 text-left">{t("keterangan")}</th>
+                  <th className="min-w-[110px] whitespace-nowrap px-3 py-3 text-right">{t("attendanceScore")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -308,8 +308,8 @@ function GuruPresensiPage() {
                   const r = recap.byStudent[s.id];
                   return (
                     <tr key={s.id} className="border-t border-border align-top">
-                      <td className="px-3 py-3 text-muted-foreground">{i + 1}</td>
-                      <td className="px-3 py-3 font-display font-semibold">
+                      <td className="sticky left-0 z-10 w-12 min-w-12 bg-card px-3 py-3 text-muted-foreground">{i + 1}</td>
+                      <td className="sticky left-12 z-10 min-w-[180px] max-w-[240px] bg-card px-3 py-3 font-display font-semibold shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">
                         {s.full_name}
                         {r && r.total > 0 && (
                           <div className="mt-0.5 text-[11px] font-normal text-muted-foreground">
@@ -323,7 +323,7 @@ function GuruPresensiPage() {
                             <button key={st} onClick={() => setMarks({ ...marks, [s.id]: st })}
                               className={`rounded-lg px-3 py-1 text-xs font-display font-bold capitalize ${
                                 marks[s.id] === st
-                                  ? st === "hadir" ? "bg-xp text-white" : st === "izin" ? "bg-quest text-white" : st === "sakit" ? "bg-coin text-white" : "bg-destructive text-white"
+                                  ? st === "hadir" ? "bg-xp text-on-color" : st === "izin" ? "bg-quest text-on-color" : st === "sakit" ? "bg-coin text-on-color" : "bg-destructive text-on-color"
                                   : "bg-muted text-foreground/70 hover:bg-muted/70"
                               }`}>{t(st)}</button>
                           ))}
@@ -340,8 +340,8 @@ function GuruPresensiPage() {
                       <td className="px-3 py-3 text-right">
                         <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-display text-xs font-bold ${
                           !r || r.total === 0 ? "bg-muted text-muted-foreground"
-                            : r.score >= 75 ? "bg-xp/20 text-xp"
-                            : r.score >= 50 ? "bg-coin/20 text-coin"
+                            : r.score >= 75 ? "bg-xp/20 text-xp-ink"
+                            : r.score >= 50 ? "bg-coin/20 text-coin-ink"
                             : "bg-destructive/20 text-destructive"
                         }`}>
                           <Trophy className="size-3" /> {r ? r.score : 0}

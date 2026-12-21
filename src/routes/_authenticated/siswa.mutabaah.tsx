@@ -55,22 +55,22 @@ function SiswaMutabaahPage() {
       ) : (
         <>
           <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-siswa/40 bg-siswa/5 p-4">
-            <div className="grid size-12 place-items-center rounded-xl bg-gradient-magic text-white"><Sparkles className="size-6" /></div>
+            <div className="grid size-12 place-items-center rounded-xl bg-gradient-magic text-on-color"><Sparkles className="size-6" /></div>
             <div>
               <div className="text-xs text-muted-foreground">{lang === "id" ? "Rata-rata nilai" : "Average score"}</div>
-              <div className="font-display text-2xl font-bold text-primary">{avg ?? "—"} <span className="text-sm font-normal text-muted-foreground">· {list.length} {lang === "id" ? "setoran" : "sessions"}</span></div>
+              <div className="font-display text-2xl font-bold text-primary-ink">{avg ?? "—"} <span className="text-sm font-normal text-muted-foreground">· {list.length} {lang === "id" ? "setoran" : "sessions"}</span></div>
               {last?.predikat && (
                 <div className="text-xs text-muted-foreground">{lang === "id" ? "Predikat terakhir" : "Latest grade"}: <span className="font-display font-semibold text-foreground">{last.predikat}</span></div>
               )}
             </div>
-            <BookOpenCheck className="ml-auto size-8 text-siswa/40" />
+            <BookOpenCheck className="ml-auto size-8 text-siswa-ink/40" />
           </div>
           {byKind.length > 0 && (
             <div className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {byKind.map((k) => (
                 <div key={k.label} className="rounded-2xl border-2 border-border bg-card p-3">
                   <div className="text-xs text-muted-foreground">{k.label}</div>
-                  <div className="font-display text-xl font-bold text-primary">{k.avg ?? "—"}</div>
+                  <div className="font-display text-xl font-bold text-primary-ink">{k.avg ?? "—"}</div>
                   <div className="text-xs text-muted-foreground">{k.count} {lang === "id" ? "setoran" : "sessions"}</div>
                 </div>
               ))}

@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { ArrowRight, Award, BookOpen, BookOpenCheck, CalendarDays, ClipboardList, Coins, Flame, GraduationCap, Heart, Megaphone, MessageCircle, ScrollText, Sparkles, Star, Sword, Trophy, UserCircle2 } from "lucide-react";
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType } from "react";
 import { DashboardShell, StatCard } from "@/components/dashboard-shell";
 import { RekapNilaiSiswa } from "@/components/rekap-nilai-siswa";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { resolveAvatar } from "@/lib/character-roster";
 import { format } from "date-fns";
 import { isActiveStudentWork } from "@/lib/student-work";
+import { ExpandableText } from "@/components/expandable-text";
 
 export const Route = createFileRoute("/_authenticated/dashboard/siswa")({
   head: () => ({ meta: [{ title: "Dashboard Siswa · Pelajaranku" },
@@ -76,7 +77,7 @@ function SiswaDashboard() {
         initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
         className="relative overflow-hidden rounded-3xl border-2 border-border bg-gradient-hero p-4 text-primary-foreground shadow-magic sm:p-6 lg:p-8"
       >
-        <div className="absolute -right-10 -top-10 size-48 rounded-full bg-white/20 blur-3xl" />
+        <div className="absolute -right-10 -top-10 size-48 rounded-full bg-card/20 blur-3xl" />
         <div className="absolute -left-10 -bottom-10 size-56 rounded-full bg-accent/40 blur-3xl" />
         <div className="relative grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
           <div className="min-w-0">
@@ -92,13 +93,13 @@ function SiswaDashboard() {
                 <span className="font-display font-semibold">{t("level")} {level}</span>
                 <span className="opacity-90">{xp % 100} / 100 XP</span>
               </div>
-              <div className="h-3 overflow-hidden rounded-full bg-white/25">
+              <div className="h-3 overflow-hidden rounded-full bg-card/25">
                 <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 1.1, ease: "easeOut" }} className="h-full rounded-full bg-xp shadow-glow" />
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/siswa/tugas"><Button size="sm" variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20">{t("navMyQuests")}</Button></Link>
-              <Link to="/siswa/kelas"><Button size="sm" variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20">{t("myClasses")}</Button></Link>
+              <Link to="/siswa/tugas" className="w-full sm:w-auto"><Button size="sm" variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("navMyQuests")}</Button></Link>
+              <Link to="/siswa/kelas" className="w-full sm:w-auto"><Button size="sm" variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("myClasses")}</Button></Link>
             </div>
           </div>
           <motion.div
@@ -108,7 +109,7 @@ function SiswaDashboard() {
             className="hidden sm:flex justify-center"
           >
             <div className="relative">
-              <div className="absolute inset-0 -z-10 rounded-full bg-white/30 blur-2xl" />
+              <div className="absolute inset-0 -z-10 rounded-full bg-card/30 blur-2xl" />
               <img
                 src={resolveAvatar(profile as any, "siswa")}
                 alt={lang === "id" ? "Karakter siswi faceless berjilbab panjang" : "Faceless muslim girl student character with long hijab"}
@@ -129,9 +130,9 @@ function SiswaDashboard() {
       </section>
 
       <section className="mt-6 grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg">
+        <div className="lg:col-span-2 rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-xl font-bold flex items-center gap-2"><ScrollText className="size-5 text-accent" /> {t("myQuests")}</h2>
+            <h2 className="font-display text-xl font-bold flex items-center gap-2"><ScrollText className="size-5 text-accent-ink" /> {t("myQuests")}</h2>
             <Link to="/siswa/tugas"><Button size="sm" variant="ghost">{lang === "id" ? "Lihat semua" : "View all"} →</Button></Link>
           </div>
           {questsError ? <div role="alert" className="py-8 text-center text-sm text-destructive"><p>{lang === "id" ? "Tugas gagal dimuat." : "Could not load tasks."}</p><Button variant="outline" className="mt-3" onClick={() => void retryQuests()}>{lang === "id" ? "Coba lagi" : "Try again"}</Button></div> : questsPending ? <div role="status" className="py-8 text-center text-sm text-muted-foreground">{lang === "id" ? "Memuat tugas…" : "Loading tasks…"}</div> : activeQuests.length === 0 ? <div className="text-center py-8 text-sm text-muted-foreground">{lang === "id" ? "Tidak ada misi aktif" : "No active missions"}</div> : (
@@ -144,15 +145,15 @@ function SiswaDashboard() {
                     <div className="font-display font-semibold truncate">{q.title}</div>
                     <div className="truncate text-xs text-muted-foreground">{q.classes?.name}{q.due_at ? ` · ${format(new Date(q.due_at), "dd MMM")}` : ""}</div>
                   </div>
-                  <div className="shrink-0 flex items-center gap-1 rounded-full bg-xp/15 px-2.5 py-1 text-xs font-display font-bold text-xp sm:px-3 sm:text-sm"><Sparkles className="size-3.5" /> +{q.xp_reward}</div>
+                  <div className="shrink-0 flex items-center gap-1 rounded-full bg-xp/15 px-2.5 py-1 text-xs font-display font-bold text-xp-ink sm:px-3 sm:text-sm"><Sparkles className="size-3.5" /> +{q.xp_reward}</div>
                 </motion.li>
               ))}
             </ul>
           )}
         </div>
 
-        <div className="rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg">
-          <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><Trophy className="size-5 text-coin" /> {t("leaderboard")}</h2>
+        <div className="rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
+          <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><Trophy className="size-5 text-coin-ink" /> {t("leaderboard")}</h2>
           {leaderboardError ? <div role="alert" className="py-8 text-center text-sm text-destructive"><p>{lang === "id" ? "Peringkat gagal dimuat." : "Could not load ranking."}</p><Button variant="outline" className="mt-3" onClick={() => void retryLeaderboard()}>{lang === "id" ? "Coba lagi" : "Try again"}</Button></div> : leaderboardPending ? <div role="status" className="py-8 text-center text-sm text-muted-foreground">{lang === "id" ? "Memuat peringkat…" : "Loading ranking…"}</div> : leaderboard.length === 0 ? <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div> : (
             <ul className="space-y-2">
               {leaderboard.slice(0, 5).map((p: any, i: number) => {
@@ -188,17 +189,17 @@ function SiswaDashboard() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          <FeatureCard to="/siswa/kelas" icon={BookOpen} title={lang === "id" ? "Kelas" : "Classes"} desc={lang === "id" ? "Lihat & gabung kelas dengan kode dari guru" : "View & join classes with a teacher code"} tint="bg-quest text-white" />
-          <FeatureCard to="/siswa/mapel" icon={GraduationCap} title={lang === "id" ? "Mata Pelajaran & Materi" : "Subjects & Materials"} desc={lang === "id" ? "Jelajahi materi tiap mapel" : "Explore subject materials"} tint="bg-gradient-magic text-white" />
+          <FeatureCard to="/siswa/kelas" icon={BookOpen} title={lang === "id" ? "Kelas" : "Classes"} desc={lang === "id" ? "Lihat & gabung kelas dengan kode dari guru" : "View & join classes with a teacher code"} tint="bg-quest text-on-color" />
+          <FeatureCard to="/siswa/mapel" icon={GraduationCap} title={lang === "id" ? "Mata Pelajaran & Materi" : "Subjects & Materials"} desc={lang === "id" ? "Jelajahi materi tiap mapel" : "Explore subject materials"} tint="bg-gradient-magic text-on-color" />
           <FeatureCard to="/siswa/tugas" icon={ClipboardList} title={lang === "id" ? "Tugas & Latihan" : "Tasks & Practice"} desc={lang === "id" ? "Semua misi, tugas & kuis dalam satu tempat — kerjakan, kirim & dapat XP" : "All missions, tasks & quizzes in one place — submit & earn XP"} tint="bg-accent text-accent-foreground" />
-          <FeatureCard to="/siswa/mutabaah" icon={BookOpenCheck} title={lang === "id" ? "Mutaba'ah Tahfidz" : "Tahfidz Mutaba'ah"} desc={lang === "id" ? "Riwayat penilaian hafalan: Tajwid, Kelancaran, Adab" : "Hifz assessment history: Tajwid, Fluency, Adab"} tint="bg-gradient-hero text-white" />
+          <FeatureCard to="/siswa/mutabaah" icon={BookOpenCheck} title={lang === "id" ? "Mutaba'ah Tahfidz" : "Tahfidz Mutaba'ah"} desc={lang === "id" ? "Riwayat penilaian hafalan: Tajwid, Kelancaran, Adab" : "Hifz assessment history: Tajwid, Fluency, Adab"} tint="bg-gradient-hero text-on-color" />
           <FeatureCard to="/siswa/event" icon={CalendarDays} title={lang === "id" ? "Kegiatan" : "Events"} desc={lang === "id" ? "Pantau agenda & acara kelas dari guru" : "Track class agenda and events from teachers"} tint="bg-gradient-quest text-quest-foreground" />
-          <FeatureCard to="/siswa/pengumuman" icon={Megaphone} title={lang === "id" ? "Papan Pengumuman" : "Announcements"} desc={lang === "id" ? "Baca pengumuman guru, beri reaksi & masukan" : "Read teacher announcements, react & give feedback"} tint="bg-gradient-sunset text-white" />
-          <FeatureCard to="/siswa/status" icon={MessageCircle} title={lang === "id" ? "Status & Interaksi" : "Status & Interaction"} desc={lang === "id" ? "Buat status, komentar, beri emoji & like" : "Post status, comment, emoji & like"} tint="bg-gradient-sunset text-white" />
-          <FeatureCard to="/siswa/profil" icon={UserCircle2} title={lang === "id" ? "Pilih Karakter & Biodata" : "Character & Bio"} desc={lang === "id" ? "Atur avatar, nama akun & profil" : "Set avatar, username & profile"} tint="bg-gradient-hero text-white" />
+          <FeatureCard to="/siswa/pengumuman" icon={Megaphone} title={lang === "id" ? "Papan Pengumuman" : "Announcements"} desc={lang === "id" ? "Baca pengumuman guru, beri reaksi & masukan" : "Read teacher announcements, react & give feedback"} tint="bg-gradient-sunset text-on-color" />
+          <FeatureCard to="/siswa/status" icon={MessageCircle} title={lang === "id" ? "Status & Interaksi" : "Status & Interaction"} desc={lang === "id" ? "Buat status, komentar, beri emoji & like" : "Post status, comment, emoji & like"} tint="bg-gradient-sunset text-on-color" />
+          <FeatureCard to="/siswa/profil" icon={UserCircle2} title={lang === "id" ? "Pilih Karakter & Biodata" : "Character & Bio"} desc={lang === "id" ? "Atur avatar, nama akun & profil" : "Set avatar, username & profile"} tint="bg-gradient-hero text-on-color" />
           <FeatureCard to="/siswa/nilai" icon={GraduationCap} title={lang === "id" ? "Nilai" : "Grades"} desc={lang === "id" ? "Pantau nilai & rapor" : "Track grades & reports"} tint="bg-secondary text-secondary-foreground" />
           <FeatureCard to="/siswa/badge" icon={Award} title={lang === "id" ? "Badge" : "Badges"} desc={lang === "id" ? "Koleksi lencana prestasi" : "Achievement collection"} tint="bg-coin text-quest-foreground" />
-          <FeatureCard to="/siswa/leaderboard" icon={Trophy} title={lang === "id" ? "Papan Peringkat" : "Leaderboard"} desc={lang === "id" ? "Peringkat XP & beri reaksi emoji" : "XP ranking & emoji reactions"} tint="bg-gradient-magic text-white" />
+          <FeatureCard to="/siswa/leaderboard" icon={Trophy} title={lang === "id" ? "Papan Peringkat" : "Leaderboard"} desc={lang === "id" ? "Peringkat XP & beri reaksi emoji" : "XP ranking & emoji reactions"} tint="bg-gradient-magic text-on-color" />
         </div>
 
         <div className="mt-6 rounded-3xl border-2 border-dashed border-border bg-muted/30 p-5">
@@ -220,16 +221,19 @@ function FeatureCard({
 }: {
   to?: string; href?: string; icon: ComponentType<{ className?: string }>; title: string; desc: string; tint: string;
 }) {
-  const inner: ReactNode = (
-    <div className="group relative h-full overflow-hidden rounded-2xl border-2 border-border bg-card p-5 shadow-card-rpg transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-magic">
-      <div className={`mb-3 grid size-12 place-items-center rounded-xl shadow-soft ${tint}`}>
-        <Icon className="size-6" />
+  const titleClass = "rounded-md font-display text-base font-bold leading-snug hover:text-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-lg";
+  return (
+    <article className="group relative h-full overflow-hidden rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-magic sm:p-5">
+      <div className="flex items-start gap-3 sm:block">
+        <div className={`grid size-11 shrink-0 place-items-center rounded-xl shadow-soft sm:mb-3 sm:size-12 ${tint}`}>
+          <Icon className="size-6" />
+        </div>
+        <div className="min-w-0 flex-1 pr-4">
+          <h3>{to ? <Link to={to} className={titleClass}>{title}</Link> : <a href={href} className={titleClass}>{title}</a>}</h3>
+          <ExpandableText className="mt-1 text-sm text-muted-foreground">{desc}</ExpandableText>
+        </div>
       </div>
-      <div className="font-display text-lg font-bold">{title}</div>
-      <div className="mt-1 text-sm text-muted-foreground">{desc}</div>
-      <ArrowRight className="absolute right-4 top-5 size-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
-    </div>
+      <ArrowRight aria-hidden="true" className="absolute right-4 top-5 size-4 text-muted-foreground opacity-70 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+    </article>
   );
-  if (to) return <Link to={to} className="block h-full">{inner}</Link>;
-  return <a href={href} className="block h-full">{inner}</a>;
 }

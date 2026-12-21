@@ -19,11 +19,11 @@ export function LinkFields({
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <div>
-        <Label className="flex items-center gap-1.5"><Link2 className="size-3.5 text-primary" /> {lang === "id" ? "Link Soal" : "Question Link"}</Label>
+        <Label className="flex items-center gap-1.5"><Link2 className="size-3.5 text-primary-ink" /> {lang === "id" ? "Link Soal" : "Question Link"}</Label>
         <Input type="url" inputMode="url" value={quizLink} onChange={(e) => onQuiz(e.target.value)} placeholder="https://quizizz.com/…" />
       </div>
       <div>
-        <Label className="flex items-center gap-1.5"><Gamepad2 className="size-3.5 text-accent" /> {lang === "id" ? "Link Permainan" : "Game Link"}</Label>
+        <Label className="flex items-center gap-1.5"><Gamepad2 className="size-3.5 text-accent-ink" /> {lang === "id" ? "Link Permainan" : "Game Link"}</Label>
         <Input type="url" inputMode="url" value={gameLink} onChange={(e) => onGame(e.target.value)} placeholder="https://wordwall.net/…" />
       </div>
     </div>
@@ -42,7 +42,7 @@ export function LinkBadges({ quizLink, gameLink }: { quizLink?: string | null; g
           target="_blank"
           rel="noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-display font-bold text-primary hover:bg-primary/20"
+          className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-display font-bold text-primary-ink hover:bg-primary/20"
         >
           <Link2 className="size-3.5" /> {lang === "id" ? "Buka Soal" : "Open Quiz"}
         </a>
@@ -53,7 +53,7 @@ export function LinkBadges({ quizLink, gameLink }: { quizLink?: string | null; g
           target="_blank"
           rel="noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-xs font-display font-bold text-accent hover:bg-accent/20"
+          className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-xs font-display font-bold text-accent-ink hover:bg-accent/20"
         >
           <Gamepad2 className="size-3.5" /> {lang === "id" ? "Main Game" : "Play Game"}
         </a>

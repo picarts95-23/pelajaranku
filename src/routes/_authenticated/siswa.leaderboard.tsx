@@ -82,14 +82,14 @@ function SiswaLeaderboardPage() {
               <div key={p.id} className={cn("rounded-2xl border-2 bg-card p-4 shadow-card-rpg", me ? "border-siswa bg-siswa/5" : "border-border")}>
                 <div className="flex items-center gap-3">
                   <div className="grid size-9 place-items-center rounded-lg bg-muted font-display font-bold">
-                    {i === 0 ? <Crown className="size-5 text-coin" /> : i + 1}
+                    {i === 0 ? <Crown className="size-5 text-coin-ink" /> : i + 1}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-display font-bold">{p.full_name}{me && ` (${lang === "id" ? "Kamu" : "You"})`}</div>
                     <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                      <span className="inline-flex items-center gap-1 text-primary"><Star className="size-3" /> Lv {p.level}</span>
-                      <span className="inline-flex items-center gap-1 font-bold text-xp"><Trophy className="size-3" /> {p.xp} XP</span>
-                      <span className="inline-flex items-center gap-1 text-coin"><Coins className="size-3" /> {p.coins}</span>
+                      <span className="inline-flex items-center gap-1 text-primary-ink"><Star className="size-3" /> Lv {p.level}</span>
+                      <span className="inline-flex items-center gap-1 font-bold text-xp-ink"><Trophy className="size-3" /> {p.xp} XP</span>
+                      <span className="inline-flex items-center gap-1 text-coin-ink"><Coins className="size-3" /> {p.coins}</span>
                     </div>
                   </div>
                 </div>

@@ -42,7 +42,7 @@ function PanduanPage() {
     <DashboardShell accent={isGuru ? "guru" : "siswa"}>
       <div className="mx-auto max-w-5xl space-y-6">
         <header className="space-y-2">
-          <div className="flex items-center gap-2 text-primary">
+          <div className="flex items-center gap-2 text-primary-ink">
             <HelpCircle className="h-6 w-6" />
             <h1 className="text-2xl font-black sm:text-3xl">Panduan Pengguna</h1>
           </div>
@@ -79,7 +79,7 @@ function PanduanPage() {
         <DeviceTips device={device} />
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary" /> Cara Mengirim Tugas</h2>
+          <h2 className="text-lg font-bold flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary-ink" /> Cara Mengirim Tugas</h2>
           <div className="grid gap-4 md:grid-cols-2">
             <GuideCard
               icon={<Camera className="h-5 w-5" />}
@@ -149,7 +149,7 @@ function PanduanPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-amber-500" /> Sebelum Kirim, Periksa</h2>
+          <h2 className="text-lg font-bold flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-theme-amber-500" /> Sebelum Kirim, Periksa</h2>
           <Card className="p-4 space-y-2 text-sm">
             <p>• <b>Tenggat waktu</b>: jika sudah lewat, tombol Kirim otomatis dinonaktifkan.</p>
             <p>• <b>Koneksi internet</b>: pastikan sinyal stabil, terutama untuk upload rekaman/foto.</p>
@@ -177,7 +177,7 @@ function PanduanPage() {
         <ResponsiveChecklist />
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold flex items-center gap-2"><Upload className="h-5 w-5 text-primary" /> Pasang di Layar Utama</h2>
+          <h2 className="text-lg font-bold flex items-center gap-2"><Upload className="h-5 w-5 text-primary-ink" /> Pasang di Layar Utama</h2>
           <Card className="p-4 space-y-2 text-sm">
             {device === "hp" && (
               <>
@@ -270,7 +270,7 @@ function GuideCard({ icon, title, steps }: { icon: React.ReactNode; title: strin
   return (
     <Card className="p-4">
       <div className="mb-2 flex items-center gap-2 font-semibold">
-        <span className="text-primary">{icon}</span>{title}
+        <span className="text-primary-ink">{icon}</span>{title}
       </div>
       <ol className="list-decimal space-y-1 pl-5 text-sm">
         {steps.map((s, i) => <li key={i}>{s}</li>)}
@@ -444,10 +444,10 @@ function ResponsiveChecklist() {
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-bold flex items-center gap-2">
-          <CheckCircle2 className="h-5 w-5 text-primary" /> Checklist Uji Tampilan Dashboard Siswa
+          <CheckCircle2 className="h-5 w-5 text-primary-ink" /> Checklist Uji Tampilan Dashboard Siswa
         </h2>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="rounded-full bg-primary/10 px-2 py-0.5 font-display font-bold text-primary">{done}/{total}</span>
+          <span className="rounded-full bg-primary/10 px-2 py-0.5 font-display font-bold text-primary-ink">{done}/{total}</span>
           <Button size="sm" variant="ghost" onClick={reset}>Reset</Button>
         </div>
       </div>

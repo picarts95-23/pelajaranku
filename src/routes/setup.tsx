@@ -201,7 +201,7 @@ TEACHER_ACCESS_CODE="${teacherCode.trim()}"
         </div>
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl border-2 border-border bg-card p-6 shadow-magic sm:p-8">
+          className="rounded-3xl border-2 border-border bg-card p-4 shadow-magic sm:p-8">
           <div className="flex items-start gap-3">
             <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-magic shadow-magic">
               <Rocket className="size-6 text-primary-foreground" />
@@ -216,19 +216,19 @@ TEACHER_ACCESS_CODE="${teacherCode.trim()}"
           </div>
 
           {/* Stepper */}
-          <ol className="mt-6 grid grid-cols-4 gap-2 text-xs">
+          <ol className="mt-6 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
             {["URL & Anon", "Service Key", "Admin & Guru", "Selesai"].map((label, i) => {
               const n = i + 1;
               const active = step === n;
               const done = step > n;
               return (
                 <li key={label} className={`rounded-xl border-2 px-2 py-2 text-center font-display font-semibold transition ${
-                  done ? "border-primary bg-primary/10 text-primary"
+                  done ? "border-primary bg-primary/10 text-primary-ink"
                     : active ? "border-foreground bg-background"
                     : "border-border bg-muted text-muted-foreground"
                 }`}>
                   <div className="text-[10px] uppercase tracking-wider">Langkah {n}</div>
-                  <div className="mt-0.5 truncate">{label}</div>
+                  <div className="mt-0.5 leading-tight">{label}</div>
                 </li>
               );
             })}
@@ -300,7 +300,7 @@ TEACHER_ACCESS_CODE="${teacherCode.trim()}"
                 <StepIntro icon={<ClipboardCheck className="size-5" />} title="Selesai! Salin .env di bawah"
                   hint="Buat file bernama .env di root project, tempel isi di bawah, lalu deploy. Login pertama pakai email admin di atas — akun otomatis jadi admin." />
                 <div className="rounded-2xl border-2 border-primary/30 bg-primary/5 p-4 text-sm">
-                  <div className="flex items-center gap-2 font-display font-semibold text-primary">
+                  <div className="flex items-center gap-2 font-display font-semibold text-primary-ink">
                     <CheckCircle2 className="size-4" /> Ringkasan koneksi
                   </div>
                   <ul className="mt-2 space-y-1 text-muted-foreground">
@@ -378,7 +378,7 @@ function TestButton({ onClick, result, label }: { onClick: () => void; result: T
             ? "border-primary/30 bg-primary/5 text-foreground"
             : "border-destructive/40 bg-destructive/5 text-destructive"
         }`}>
-          {result.status === "ok" ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /> : <XCircle className="mt-0.5 size-4 shrink-0" />}
+          {result.status === "ok" ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary-ink" /> : <XCircle className="mt-0.5 size-4 shrink-0" />}
           <span>{result.message}</span>
         </div>
       )}

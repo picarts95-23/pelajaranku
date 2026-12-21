@@ -54,7 +54,7 @@ export function AiAssistant() {
         <Button
           onClick={() => setOpen(true)}
           variant="guru"
-          className="fixed bottom-5 right-5 z-50 h-14 gap-2 rounded-full px-5 shadow-magic"
+          className="fixed bottom-3 right-3 z-50 size-12 rounded-full p-0 shadow-magic sm:bottom-5 sm:right-5 sm:h-14 sm:w-auto sm:px-5"
           aria-label={t("aiAssistant")}
         >
           <Bot className="size-5" /> <span className="hidden sm:inline">{t("aiAssistant")}</span>
@@ -62,25 +62,25 @@ export function AiAssistant() {
       )}
 
       {open && (
-        <div className="fixed bottom-5 right-5 z-50 flex h-[min(70vh,560px)] w-[min(92vw,400px)] flex-col overflow-hidden rounded-3xl border-2 border-border bg-card shadow-magic">
-          <div className="flex items-center justify-between gap-2 border-b-2 border-border bg-gradient-magic px-4 py-3 text-primary-foreground">
-            <div className="flex items-center gap-2 font-display font-bold">
+        <div className="fixed bottom-3 right-3 z-50 flex h-[min(70dvh,560px)] max-h-[calc(100dvh-1.5rem)] w-[min(calc(100vw-1.5rem),400px)] flex-col overflow-hidden rounded-3xl border-2 border-border bg-card shadow-magic sm:bottom-5 sm:right-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-border bg-gradient-magic px-3 py-3 text-primary-foreground sm:px-4">
+            <div className="flex min-w-0 items-center gap-2 font-display font-bold">
               <Bot className="size-5" /> {t("aiAssistant")}
             </div>
-            <div className="flex items-center gap-2">
-              <div className="inline-flex rounded-full bg-white/15 p-0.5 text-xs font-display font-semibold">
+            <div className="ml-auto flex items-center gap-1 sm:gap-2">
+              <div className="inline-flex rounded-full bg-card/15 p-0.5 text-xs font-display font-semibold">
                 {(["gemini", "openai"] as const).map((p) => (
                   <button
                     key={p}
                     type="button"
                     onClick={() => setProvider(p)}
-                    className={cn("rounded-full px-2.5 py-1 transition", provider === p ? "bg-white text-guru" : "text-white/80 hover:text-white")}
+                    className={cn("rounded-full px-2.5 py-1 transition", provider === p ? "bg-card text-guru-ink" : "text-on-color/80 hover:text-on-color")}
                   >
                     {p === "gemini" ? "Gemini" : "ChatGPT"}
                   </button>
                 ))}
               </div>
-              <Button size="icon" variant="ghost" className="text-primary-foreground hover:bg-white/20" onClick={() => setOpen(false)} aria-label="Close">
+              <Button size="icon" variant="ghost" className="text-primary-foreground hover:bg-card/20" onClick={() => setOpen(false)} aria-label="Close">
                 <X className="size-5" />
               </Button>
             </div>
@@ -90,7 +90,7 @@ export function AiAssistant() {
             {messages.length === 0 && (
               <div className="space-y-3">
                 <div className="flex items-start gap-2 rounded-2xl bg-muted/50 p-3 text-sm">
-                  <Sparkles className="mt-0.5 size-4 shrink-0 text-guru" />
+                  <Sparkles className="mt-0.5 size-4 shrink-0 text-guru-ink" />
                   <span>{t("aiHint")}</span>
                 </div>
                 <div className="space-y-2">
@@ -111,7 +111,7 @@ export function AiAssistant() {
                 <div
                   className={cn(
                     "max-w-[85%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm",
-                    m.role === "user" ? "bg-guru text-white" : "border-2 border-border bg-muted/40",
+                    m.role === "user" ? "bg-guru text-on-color" : "border-2 border-border bg-muted/40",
                   )}
                 >
                   {m.content}

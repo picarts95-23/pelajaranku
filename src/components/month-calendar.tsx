@@ -69,8 +69,8 @@ export function MonthCalendar({ events, onSelectEvent, lang = "id" as string }: 
 
   return (
     <div className="rounded-2xl border-2 border-border bg-card p-3 shadow-soft sm:p-4">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <div className="font-display text-lg font-bold sm:text-xl">{format(cursor, "MMMM yyyy")}</div>
+      <div className="mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+        <div className="min-w-0 font-display text-base font-bold leading-tight sm:text-xl">{format(cursor, "MMMM yyyy")}</div>
         <div className="flex items-center gap-1">
           <Button size="sm" variant="outline" onClick={() => { setCursor(startOfMonth(new Date())); setSelected(new Date()); }}>
             {lang === "id" ? "Hari ini" : "Today"}
@@ -86,7 +86,7 @@ export function MonthCalendar({ events, onSelectEvent, lang = "id" as string }: 
 
       <div className="grid grid-cols-7 gap-px overflow-hidden rounded-xl border-2 border-border bg-border text-xs">
         {dow.map((d, i) => (
-          <div key={d} className={`bg-muted px-2 py-1.5 text-center font-display font-bold ${i === 0 ? "text-destructive" : ""}`}>{d}</div>
+          <div key={d} className={`bg-muted px-0.5 py-2 text-center font-display text-[11px] font-bold sm:px-2 sm:text-xs ${i === 0 ? "text-destructive" : ""}`}>{d}</div>
         ))}
         {days.map((d) => {
           const iso = toISODate(d);
@@ -102,7 +102,8 @@ export function MonthCalendar({ events, onSelectEvent, lang = "id" as string }: 
               key={iso}
               type="button"
               onClick={() => setSelected(d)}
-              className={`min-h-[68px] bg-card p-1.5 text-left transition sm:min-h-[92px] ${
+              aria-label={`${format(d, "dd MMMM yyyy")}${dayHolidays.length ? ` · ${dayHolidays.map((h) => h.name).join(", ")}` : ""}${dayEvents.length ? ` · ${dayEvents.map((e) => e.title).join(", ")}` : ""}`}
+              className={`min-h-[56px] min-w-0 bg-card p-1 text-left transition sm:min-h-[92px] sm:p-1.5 ${
                 inMonth ? "" : "opacity-40"
               } ${isSelected ? "ring-2 ring-quest ring-inset" : "hover:bg-muted/50"}`}
             >
@@ -114,22 +115,23 @@ export function MonthCalendar({ events, onSelectEvent, lang = "id" as string }: 
                 >
                   {d.getDate()}
                 </span>
-                {isHoliday && <span className="size-1.5 rounded-full bg-destructive" title={dayHolidays[0]!.name} />}
+                {isHoliday && <span className="hidden size-1.5 rounded-full bg-destructive sm:block" title={dayHolidays[0]!.name} />}
               </div>
-              <div className="mt-1 space-y-0.5">
+              <div className="mt-1 flex flex-wrap gap-1 sm:block sm:space-y-0.5">
                 {dayHolidays.slice(0, 1).map((h) => (
-                  <div key={h.name} className="truncate rounded bg-destructive/10 px-1 py-0.5 text-[10px] font-display font-bold text-destructive" title={h.name}>
-                    {h.name}
+                  <div key={h.name} className="min-w-0" title={h.name}>
+                    <span className="block size-1.5 rounded-full bg-destructive sm:hidden" />
+                    <span className="hidden truncate rounded bg-destructive/10 px-1 py-0.5 text-[10px] font-display font-bold text-destructive sm:block">{h.name}</span>
                   </div>
                 ))}
                 {dayEvents.slice(0, 2).map((e) => (
-                  <div key={e.id} className="truncate rounded bg-quest/15 px-1 py-0.5 text-[10px] font-display font-bold text-quest" title={e.title}>
-                    • {e.title}
+                  <div key={e.id} className="min-w-0" title={e.title}>
+                    <span className="block size-1.5 rounded-full bg-quest sm:hidden" />
+                    <span className="hidden truncate rounded bg-quest/15 px-1 py-0.5 text-[10px] font-display font-bold text-quest-ink sm:block">• {e.title}</span>
                   </div>
                 ))}
-                {dayEvents.length > 2 && (
-                  <div className="text-[10px] text-muted-foreground">+{dayEvents.length - 2} {lang === "id" ? "lagi" : "more"}</div>
-                )}
+                {(dayEvents.length + dayHolidays.length) > 0 && <span className="w-full text-[9px] font-semibold text-muted-foreground sm:hidden">{dayEvents.length + dayHolidays.length} {lang === "id" ? "agenda" : "items"}</span>}
+                {dayEvents.length > 2 && <div className="hidden text-[10px] text-muted-foreground sm:block">+{dayEvents.length - 2} {lang === "id" ? "lagi" : "more"}</div>}
               </div>
             </button>
           );
@@ -155,8 +157,8 @@ export function MonthCalendar({ events, onSelectEvent, lang = "id" as string }: 
             </div>
           )}
           {selectedHolidays.map((h) => (
-            <div key={h.name} className="mb-1 flex items-center gap-2 text-xs">
-              <span className={`rounded-full px-2 py-0.5 font-display font-bold ${h.kind === "national" ? "bg-destructive/15 text-destructive" : "bg-amber-500/15 text-amber-700 dark:text-amber-400"}`}>
+            <div key={h.name} className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+              <span className={`rounded-full px-2 py-0.5 font-display font-bold ${h.kind === "national" ? "bg-destructive/15 text-destructive" : "bg-theme-amber-500/15 text-theme-amber-700 dark:text-theme-amber-400"}`}>
                 {h.kind === "national" ? (lang === "id" ? "Libur Nasional" : "National") : (lang === "id" ? "Hari Raya" : "Religious")}
               </span>
               <span>{h.name}</span>
@@ -170,7 +172,7 @@ export function MonthCalendar({ events, onSelectEvent, lang = "id" as string }: 
             >
               <span className="mt-1 size-2 shrink-0 rounded-full bg-quest" />
               <div className="min-w-0 flex-1">
-                <div className="truncate font-display text-sm font-bold">{e.title}</div>
+                <div className="font-display text-sm font-bold leading-snug">{e.title}</div>
                 <div className="text-[11px] text-muted-foreground">
                   {format(new Date(e.start_at), "HH:mm")}
                   {e.end_at ? `–${format(new Date(e.end_at), "HH:mm")}` : ""}
