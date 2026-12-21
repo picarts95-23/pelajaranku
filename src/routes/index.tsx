@@ -17,11 +17,11 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Platform pembelajaran interaktif bernuansa islami untuk siswi. Misi harian, tantangan kuis, dan dashboard guru & siswi yang menyenangkan." },
       { property: "og:title", content: "Pelajaranku — Platform Belajar Islami" },
       { property: "og:description", content: "Belajar terasa bermakna. Naik tingkat ilmu setiap hari dengan misi, kuis, dan hadiah." },
-      { property: "og:url", content: "https://pelajaranku.lovable.app/" },
+      { property: "og:url", content: "https://pelajaranku.my.id/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://pelajaranku.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://pelajaranku.my.id/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "EducationalOrganization",
           name: "Pelajaranku",
-          url: "https://pelajaranku.lovable.app/",
+          url: "https://pelajaranku.my.id/",
           description:
             "Platform pembelajaran interaktif bernuansa islami untuk guru dan siswi dengan misi harian, kuis, dan gamifikasi.",
         }),

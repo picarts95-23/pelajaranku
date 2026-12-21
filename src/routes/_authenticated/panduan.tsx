@@ -332,7 +332,7 @@ function Troubleshooting({ device }: { device: Device }) {
     : [
         "Kalau upload macet: cek indikator Wi-Fi / kabel LAN.",
         "Coba nonaktifkan VPN atau ekstensi pemblokir (uBlock, Privacy Badger) — kadang memblok upload storage.",
-        "Kalau kantor/sekolah pakai proxy, minta akses ke *.lovable.app & *.supabase.co.",
+        "Kalau kantor/sekolah pakai proxy, minta akses ke pelajaranku.my.id & *.supabase.co.",
       ];
 
   return (
