@@ -2088,7 +2088,8 @@ CREATE POLICY "Teacher manages attendance" ON public.attendance AS PERMISSIVE FO
 DROP POLICY IF EXISTS "Teachers manage their own attendance settings" ON public.attendance_settings;
 CREATE POLICY "Teachers manage their own attendance settings" ON public.attendance_settings AS PERMISSIVE FOR ALL TO authenticated USING ((auth.uid() = teacher_id)) WITH CHECK ((auth.uid() = teacher_id));
 DROP POLICY IF EXISTS "All authenticated view badges" ON public.badges;
-CREATE POLICY "All authenticated view badges" ON public.badges AS PERMISSIVE FOR SELECT TO authenticated USING (true);
+DROP POLICY IF EXISTS "Users with a role view badges" ON public.badges;
+CREATE POLICY "Users with a role view badges" ON public.badges AS PERMISSIVE FOR SELECT TO authenticated USING ((EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = (select auth.uid()))));
 DROP POLICY IF EXISTS "Teachers delete badges" ON public.badges;
 CREATE POLICY "Teachers delete badges" ON public.badges AS PERMISSIVE FOR DELETE TO authenticated USING (has_role(auth.uid(), 'guru'::app_role));
 DROP POLICY IF EXISTS "Teachers insert badges" ON public.badges;
@@ -2108,15 +2109,15 @@ CREATE POLICY "View own enrollment or as teacher" ON public.class_enrollments AS
 DROP POLICY IF EXISTS "Members can view class" ON public.classes;
 CREATE POLICY "Members can view class" ON public.classes AS PERMISSIVE FOR SELECT TO authenticated USING (((teacher_id = auth.uid()) OR is_class_member(id, auth.uid())));
 DROP POLICY IF EXISTS "Teachers manage own classes" ON public.classes;
-CREATE POLICY "Teachers manage own classes" ON public.classes AS PERMISSIVE FOR ALL TO authenticated USING ((teacher_id = auth.uid())) WITH CHECK ((teacher_id = auth.uid()));
+CREATE POLICY "Teachers manage own classes" ON public.classes AS PERMISSIVE FOR ALL TO authenticated USING ((teacher_id = (select auth.uid()))) WITH CHECK ((teacher_id = (select auth.uid()) AND (select public.has_role((select auth.uid()), 'guru'))));
 DROP POLICY IF EXISTS "Class members view events" ON public.events;
 CREATE POLICY "Class members view events" ON public.events AS PERMISSIVE FOR SELECT TO authenticated USING (is_class_member(class_id, auth.uid()));
 DROP POLICY IF EXISTS "Teacher manages events" ON public.events;
-CREATE POLICY "Teacher manages events" ON public.events AS PERMISSIVE FOR ALL TO authenticated USING ((teacher_id = auth.uid())) WITH CHECK ((teacher_id = auth.uid()));
+CREATE POLICY "Teacher manages events" ON public.events AS PERMISSIVE FOR ALL TO authenticated USING ((teacher_id = (select auth.uid()))) WITH CHECK ((teacher_id = (select auth.uid()) AND (select public.has_role((select auth.uid()), 'guru'))));
 DROP POLICY IF EXISTS "Class members view journals" ON public.journals;
 CREATE POLICY "Class members view journals" ON public.journals AS PERMISSIVE FOR SELECT TO authenticated USING (is_class_member(class_id, auth.uid()));
 DROP POLICY IF EXISTS "Teacher manages journals" ON public.journals;
-CREATE POLICY "Teacher manages journals" ON public.journals AS PERMISSIVE FOR ALL TO authenticated USING ((teacher_id = auth.uid())) WITH CHECK ((teacher_id = auth.uid()));
+CREATE POLICY "Teacher manages journals" ON public.journals AS PERMISSIVE FOR ALL TO authenticated USING ((teacher_id = (select auth.uid()))) WITH CHECK ((teacher_id = (select auth.uid()) AND (select public.has_role((select auth.uid()), 'guru'))));
 DROP POLICY IF EXISTS "Teachers manage their own lesson plans" ON public.lesson_plans;
 CREATE POLICY "Teachers manage their own lesson plans" ON public.lesson_plans AS PERMISSIVE FOR ALL TO authenticated USING ((auth.uid() = teacher_id)) WITH CHECK ((auth.uid() = teacher_id));
 DROP POLICY IF EXISTS "Teachers view reads of their materials" ON public.material_reads;
@@ -2148,7 +2149,7 @@ CREATE POLICY "Users insert own profile" ON public.profiles AS PERMISSIVE FOR IN
 DROP POLICY IF EXISTS "Users update own profile" ON public.profiles;
 CREATE POLICY "Users update own profile" ON public.profiles AS PERMISSIVE FOR UPDATE TO authenticated USING ((auth.uid() = id)) WITH CHECK ((auth.uid() = id));
 DROP POLICY IF EXISTS "Teacher manages own questions" ON public.question_bank;
-CREATE POLICY "Teacher manages own questions" ON public.question_bank AS PERMISSIVE FOR ALL TO authenticated USING ((teacher_id = auth.uid())) WITH CHECK ((teacher_id = auth.uid()));
+CREATE POLICY "Teacher manages own questions" ON public.question_bank AS PERMISSIVE FOR ALL TO authenticated USING ((teacher_id = (select auth.uid()))) WITH CHECK ((teacher_id = (select auth.uid()) AND (select public.has_role((select auth.uid()), 'guru'))));
 DROP POLICY IF EXISTS "Teachers manage own semester programs" ON public.semester_programs;
 CREATE POLICY "Teachers manage own semester programs" ON public.semester_programs AS PERMISSIVE FOR ALL TO authenticated USING ((teacher_id = auth.uid())) WITH CHECK ((teacher_id = auth.uid()));
 DROP POLICY IF EXISTS "Teachers view sheet sync state" ON public.sheet_sync_state;
