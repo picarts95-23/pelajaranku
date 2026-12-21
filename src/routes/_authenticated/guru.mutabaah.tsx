@@ -499,15 +499,15 @@ function GuruMutabaahPage() {
           (accumStudents as any[]).length === 0 ? (
             <p className="mt-3 text-xs text-muted-foreground">{lang === "id" ? "Belum ada siswa di kelas ini." : "No students in this class."}</p>
           ) : (
-            <div className="mt-3 overflow-x-auto rounded-2xl border-2 border-border bg-card">
-              <table className="w-full min-w-[480px] text-sm">
+            <div className="app-table-scroll mt-3 max-w-full overflow-x-auto rounded-2xl border-2 border-border bg-card" role="region" aria-label={lang === "id" ? "Akumulasi nilai Halaqoh. Geser horizontal untuk melihat semua kolom." : "Halaqoh grade totals. Scroll horizontally to see every column."} tabIndex={0}>
+              <table className="w-full min-w-max text-sm">
                 <thead className="bg-muted/60 text-left text-xs uppercase tracking-wider text-muted-foreground">
                   <tr>
-                    <th className="px-3 py-2">{lang === "id" ? "Siswa" : "Student"}</th>
-                    <th className="px-3 py-2 text-center">Ziyadah<br /><span className="normal-case">30%</span></th>
-                    <th className="px-3 py-2 text-center">Muroja'ah<br /><span className="normal-case">40%</span></th>
-                    <th className="px-3 py-2 text-center">Tilawah<br /><span className="normal-case">30%</span></th>
-                    <th className="px-3 py-2 text-center font-bold">{lang === "id" ? "Nilai Harian" : "Daily"}</th>
+                    <th className="sticky left-0 z-20 min-w-[180px] max-w-[240px] whitespace-nowrap bg-muted px-3 py-2 shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">{lang === "id" ? "Siswa" : "Student"}</th>
+                    <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">Ziyadah <span className="normal-case">30%</span></th>
+                    <th className="min-w-24 whitespace-nowrap px-3 py-2 text-center">Muroja'ah <span className="normal-case">40%</span></th>
+                    <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">Tilawah <span className="normal-case">30%</span></th>
+                    <th className="min-w-24 whitespace-nowrap px-3 py-2 text-center font-bold">{lang === "id" ? "Nilai Harian" : "Daily"}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -515,7 +515,7 @@ function GuruMutabaahPage() {
                     const a = (accum as HalaqohDaily[]).find((x) => x.student_id === s.id);
                     return (
                       <tr key={s.id} className="border-t border-border">
-                        <td className="px-3 py-2 font-display font-semibold">{s.full_name}</td>
+                        <td className="sticky left-0 z-10 min-w-[180px] max-w-[240px] bg-card px-3 py-2 font-display font-semibold shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">{s.full_name}</td>
                         <td className="px-3 py-2 text-center">{a?.ziyadah ?? "—"}</td>
                         <td className="px-3 py-2 text-center">{a?.murojaah ?? "—"}</td>
                         <td className="px-3 py-2 text-center">{a?.tilawah ?? "—"}</td>

@@ -359,19 +359,19 @@ export function NilaiKelompok({ classId, subject, students }: { classId: string;
                   </div>
 
                   {g.members.length > 0 && (
-                    <div className="overflow-x-auto rounded-2xl border-2 border-border">
-                      <table className="w-full min-w-[420px] text-sm">
+                    <div className="app-table-scroll max-w-full overflow-x-auto rounded-2xl border-2 border-border" role="region" aria-label={lang === "id" ? "Nilai anggota kelompok. Geser horizontal untuk melihat semua kolom." : "Group member scores. Scroll horizontally to see every column."} tabIndex={0}>
+                      <table className="w-full min-w-max text-sm">
                         <thead className="bg-muted/60 text-left text-xs uppercase tracking-wider text-muted-foreground">
                           <tr>
-                            <th className="px-3 py-2">{lang === "id" ? "Anggota" : "Member"}</th>
-                            <th className="px-3 py-2 text-center">{lang === "id" ? "Penyesuaian" : "Adjustment"}</th>
-                            <th className="px-3 py-2 text-center">{lang === "id" ? "Nilai Akhir" : "Final score"}</th>
+                            <th className="sticky left-0 z-20 min-w-[160px] max-w-[220px] whitespace-nowrap bg-muted px-3 py-2 shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">{lang === "id" ? "Anggota" : "Member"}</th>
+                            <th className="min-w-28 whitespace-nowrap px-3 py-2 text-center">{lang === "id" ? "Penyesuaian" : "Adjustment"}</th>
+                            <th className="min-w-24 whitespace-nowrap px-3 py-2 text-center">{lang === "id" ? "Nilai Akhir" : "Final score"}</th>
                           </tr>
                         </thead>
                         <tbody>
                           {g.members.map((m) => (
                             <tr key={m} className="border-t border-border">
-                              <td className="px-3 py-2 font-display font-semibold">{nameOf(m)}</td>
+                              <td className="sticky left-0 z-10 min-w-[160px] max-w-[220px] bg-card px-3 py-2 font-display font-semibold shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">{nameOf(m)}</td>
                               <td className="px-3 py-2 text-center">
                                 <Input
                                   type="number" inputMode="numeric" min={-50} max={50}

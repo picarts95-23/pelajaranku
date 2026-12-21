@@ -161,27 +161,27 @@ export function RekapHalaqoh({ classId, students }: { classId: string; students:
             <Stat label={lang === "id" ? "Total Setoran" : "Sessions"} value={classAvg.sessions} plain />
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border-2 border-border">
-            <table className="w-full min-w-[820px] text-sm">
+          <div className="app-table-scroll max-w-full overflow-x-auto rounded-2xl border-2 border-border" role="region" aria-label={lang === "id" ? "Rekap Halaqoh. Geser horizontal untuk melihat semua kolom." : "Halaqoh recap. Scroll horizontally to see every column."} tabIndex={0}>
+            <table className="w-full min-w-max text-sm">
               <thead className="bg-muted/60 text-left text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2">#</th>
-                  <th className="px-3 py-2">{lang === "id" ? "Nama" : "Name"}</th>
-                  <th className="px-3 py-2 text-center">{lang === "id" ? "Setoran" : "Sessions"}</th>
-                  <th className="px-3 py-2 text-center">Ziyadah</th>
-                  <th className="px-3 py-2 text-center">Muroja'ah</th>
-                  <th className="px-3 py-2 text-center">Tilawah</th>
-                  <th className="px-3 py-2 text-center">Iqro</th>
-                  <th className="px-3 py-2 text-center">{lang === "id" ? "Halaman" : "Pages"}</th>
-                  <th className="px-3 py-2 text-center">{lang === "id" ? "Akumulasi" : "Accum."}</th>
-                  <th className="px-3 py-2 text-center">{lang === "id" ? "Progres" : "Trend"}</th>
+                  <th className="sticky left-0 z-30 w-12 min-w-12 whitespace-nowrap bg-muted px-3 py-2">#</th>
+                  <th className="sticky left-12 z-30 min-w-[180px] max-w-[240px] whitespace-nowrap bg-muted px-3 py-2 shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">{lang === "id" ? "Nama" : "Name"}</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">{lang === "id" ? "Setoran" : "Sessions"}</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">Ziyadah</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">Muroja'ah</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">Tilawah</th>
+                  <th className="min-w-16 whitespace-nowrap px-3 py-2 text-center">Iqro</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">{lang === "id" ? "Halaman" : "Pages"}</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">{lang === "id" ? "Akumulasi" : "Accum."}</th>
+                  <th className="min-w-20 whitespace-nowrap px-3 py-2 text-center">{lang === "id" ? "Progres" : "Trend"}</th>
                 </tr>
               </thead>
               <tbody>
                 {perStudent.map((s, i) => (
                   <tr key={s.id} className="border-t border-border">
-                    <td className="px-3 py-2 text-muted-foreground">{i + 1}</td>
-                    <td className="px-3 py-2">
+                    <td className="sticky left-0 z-10 w-12 min-w-12 bg-card px-3 py-2 text-muted-foreground">{i + 1}</td>
+                    <td className="sticky left-12 z-10 min-w-[180px] max-w-[240px] bg-card px-3 py-2 shadow-[4px_0_6px_-4px_rgba(15,23,42,0.35)]">
                       <div className="font-display font-semibold">{s.name}</div>
                       {s.lastDate && (
                         <div className="text-[11px] text-muted-foreground">
