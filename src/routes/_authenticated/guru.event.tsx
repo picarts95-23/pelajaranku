@@ -304,7 +304,7 @@ function GuruEventPage() {
                       href={gcalTemplateUrl({ title: e.title, start: e.start_at, end: e.end_at, details: e.description, location: e.location })}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-quest/10 px-3 py-1 text-xs font-display font-bold text-quest hover:bg-quest/20"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-quest/10 px-3 py-1 text-xs font-display font-bold text-quest-ink hover:bg-quest/20"
                     >
                       <CalendarDays className="size-3.5" /> {lang === "id" ? "Tambah ke Kalender" : "Add to Calendar"}
                     </a>
@@ -356,7 +356,7 @@ function SyncBadge({ lang, state, count, checkedAt, onRefresh }: {
     state === "fail" ? (lang === "id" ? "Gagal sinkron" : "Sync failed") :
     (lang === "id" ? "Belum diperiksa" : "Not checked");
   const cls =
-    state === "ok" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" :
+    state === "ok" ? "bg-theme-emerald-500/15 text-theme-emerald-700 dark:text-theme-emerald-400" :
     state === "fail" ? "bg-destructive/15 text-destructive" :
     "bg-muted text-muted-foreground";
   const Icon = state === "ok" ? CheckCircle2 : state === "fail" ? AlertCircle : RefreshCw;

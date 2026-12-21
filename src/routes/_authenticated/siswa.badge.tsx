@@ -46,12 +46,12 @@ function SiswaBadgePage() {
           const isEarned = earned.includes(b.id) || (b.xp_requirement > 0 && (profile?.xp ?? 0) >= b.xp_requirement);
           return (
             <div key={b.id} className={`rounded-2xl border-2 p-5 text-center shadow-card-rpg transition ${isEarned ? "border-coin bg-card" : "border-border bg-muted/30"}`}>
-              <div className={`mx-auto grid size-20 place-items-center rounded-full text-4xl ${isEarned ? "bg-gradient-magic text-white shadow-magic" : "bg-muted text-muted-foreground"}`}>
+              <div className={`mx-auto grid size-20 place-items-center rounded-full text-4xl ${isEarned ? "bg-gradient-magic text-on-color shadow-magic" : "bg-muted text-muted-foreground"}`}>
                 {isEarned ? (b.icon ?? "🏅") : <Lock className="size-7" />}
               </div>
               <h3 className="mt-3 font-display text-lg font-bold">{b.name}</h3>
               <p className="mt-1 text-xs text-muted-foreground">{b.description}</p>
-              <span className={`mt-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-display font-bold ${isEarned ? "bg-xp/20 text-xp" : "bg-muted text-muted-foreground"}`}>
+              <span className={`mt-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-display font-bold ${isEarned ? "bg-xp/20 text-xp-ink" : "bg-muted text-muted-foreground"}`}>
                 <Award className="size-3" /> {isEarned ? t("earned") : t("locked")}
               </span>
               {b.xp_requirement > 0 && <div className="mt-1 text-xs text-muted-foreground">≥ {b.xp_requirement} XP</div>}

@@ -29,7 +29,7 @@ function DemoPage() {
             <Sparkles className="mr-1 size-3" /> Mode Demo — Data Contoh
           </Badge>
           <h1 className="font-display text-3xl font-black tracking-tight sm:text-5xl">
-            Lihat <span className="text-primary">Pelajaranku</span> Beraksi
+            Lihat <span className="text-primary-ink">Pelajaranku</span> Beraksi
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
             Tur singkat semua fitur utama. Semua data di halaman ini adalah contoh — tidak menyimpan apa-apa dan
@@ -57,7 +57,7 @@ function DemoPage() {
               <Badge>Kelas Aktif</Badge>
             </div>
             <div className="mt-4">
-              <div className="mb-2 flex items-center gap-2 text-sm font-semibold"><Trophy className="size-4 text-amber-500" /> Siswa Terbaik Kelas</div>
+              <div className="mb-2 flex items-center gap-2 text-sm font-semibold"><Trophy className="size-4 text-theme-amber-500" /> Siswa Terbaik Kelas</div>
               <div className="grid gap-2 sm:grid-cols-2">
                 {demoTopStudents.map((s, i) => (
                   <div key={s.name} className="flex items-center gap-3 rounded-lg border bg-muted/30 p-2">
@@ -117,7 +117,7 @@ function DemoPage() {
                       <td className="p-3 text-center">{t.ziyadah}</td>
                       <td className="p-3 text-center">{t.murojaah}</td>
                       <td className="p-3 text-center">{t.tilawah}</td>
-                      <td className="p-3 text-center font-bold text-primary">{t.daily}</td>
+                      <td className="p-3 text-center font-bold text-primary-ink">{t.daily}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -166,7 +166,7 @@ function DemoPage() {
             </Button>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            Sudah punya kode aktivasi? <Link to="/aktivasi" className="font-medium text-primary underline">Aktifkan di sini</Link>
+            Sudah punya kode aktivasi? <Link to="/aktivasi" className="font-medium text-primary-ink underline">Aktifkan di sini</Link>
           </p>
         </div>
       </div>
@@ -177,9 +177,9 @@ function DemoPage() {
 function SectionTitle({ n, title, icon }: { n: number; title: string; icon: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">{icon}</div>
+      <div className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary-ink">{icon}</div>
       <h2 className="font-display text-xl font-bold sm:text-2xl">
-        <span className="text-primary/60">{n}.</span> {title}
+        <span className="text-primary-ink/60">{n}.</span> {title}
       </h2>
     </div>
   );

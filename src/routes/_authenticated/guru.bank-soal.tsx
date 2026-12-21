@@ -182,7 +182,7 @@ function GuruBankSoalPage() {
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["qb"] }); setSelected((s) => s.filter(Boolean)); },
   });
 
-  const diffColor: Record<string, string> = { easy: "bg-xp/20 text-xp", medium: "bg-coin/20 text-coin", hard: "bg-destructive/20 text-destructive" };
+  const diffColor: Record<string, string> = { easy: "bg-xp/20 text-xp-ink", medium: "bg-coin/20 text-coin-ink", hard: "bg-destructive/20 text-destructive" };
   const toggleSel = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
   // ALL_TYPES imported from question-fields.
@@ -276,7 +276,7 @@ function GuruBankSoalPage() {
                   />
 
                   {importPreview && (
-                    <div className={`rounded-xl border-2 p-3 text-sm ${importPreview.questions.length ? "border-emerald-500/40 bg-emerald-500/5" : "border-destructive/40 bg-destructive/5"}`}>
+                    <div className={`rounded-xl border-2 p-3 text-sm ${importPreview.questions.length ? "border-theme-emerald-500/40 bg-theme-emerald-500/5" : "border-destructive/40 bg-destructive/5"}`}>
                       <div className="font-display font-bold">
                         {importPreview.questions.length
                           ? (lang === "id" ? `✅ Terbaca ${importPreview.questions.length} soal` : `✅ ${importPreview.questions.length} questions detected`)
@@ -342,7 +342,7 @@ function GuruBankSoalPage() {
                       <div>
                         <Label>{lang === "id" ? "Kategori Soal" : "Question Category"}</Label>
                         {hasHalaqoh ? (
-                          <div className="mt-1 rounded-lg border-2 border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm font-display font-bold text-emerald-700">
+                          <div className="mt-1 rounded-lg border-2 border-theme-emerald-500/40 bg-theme-emerald-500/10 px-3 py-2 text-sm font-display font-bold text-theme-emerald-700">
                             {examCategoryLabel("halaqoh", lang)} {lang === "id" ? "(otomatis untuk soal Halaqoh — masuk ke Mutaba'ah)" : "(auto for Halaqoh items — feeds Mutaba'ah)"}
                           </div>
                         ) : (
@@ -389,7 +389,7 @@ function GuruBankSoalPage() {
 
 
                   {/* Live validation summary + preview */}
-                  <div className={`rounded-xl border-2 p-3 text-sm ${allErrors.length ? "border-destructive/40 bg-destructive/5" : "border-emerald-500/40 bg-emerald-500/5"}`}>
+                  <div className={`rounded-xl border-2 p-3 text-sm ${allErrors.length ? "border-destructive/40 bg-destructive/5" : "border-theme-emerald-500/40 bg-theme-emerald-500/5"}`}>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-display font-bold">
                         {allErrors.length
@@ -479,32 +479,32 @@ function GuruBankSoalPage() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-3 min-w-0">
                     <button type="button" onClick={() => toggleSel(q.id)} aria-label="select"
-                      className={`mt-1 grid size-6 shrink-0 place-items-center rounded-md border-2 ${isSel ? "border-quest bg-quest text-white" : "border-muted-foreground/40"}`}>
+                      className={`mt-1 grid size-6 shrink-0 place-items-center rounded-md border-2 ${isSel ? "border-quest bg-quest text-on-color" : "border-muted-foreground/40"}`}>
                       {isSel && <CheckCircle2 className="size-4" />}
                     </button>
-                    <div className="grid size-10 place-items-center rounded-xl bg-gradient-magic text-white shrink-0">
+                    <div className="grid size-10 place-items-center rounded-xl bg-gradient-magic text-on-color shrink-0">
                       {q.halaqoh_kind ? <BookOpenCheck className="size-4" /> : q.type === "voice" ? <Mic className="size-4" /> : <Database className="size-4" />}
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className={`rounded-full px-2 py-0.5 text-xs font-display font-bold ${(q.exam_category ?? "harian") === "halaqoh" ? "bg-emerald-500/15 text-emerald-700" : (q.exam_category ?? "harian") === "uas" ? "bg-destructive/15 text-destructive" : (q.exam_category ?? "harian") === "uts" ? "bg-coin/20 text-coin" : "bg-quest/15 text-quest"}`}>{examCategoryLabel(q.exam_category ?? "harian", lang)}</span>
+                        <span className={`rounded-full px-2 py-0.5 text-xs font-display font-bold ${(q.exam_category ?? "harian") === "halaqoh" ? "bg-theme-emerald-500/15 text-theme-emerald-700" : (q.exam_category ?? "harian") === "uas" ? "bg-destructive/15 text-destructive" : (q.exam_category ?? "harian") === "uts" ? "bg-coin/20 text-coin-ink" : "bg-quest/15 text-quest-ink"}`}>{examCategoryLabel(q.exam_category ?? "harian", lang)}</span>
                         {q.subject && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-display">{q.subject}</span>}
-                        {q.grade_level && <span className="rounded-full bg-siswa/15 px-2 py-0.5 text-xs font-display font-bold text-siswa">{q.grade_level}</span>}
+                        {q.grade_level && <span className="rounded-full bg-siswa/15 px-2 py-0.5 text-xs font-display font-bold text-siswa-ink">{q.grade_level}</span>}
                         {q.topic && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-display">{q.topic}</span>}
-                        {q.halaqoh_kind && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-display font-bold text-emerald-700">{TYPE_LABEL(HALAQOH_KIND[q.halaqoh_kind] ?? "halaqoh_setoran", lang)}</span>}
-                        {q.setoran_kind && <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-xs font-display font-bold text-teal-700">{setoranLabel(q.setoran_kind, lang)}</span>}
-                        {q.min_pages != null && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-display font-bold text-amber-700">≥ {q.min_pages} hlm</span>}
+                        {q.halaqoh_kind && <span className="rounded-full bg-theme-emerald-500/15 px-2 py-0.5 text-xs font-display font-bold text-theme-emerald-700">{TYPE_LABEL(HALAQOH_KIND[q.halaqoh_kind] ?? "halaqoh_setoran", lang)}</span>}
+                        {q.setoran_kind && <span className="rounded-full bg-theme-teal-500/15 px-2 py-0.5 text-xs font-display font-bold text-theme-teal-700">{setoranLabel(q.setoran_kind, lang)}</span>}
+                        {q.min_pages != null && <span className="rounded-full bg-theme-amber-500/15 px-2 py-0.5 text-xs font-display font-bold text-theme-amber-700">≥ {q.min_pages} hlm</span>}
                         <span className={`rounded-full px-2 py-0.5 text-xs font-display font-bold ${diffColor[q.difficulty]}`}>{t(q.difficulty as any)}</span>
                       </div>
                       <p className="mt-2 font-display font-semibold">{q.question}</p>
                       {q.image_url && <MediaViewer mediaType="image" mediaUrl={q.image_url} />}
                       {q.options && <ul className="mt-2 ml-4 list-disc text-sm text-muted-foreground">{(q.options as string[]).map((o, i) => <li key={i}>{o}</li>)}</ul>}
-                      {q.answer && !q.halaqoh_kind && <div className="mt-2 text-xs"><span className="font-display font-bold text-xp">{t("answer")}:</span> {q.answer}</div>}
+                      {q.answer && !q.halaqoh_kind && <div className="mt-2 text-xs"><span className="font-display font-bold text-xp-ink">{t("answer")}:</span> {q.answer}</div>}
                       <LinkBadges quizLink={q.quiz_link} gameLink={q.game_link} />
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
-                    <Button size="sm" variant="ghost" onClick={() => openEdit(q)} title={lang === "id" ? "Edit" : "Edit"}><Pencil className="size-4 text-guru" /></Button>
+                    <Button size="sm" variant="ghost" onClick={() => openEdit(q)} title={lang === "id" ? "Edit" : "Edit"}><Pencil className="size-4 text-guru-ink" /></Button>
                     <Button size="sm" variant="ghost" onClick={() => { if (confirm(`${t("delete")}?`)) deleteMut.mutate(q.id); }}><Trash2 className="size-4 text-destructive" /></Button>
                   </div>
 
@@ -669,7 +669,7 @@ function TransferDialog({ open, onOpenChange, items, onDone }: { open: boolean; 
             <ol className="mt-2 space-y-2">
               {orderedItems.map((item, index) => (
                 <li key={item.id} className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-muted/20 p-2">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-md bg-quest/15 font-display text-xs font-bold text-quest">{index + 1}</span>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-md bg-quest/15 font-display text-xs font-bold text-quest-ink">{index + 1}</span>
                   <span className="min-w-0 flex-1 truncate text-sm" title={item.question}>{item.question}</span>
                   <Button type="button" size="icon" variant="ghost" className="size-8" disabled={index === 0} onClick={() => moveItem(index, -1)} title={lang === "id" ? "Naikkan" : "Move up"} aria-label={lang === "id" ? `Naikkan soal ${index + 1}` : `Move question ${index + 1} up`}><ArrowUp /></Button>
                   <Button type="button" size="icon" variant="ghost" className="size-8" disabled={index === orderedItems.length - 1} onClick={() => moveItem(index, 1)} title={lang === "id" ? "Turunkan" : "Move down"} aria-label={lang === "id" ? `Turunkan soal ${index + 1}` : `Move question ${index + 1} down`}><ArrowDown /></Button>
@@ -696,7 +696,7 @@ function TransferDialog({ open, onOpenChange, items, onDone }: { open: boolean; 
           <div>
             <Label>{lang === "id" ? "Kategori Penilaian" : "Assessment Category"}</Label>
             {hasHalaqoh ? (
-              <div className="mt-1 rounded-lg border-2 border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm font-display font-bold text-emerald-700">
+              <div className="mt-1 rounded-lg border-2 border-theme-emerald-500/40 bg-theme-emerald-500/10 px-3 py-2 text-sm font-display font-bold text-theme-emerald-700">
                 {examCategoryLabel("halaqoh", lang)} {lang === "id" ? "— nilai otomatis masuk ke Mutaba'ah" : "— grade auto-feeds Mutaba'ah"}
               </div>
             ) : (
@@ -727,7 +727,7 @@ function TransferDialog({ open, onOpenChange, items, onDone }: { open: boolean; 
             <div className="mt-1 flex gap-2">
               {(["class", "student"] as const).map((tg) => (
                 <button key={tg} type="button" onClick={() => setTarget(tg)}
-                  className={`flex-1 rounded-lg border-2 px-3 py-2 text-sm font-semibold ${target === tg ? "border-quest bg-quest/10 text-quest" : "border-border"}`}>
+                  className={`flex-1 rounded-lg border-2 px-3 py-2 text-sm font-semibold ${target === tg ? "border-quest bg-quest/10 text-quest-ink" : "border-border"}`}>
                   {tg === "class" ? (lang === "id" ? "Satu Kelas" : "Whole Class") : (lang === "id" ? "Siswa Tertentu" : "Specific Student")}
                 </button>
               ))}

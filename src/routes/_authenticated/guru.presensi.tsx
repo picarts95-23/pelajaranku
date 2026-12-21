@@ -323,7 +323,7 @@ function GuruPresensiPage() {
                             <button key={st} onClick={() => setMarks({ ...marks, [s.id]: st })}
                               className={`rounded-lg px-3 py-1 text-xs font-display font-bold capitalize ${
                                 marks[s.id] === st
-                                  ? st === "hadir" ? "bg-xp text-white" : st === "izin" ? "bg-quest text-white" : st === "sakit" ? "bg-coin text-white" : "bg-destructive text-white"
+                                  ? st === "hadir" ? "bg-xp text-on-color" : st === "izin" ? "bg-quest text-on-color" : st === "sakit" ? "bg-coin text-on-color" : "bg-destructive text-on-color"
                                   : "bg-muted text-foreground/70 hover:bg-muted/70"
                               }`}>{t(st)}</button>
                           ))}
@@ -340,8 +340,8 @@ function GuruPresensiPage() {
                       <td className="px-3 py-3 text-right">
                         <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-display text-xs font-bold ${
                           !r || r.total === 0 ? "bg-muted text-muted-foreground"
-                            : r.score >= 75 ? "bg-xp/20 text-xp"
-                            : r.score >= 50 ? "bg-coin/20 text-coin"
+                            : r.score >= 75 ? "bg-xp/20 text-xp-ink"
+                            : r.score >= 50 ? "bg-coin/20 text-coin-ink"
                             : "bg-destructive/20 text-destructive"
                         }`}>
                           <Trophy className="size-3" /> {r ? r.score : 0}

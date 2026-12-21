@@ -289,11 +289,11 @@ function GuruMapelPage() {
 
       {/* Subjects manager */}
       <div className="mb-6 rounded-3xl border-2 border-border bg-card p-5 shadow-card-rpg">
-        <h2 className="mb-3 font-display text-lg font-bold flex items-center gap-2"><GraduationCap className="size-5 text-guru" /> {t("mySubjects")}</h2>
+        <h2 className="mb-3 font-display text-lg font-bold flex items-center gap-2"><GraduationCap className="size-5 text-guru-ink" /> {t("mySubjects")}</h2>
         <div className="mb-3 flex flex-wrap gap-2">
           {subjects.length === 0 && <span className="text-sm text-muted-foreground">{lang === "id" ? "Belum ada mapel." : "No subjects yet."}</span>}
           {subjects.map((s) => (
-            <span key={s.id} className="inline-flex items-center gap-1.5 rounded-full border-2 border-guru/40 bg-guru/10 px-3 py-1 text-sm font-display font-semibold text-guru">
+            <span key={s.id} className="inline-flex items-center gap-1.5 rounded-full border-2 border-guru/40 bg-guru/10 px-3 py-1 text-sm font-display font-semibold text-guru-ink">
               <BookMarked className="size-3.5" /> {s.name}
               <button onClick={() => delSubjectMut.mutate(s.id)} aria-label="hapus" className="ml-0.5 text-muted-foreground hover:text-destructive"><Trash2 className="size-3.5" /></button>
             </span>
@@ -314,7 +314,7 @@ function GuruMapelPage() {
       </div>
 
       {/* Materials — structured Class › Subject › Material */}
-      <h2 className="mb-3 font-display text-lg font-bold flex items-center gap-2"><Library className="size-5 text-quest" /> {t("materials")}</h2>
+      <h2 className="mb-3 font-display text-lg font-bold flex items-center gap-2"><Library className="size-5 text-quest-ink" /> {t("materials")}</h2>
       {materials.length === 0 ? <EmptyState message={lang === "id" ? "Belum ada materi dibagikan." : "No materials shared yet."} /> : (() => {
         const renderMaterial = (m: any) => {
           const readers = (reads as any[]).filter((r) => r.material_id === m.id);
@@ -333,7 +333,7 @@ function GuruMapelPage() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="text-xs text-muted-foreground">{format(new Date(m.created_at), "dd MMM yyyy")}</span>
-                    {m.media_type && <span className="rounded-full bg-quest/15 px-2 py-0.5 text-xs font-display font-bold text-quest capitalize">{m.media_type}</span>}
+                    {m.media_type && <span className="rounded-full bg-quest/15 px-2 py-0.5 text-xs font-display font-bold text-quest-ink capitalize">{m.media_type}</span>}
                   </div>
                   <div className="mt-1.5 font-display font-bold">{m.title}</div>
                   {m.description && <p className="text-sm text-muted-foreground">{m.description}</p>}
@@ -341,20 +341,20 @@ function GuruMapelPage() {
                   <MediaViewer mediaType={m.media_type} mediaUrl={m.media_url} />
                   <AssignmentFileLink attachmentUrl={m.attachment_url} attachmentName={m.attachment_name} />
                   {m.link && (
-                    <a href={m.link} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-quest/10 px-2.5 py-1 text-xs font-display font-bold text-quest hover:bg-quest/20">
+                    <a href={m.link} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-quest/10 px-2.5 py-1 text-xs font-display font-bold text-quest-ink hover:bg-quest/20">
                       <ExternalLink className="size-3.5" /> {t("openLink")}
                     </a>
                   )}
                   <div className="mt-3 rounded-xl border border-border bg-muted/30 p-2.5">
-                    <div className="flex items-center gap-1.5 text-xs font-display font-bold text-emerald-600">
+                    <div className="flex items-center gap-1.5 text-xs font-display font-bold text-theme-emerald-600">
                       <CheckCircle2 className="size-3.5" />
                       {lang === "id" ? "Sudah membaca" : "Read"}: {readers.length}{total ? `/${total}` : ""} {lang === "id" ? "siswa" : "students"}
                     </div>
                     {readers.length > 0 && (
                       <div className="mt-1.5 space-y-1.5">
                         {readers.map((r) => (
-                          <div key={r.user_id} className="rounded-lg bg-emerald-500/5 px-2 py-1.5">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                          <div key={r.user_id} className="rounded-lg bg-theme-emerald-500/5 px-2 py-1.5">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-theme-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-theme-emerald-700">
                               <CheckCircle2 className="size-3" /> {r.full_name}
                             </span>
                             {r.note && (
@@ -375,8 +375,8 @@ function GuruMapelPage() {
                     subject={`${lang === "id" ? "Materi" : "Material"}: ${m.title}`}
                     {...(m.link ? { url: m.link } : {})}
                   />
-                  <Button size="sm" variant="ghost" title={lang === "id" ? "Edit materi" : "Edit material"} onClick={() => openEdit(m)}><Pencil className="size-4 text-guru" /></Button>
-                  <Button size="sm" variant="ghost" title={lang === "id" ? "Salin materi" : "Duplicate material"} onClick={() => openCopy(m)}><Copy className="size-4 text-quest" /></Button>
+                  <Button size="sm" variant="ghost" title={lang === "id" ? "Edit materi" : "Edit material"} onClick={() => openEdit(m)}><Pencil className="size-4 text-guru-ink" /></Button>
+                  <Button size="sm" variant="ghost" title={lang === "id" ? "Salin materi" : "Duplicate material"} onClick={() => openCopy(m)}><Copy className="size-4 text-quest-ink" /></Button>
                   <Button size="sm" variant="ghost" onClick={() => { if (confirm(`${t("delete")}?`)) delMat.mutate(m.id); }}><Trash2 className="size-4 text-destructive" /></Button>
                 </div>
 
@@ -402,7 +402,7 @@ function GuruMapelPage() {
               return (
                 <div key={cls.id} className="overflow-hidden rounded-2xl border-2 border-border bg-card shadow-card-rpg">
                   <button type="button" onClick={() => toggleClass(cls.id)} className="flex w-full items-center gap-2 p-4 text-left hover:bg-muted/40">
-                    {classOpen ? <FolderOpen className="size-5 text-guru" /> : <Folder className="size-5 text-guru" />}
+                    {classOpen ? <FolderOpen className="size-5 text-guru-ink" /> : <Folder className="size-5 text-guru-ink" />}
                     <span className="font-display text-base font-bold">{cls.name}</span>
                     <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-display">{subjects.length} {lang === "id" ? "mapel" : "subjects"} · {mats.length} {lang === "id" ? "materi" : "materials"}</span>
                     {classOpen ? <ChevronDown className="ml-auto size-4 text-muted-foreground" /> : <ChevronRight className="ml-auto size-4 text-muted-foreground" />}
@@ -415,8 +415,8 @@ function GuruMapelPage() {
                         return (
                           <div key={sKey} className="overflow-hidden rounded-xl border border-border bg-card">
                             <button type="button" onClick={() => toggleSubject(sKey)} className="flex w-full items-center gap-2 p-3 text-left hover:bg-muted/40">
-                              <BookOpen className="size-4 text-guru" />
-                              <span className="font-display text-sm font-bold text-guru">{subj}</span>
+                              <BookOpen className="size-4 text-guru-ink" />
+                              <span className="font-display text-sm font-bold text-guru-ink">{subj}</span>
                               <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-display">{(subjMats as any[]).length}</span>
                               {subjOpen ? <ChevronDown className="ml-auto size-4 text-muted-foreground" /> : <ChevronRight className="ml-auto size-4 text-muted-foreground" />}
                             </button>

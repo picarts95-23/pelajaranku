@@ -179,17 +179,17 @@ function GuruSiswaPage() {
                     )}
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 font-display text-xs font-bold text-primary">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 font-display text-xs font-bold text-primary-ink">
                       <Star className="size-3" /> {s.level}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <span className="inline-flex items-center gap-1 font-display text-xs font-bold text-xp">
+                    <span className="inline-flex items-center gap-1 font-display text-xs font-bold text-xp-ink">
                       <Trophy className="size-3" /> {s.xp}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right hidden sm:table-cell">
-                    <span className="inline-flex items-center gap-1 text-xs text-coin font-display font-bold"><Coins className="size-3" /> {s.coins}</span>
+                    <span className="inline-flex items-center gap-1 text-xs text-coin-ink font-display font-bold"><Coins className="size-3" /> {s.coins}</span>
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex justify-end gap-2">
@@ -233,9 +233,9 @@ function GuruSiswaPage() {
               </div>
 
               <div className="grid grid-cols-3 gap-2">
-                <StatBox icon={<Star className="size-4 text-primary" />} label={t("level")} value={selected.level} />
-                <StatBox icon={<Trophy className="size-4 text-xp" />} label={t("xp")} value={selected.xp} />
-                <StatBox icon={<Coins className="size-4 text-coin" />} label={t("coins")} value={selected.coins} />
+                <StatBox icon={<Star className="size-4 text-primary-ink" />} label={t("level")} value={selected.level} />
+                <StatBox icon={<Trophy className="size-4 text-xp-ink" />} label={t("xp")} value={selected.xp} />
+                <StatBox icon={<Coins className="size-4 text-coin-ink" />} label={t("coins")} value={selected.coins} />
               </div>
 
               <dl className="grid gap-3 text-sm">

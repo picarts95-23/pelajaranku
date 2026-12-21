@@ -167,7 +167,7 @@ export function NilaiManual({ classId, subject, students }: { classId: string; s
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-2 px-4 py-3 text-left font-display font-bold text-guru"
+        className="flex w-full items-center gap-2 px-4 py-3 text-left font-display font-bold text-guru-ink"
       >
         <ClipboardPen className="size-5" />
         {lang === "id" ? "Input Nilai Manual (Harian · UTS · UAS)" : "Manual Grades (Daily · Midterm · Final)"}
@@ -195,7 +195,7 @@ export function NilaiManual({ classId, subject, students }: { classId: string; s
                   type="button"
                   onClick={() => { resetNew(); setExamType(x); setTitle(x === "harian" ? "" : x.toUpperCase()); }}
                   className={`rounded-full border-2 px-3 py-1.5 text-xs font-display font-bold transition ${
-                    examType === x ? "border-guru bg-guru text-white" : "border-guru/40 bg-card text-guru hover:bg-guru/10"
+                    examType === x ? "border-guru bg-guru text-on-color" : "border-guru/40 bg-card text-guru-ink hover:bg-guru/10"
                   }`}
                 >
                   {lang === "id" ? "Input " : "New "}{label}{count > 0 ? ` · ${count}` : ""}

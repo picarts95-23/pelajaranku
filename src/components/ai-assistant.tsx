@@ -68,19 +68,19 @@ export function AiAssistant() {
               <Bot className="size-5" /> {t("aiAssistant")}
             </div>
             <div className="ml-auto flex items-center gap-1 sm:gap-2">
-              <div className="inline-flex rounded-full bg-white/15 p-0.5 text-xs font-display font-semibold">
+              <div className="inline-flex rounded-full bg-card/15 p-0.5 text-xs font-display font-semibold">
                 {(["gemini", "openai"] as const).map((p) => (
                   <button
                     key={p}
                     type="button"
                     onClick={() => setProvider(p)}
-                    className={cn("rounded-full px-2.5 py-1 transition", provider === p ? "bg-white text-guru" : "text-white/80 hover:text-white")}
+                    className={cn("rounded-full px-2.5 py-1 transition", provider === p ? "bg-card text-guru-ink" : "text-on-color/80 hover:text-on-color")}
                   >
                     {p === "gemini" ? "Gemini" : "ChatGPT"}
                   </button>
                 ))}
               </div>
-              <Button size="icon" variant="ghost" className="text-primary-foreground hover:bg-white/20" onClick={() => setOpen(false)} aria-label="Close">
+              <Button size="icon" variant="ghost" className="text-primary-foreground hover:bg-card/20" onClick={() => setOpen(false)} aria-label="Close">
                 <X className="size-5" />
               </Button>
             </div>
@@ -90,7 +90,7 @@ export function AiAssistant() {
             {messages.length === 0 && (
               <div className="space-y-3">
                 <div className="flex items-start gap-2 rounded-2xl bg-muted/50 p-3 text-sm">
-                  <Sparkles className="mt-0.5 size-4 shrink-0 text-guru" />
+                  <Sparkles className="mt-0.5 size-4 shrink-0 text-guru-ink" />
                   <span>{t("aiHint")}</span>
                 </div>
                 <div className="space-y-2">
@@ -111,7 +111,7 @@ export function AiAssistant() {
                 <div
                   className={cn(
                     "max-w-[85%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm",
-                    m.role === "user" ? "bg-guru text-white" : "border-2 border-border bg-muted/40",
+                    m.role === "user" ? "bg-guru text-on-color" : "border-2 border-border bg-muted/40",
                   )}
                 >
                   {m.content}

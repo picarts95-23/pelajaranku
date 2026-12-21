@@ -41,17 +41,17 @@ export function QuizReviewList({ questions, answerKey }: { questions: any[]; ans
               <div className="mt-2 space-y-1">
                 {q.options.map((o: string, oi: number) => (
                   <div key={oi}
-                    className={`rounded-lg px-2 py-1 text-xs ${correct.includes(oi) ? "bg-emerald-500/15 font-semibold text-emerald-700" : "bg-background"}`}>
+                    className={`rounded-lg px-2 py-1 text-xs ${correct.includes(oi) ? "bg-theme-emerald-500/15 font-semibold text-theme-emerald-700" : "bg-background"}`}>
                     {String.fromCharCode(65 + oi)}. {o} {correct.includes(oi) ? "✓" : ""}
                   </div>
                 ))}
               </div>
             )}
             {(type === "short_answer" || type === "true_false") && (
-              <p className="mt-1.5 text-xs text-emerald-700">{lang === "id" ? "Kunci:" : "Key:"} {keyText(q, key, lang)}</p>
+              <p className="mt-1.5 text-xs text-theme-emerald-700">{lang === "id" ? "Kunci:" : "Key:"} {keyText(q, key, lang)}</p>
             )}
             {(type === "essay" || type === "voice" || type === "image") && (
-              <p className="mt-1.5 text-xs text-amber-700">✍️ {lang === "id" ? "Dinilai manual oleh guru." : "Graded manually."}</p>
+              <p className="mt-1.5 text-xs text-theme-amber-700">✍️ {lang === "id" ? "Dinilai manual oleh guru." : "Graded manually."}</p>
             )}
             {(q?.topic || q?.difficulty) && (
               <p className="mt-1.5 text-[11px] text-muted-foreground">

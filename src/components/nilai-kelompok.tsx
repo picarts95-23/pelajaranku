@@ -232,7 +232,7 @@ export function NilaiKelompok({ classId, subject, students }: { classId: string;
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-2 px-4 py-3 text-left font-display font-bold text-guru"
+        className="flex w-full items-center gap-2 px-4 py-3 text-left font-display font-bold text-guru-ink"
       >
         <Users className="size-5" />
         {lang === "id" ? "Penilaian Kerja Kelompok (Tatap Muka)" : "Group Work Assessment (In Class)"}
@@ -306,7 +306,7 @@ export function NilaiKelompok({ classId, subject, students }: { classId: string;
                       className="h-9 w-full font-display font-bold sm:w-56"
                       placeholder={lang === "id" ? "Nama kelompok" : "Group name"}
                     />
-                    <span className="rounded-full bg-guru/10 px-3 py-1 text-xs font-display font-bold text-guru">
+                    <span className="rounded-full bg-guru/10 px-3 py-1 text-xs font-display font-bold text-guru-ink">
                       {lang === "id" ? "Nilai kelompok" : "Group score"}: {Math.round((rubricAvg(g.rubric) / 100) * maxScore)}/{maxScore}
                     </span>
                     <span className="text-xs text-muted-foreground">
@@ -346,7 +346,7 @@ export function NilaiKelompok({ classId, subject, students }: { classId: string;
                             key={s.id} type="button" disabled={taken}
                             onClick={() => toggleMember(gi, s.id)}
                             className={`rounded-full border-2 px-3 py-1.5 text-xs font-display font-semibold transition ${
-                              picked ? "border-guru bg-guru/15 text-guru"
+                              picked ? "border-guru bg-guru/15 text-guru-ink"
                                 : taken ? "border-border bg-muted/50 text-muted-foreground opacity-60"
                                 : "border-border bg-card hover:border-guru/50"
                             }`}
@@ -380,7 +380,7 @@ export function NilaiKelompok({ classId, subject, students }: { classId: string;
                                   className="mx-auto h-9 w-20 text-center"
                                 />
                               </td>
-                              <td className="px-3 py-2 text-center font-display font-bold text-guru">{memberScore(g, m)}</td>
+                              <td className="px-3 py-2 text-center font-display font-bold text-guru-ink">{memberScore(g, m)}</td>
                             </tr>
                           ))}
                         </tbody>

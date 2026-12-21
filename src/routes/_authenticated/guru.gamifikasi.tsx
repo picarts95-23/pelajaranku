@@ -234,7 +234,7 @@ function GuruGamifikasiPage() {
       {/* Badge management */}
       <section className="mb-8">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-lg font-bold flex items-center gap-2"><Award className="size-5 text-coin" /> {t("manageBadges")}</h2>
+          <h2 className="font-display text-lg font-bold flex items-center gap-2"><Award className="size-5 text-coin-ink" /> {t("manageBadges")}</h2>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => setCatalogOpen(true)}>
               <LibraryBig className="size-4" /> {lang === "id" ? `Katalog Badge (${CATALOG_TOTAL})` : `Badge Catalog (${CATALOG_TOTAL})`}
@@ -247,7 +247,7 @@ function GuruGamifikasiPage() {
             {badges.map((b: any) => (
               <div key={b.id} className="group rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
                 <div className="flex items-start gap-3">
-                  <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-magic text-white text-xl">{b.icon ?? "🏅"}</div>
+                  <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-magic text-on-color text-xl">{b.icon ?? "🏅"}</div>
                   <div className="min-w-0 flex-1">
                     <div className="font-display font-bold truncate">{b.name}</div>
                     <div className="text-xs text-muted-foreground line-clamp-2">{b.description}</div>
@@ -273,7 +273,7 @@ function GuruGamifikasiPage() {
 
       {/* Award badge */}
       <section className="mb-8">
-        <h2 className="mb-3 font-display text-lg font-bold flex items-center gap-2"><Gift className="size-5 text-quest" /> {t("awardBadgeTo")}</h2>
+        <h2 className="mb-3 font-display text-lg font-bold flex items-center gap-2"><Gift className="size-5 text-quest-ink" /> {t("awardBadgeTo")}</h2>
         <div className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
           <div className="grid gap-3 sm:grid-cols-[1fr,1fr,auto]">
             <Select value={awardStudent} onValueChange={setAwardStudent}>
@@ -315,7 +315,7 @@ function GuruGamifikasiPage() {
                   const b = badgeById(a.badge_id);
                   return (
                     <li key={a.id} className="flex items-center gap-3 py-2">
-                      <span className="grid size-8 place-items-center rounded-lg bg-gradient-magic text-white text-sm">{b?.icon ?? "🏅"}</span>
+                      <span className="grid size-8 place-items-center rounded-lg bg-gradient-magic text-on-color text-sm">{b?.icon ?? "🏅"}</span>
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-display font-semibold truncate">{studentName(a.user_id)}</div>
                         <div className="text-xs text-muted-foreground truncate">{b?.name ?? "—"} · {new Date(a.earned_at).toLocaleDateString(lang === "id" ? "id-ID" : "en-US")}</div>
@@ -334,7 +334,7 @@ function GuruGamifikasiPage() {
 
       {/* Leaderboard */}
       <section>
-        <h2 className="mb-3 font-display text-lg font-bold flex items-center gap-2"><Trophy className="size-5 text-quest" /> {t("leaderboard")}</h2>
+        <h2 className="mb-3 font-display text-lg font-bold flex items-center gap-2"><Trophy className="size-5 text-quest-ink" /> {t("leaderboard")}</h2>
         {leaderboard.length === 0 ? <EmptyState message={t("empty")} /> : (
           <div className="overflow-x-auto rounded-2xl border-2 border-border bg-card shadow-card-rpg">
             <table className="w-full min-w-[540px] text-sm">
@@ -344,11 +344,11 @@ function GuruGamifikasiPage() {
               <tbody>
                 {leaderboard.map((p: any, i: number) => (
                   <tr key={p.id} className="border-t border-border">
-                    <td className="px-4 py-3 font-display font-bold">{i === 0 ? <Crown className="size-4 text-coin" /> : i + 1}</td>
+                    <td className="px-4 py-3 font-display font-bold">{i === 0 ? <Crown className="size-4 text-coin-ink" /> : i + 1}</td>
                     <td className="px-4 py-3 font-display font-semibold">{p.full_name}</td>
-                    <td className="px-4 py-3 text-right"><span className="inline-flex items-center gap-1 text-primary"><Star className="size-3" /> {p.level}</span></td>
-                    <td className="px-4 py-3 text-right font-display font-bold text-xp">{p.xp}</td>
-                    <td className="px-4 py-3 text-right"><span className="inline-flex items-center gap-1 text-coin"><Coins className="size-3" /> {p.coins}</span></td>
+                    <td className="px-4 py-3 text-right"><span className="inline-flex items-center gap-1 text-primary-ink"><Star className="size-3" /> {p.level}</span></td>
+                    <td className="px-4 py-3 text-right font-display font-bold text-xp-ink">{p.xp}</td>
+                    <td className="px-4 py-3 text-right"><span className="inline-flex items-center gap-1 text-coin-ink"><Coins className="size-3" /> {p.coins}</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -373,7 +373,7 @@ function GuruGamifikasiPage() {
             <div className="grid gap-1.5">
               <Label>{t("badgeIcon")}</Label>
               <div className="flex items-center gap-3">
-                <div className="grid size-14 shrink-0 place-items-center rounded-xl bg-gradient-magic text-3xl text-white shadow-card-rpg">{form.icon || "🏅"}</div>
+                <div className="grid size-14 shrink-0 place-items-center rounded-xl bg-gradient-magic text-3xl text-on-color shadow-card-rpg">{form.icon || "🏅"}</div>
                 <Input value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} maxLength={4} placeholder="🏅" className="text-center text-xl" />
               </div>
               <div className="mt-1 max-h-44 space-y-2 overflow-y-auto rounded-xl border-2 border-border bg-muted/30 p-2">
@@ -427,7 +427,7 @@ function GuruGamifikasiPage() {
                 key={g.key}
                 type="button"
                 onClick={() => setCatalogGroup(g.key)}
-                className={`rounded-full border-2 px-3 py-1 text-xs font-display font-bold transition-colors ${catalogGroup === g.key ? "border-guru bg-guru/15 text-guru" : "border-border bg-card text-muted-foreground hover:bg-muted"}`}
+                className={`rounded-full border-2 px-3 py-1 text-xs font-display font-bold transition-colors ${catalogGroup === g.key ? "border-guru bg-guru/15 text-guru-ink" : "border-border bg-card text-muted-foreground hover:bg-muted"}`}
               >
                 {g.label}
               </button>
@@ -445,14 +445,14 @@ function GuruGamifikasiPage() {
                   onClick={() => togglePick(b.name)}
                   className={`flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition-colors ${exists ? "border-border bg-muted/40 opacity-60" : isPicked ? "border-guru bg-guru/10" : "border-border bg-card hover:bg-muted/50"}`}
                 >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-magic text-xl text-white">{b.icon}</span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-magic text-xl text-on-color">{b.icon}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-sm font-bold">{b.name}</span>
                     <span className="block text-xs text-muted-foreground">{b.description}</span>
-                    {b.xp_requirement ? <span className="mt-0.5 block text-[10px] font-display font-bold text-xp">≥ {b.xp_requirement} XP (otomatis)</span> : null}
+                    {b.xp_requirement ? <span className="mt-0.5 block text-[10px] font-display font-bold text-xp-ink">≥ {b.xp_requirement} XP (otomatis)</span> : null}
                   </span>
                   <span className="shrink-0 text-xs font-display font-bold text-muted-foreground">
-                    {exists ? (lang === "id" ? "Sudah ada" : "Added") : isPicked ? <Check className="size-4 text-guru" /> : "+"}
+                    {exists ? (lang === "id" ? "Sudah ada" : "Added") : isPicked ? <Check className="size-4 text-guru-ink" /> : "+"}
                   </span>
                 </button>
               );

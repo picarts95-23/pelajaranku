@@ -47,7 +47,7 @@ export function ExpandableText({ children, className, lines = 2 }: ExpandableTex
       {(overflows || expanded) && (
         <button
           type="button"
-          className="mt-1 inline-flex min-h-9 items-center gap-1 rounded-lg py-1 text-start text-xs font-bold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:hidden"
+          className="mt-1 inline-flex min-h-9 items-center gap-1 rounded-lg py-1 text-start text-xs font-bold text-primary-ink underline decoration-primary/30 underline-offset-4 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:hidden"
           aria-controls={id}
           aria-expanded={expanded}
           onClick={() => setExpanded((value) => !value)}

@@ -165,7 +165,7 @@ function GuruDashboard() {
         initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
         className="relative overflow-hidden rounded-3xl border-2 border-border bg-gradient-magic p-4 text-primary-foreground shadow-magic sm:p-8"
       >
-        <div className="absolute -right-10 -top-10 size-48 rounded-full bg-white/20 blur-3xl" />
+        <div className="absolute -right-10 -top-10 size-48 rounded-full bg-card/20 blur-3xl" />
         <div className="absolute -left-10 -bottom-10 size-56 rounded-full bg-guru/40 blur-3xl" />
         <div className="relative grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
           <div>
@@ -181,8 +181,8 @@ function GuruDashboard() {
                 : `Subject: ${profile?.subject ?? "—"} · May your teaching today be blessed.`}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/guru/kelas" className="w-full sm:w-auto"><Button variant="outline" className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 sm:w-auto">{t("navClasses")}</Button></Link>
-              <Link to="/guru/tugas" className="w-full sm:w-auto"><Button variant="outline" className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 sm:w-auto">{t("navAssignments")}</Button></Link>
+              <Link to="/guru/kelas" className="w-full sm:w-auto"><Button variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("navClasses")}</Button></Link>
+              <Link to="/guru/tugas" className="w-full sm:w-auto"><Button variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("navAssignments")}</Button></Link>
             </div>
           </div>
           <motion.div
@@ -192,7 +192,7 @@ function GuruDashboard() {
             className="hidden sm:flex justify-center"
           >
             <div className="relative">
-              <div className="absolute inset-0 -z-10 rounded-full bg-white/30 blur-2xl" />
+              <div className="absolute inset-0 -z-10 rounded-full bg-card/30 blur-2xl" />
               <img
                 src={resolveAvatar(profile as any, "guru")}
                 alt={lang === "id" ? "Karakter guru/guru" : "Teacher character"}
@@ -220,15 +220,15 @@ function GuruDashboard() {
         <section className="mt-6 rounded-3xl border-2 border-guru/40 bg-guru/5 p-4 shadow-card-rpg sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-lg font-bold flex items-center gap-2">
-              <ClipboardCheck className="size-5 text-guru" /> {lang === "id" ? "Pengumpulan Baru Siswa" : "New Student Submissions"}
-              <span className="grid min-w-6 place-items-center rounded-full bg-destructive px-1.5 text-xs font-bold text-white">{recentSubs.length}</span>
+              <ClipboardCheck className="size-5 text-guru-ink" /> {lang === "id" ? "Pengumpulan Baru Siswa" : "New Student Submissions"}
+              <span className="grid min-w-6 place-items-center rounded-full bg-destructive px-1.5 text-xs font-bold text-on-color">{recentSubs.length}</span>
             </h2>
             <Link to="/guru/tugas"><Button size="sm" variant="ghost">{lang === "id" ? "Nilai sekarang" : "Grade now"} →</Button></Link>
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {recentSubs.map((s: any) => (
               <li key={s.id} className="flex items-center gap-3 rounded-xl bg-card p-3 shadow-soft">
-                <div className="grid size-9 place-items-center rounded-lg bg-guru/15 text-guru">📤</div>
+                <div className="grid size-9 place-items-center rounded-lg bg-guru/15 text-guru-ink">📤</div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-display font-semibold">{s.name}</div>
                   <div className="truncate text-xs text-muted-foreground">{s.assignments?.title} · {s.submitted_at ? format(new Date(s.submitted_at), "dd MMM HH:mm") : ""}</div>
@@ -244,7 +244,7 @@ function GuruDashboard() {
           <h2 className="font-display text-lg font-bold flex items-center gap-2">
             <AlertTriangle className="size-5 text-destructive" />
             {lang === "id" ? "Rekap Siswa Tidak Mengerjakan Tugas" : "Missed Assignments Recap"}
-            <span className="grid min-w-6 place-items-center rounded-full bg-destructive px-1.5 text-xs font-bold text-white">{missed.length}</span>
+            <span className="grid min-w-6 place-items-center rounded-full bg-destructive px-1.5 text-xs font-bold text-on-color">{missed.length}</span>
           </h2>
           <Link to="/guru/tugas"><Button size="sm" variant="ghost">{lang === "id" ? "Buka tugas" : "Open tasks"} →</Button></Link>
         </div>
@@ -287,7 +287,7 @@ function GuruDashboard() {
       <section className="mt-6">
         <div className="mb-3 flex items-end justify-between">
           <h2 className="font-display text-xl font-bold flex items-center gap-2">
-            <ScrollText className="size-5 text-guru" /> {lang === "id" ? "Pintasan" : "Shortcuts"}
+            <ScrollText className="size-5 text-guru-ink" /> {lang === "id" ? "Pintasan" : "Shortcuts"}
           </h2>
           <span className="text-xs text-muted-foreground">
             {lang === "id" ? "Geser untuk lihat semua fitur" : "Scroll to see all tools"}
@@ -393,7 +393,7 @@ function GuruDashboard() {
 
       <section className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
-          <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><BookOpen className="size-5 text-guru" /> {t("assignments")}</h2>
+          <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><BookOpen className="size-5 text-guru-ink" /> {t("assignments")}</h2>
           {recentAssignments.length === 0 ? (
             <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div>
           ) : (
@@ -408,7 +408,7 @@ function GuruDashboard() {
                       <td className="px-4 py-3 font-display font-semibold">{a.title}</td>
                       <td className="px-4 py-3">{a.classes?.name}</td>
                       <td className="px-4 py-3 text-muted-foreground">{a.due_at ? format(new Date(a.due_at), "dd MMM") : "—"}</td>
-                      <td className="px-4 py-3 text-right"><span className="rounded-full bg-xp/15 px-3 py-1 font-display text-xs font-bold text-xp">{a.submissions?.length ?? 0}</span></td>
+                      <td className="px-4 py-3 text-right"><span className="rounded-full bg-xp/15 px-3 py-1 font-display text-xs font-bold text-xp-ink">{a.submissions?.length ?? 0}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -418,12 +418,12 @@ function GuruDashboard() {
         </div>
 
         <div className="rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
-          <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><GraduationCap className="size-5 text-accent" /> {lang === "id" ? "Murid Terbaik per Kelas" : "Top Students per Class"}</h2>
+          <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><GraduationCap className="size-5 text-accent-ink" /> {lang === "id" ? "Murid Terbaik per Kelas" : "Top Students per Class"}</h2>
           {topByClass.length === 0 ? <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div> : (
             <div className="max-h-[420px] space-y-4 overflow-y-auto pr-1">
               {topByClass.map((c: any) => (
                 <div key={c.id}>
-                  <div className="mb-2 flex items-center gap-2 text-sm font-display font-bold text-guru">
+                  <div className="mb-2 flex items-center gap-2 text-sm font-display font-bold text-guru-ink">
                     <BookOpen className="size-4" /> {c.name}
                   </div>
                   {c.students.length === 0 ? (
@@ -432,9 +432,9 @@ function GuruDashboard() {
                     <ul className="space-y-2">
                       {c.students.map((s: any, i: number) => (
                         <li key={s.id} className="flex items-center gap-3 rounded-xl bg-muted/30 p-3">
-                          <div className={`grid size-8 place-items-center rounded-lg font-display text-sm font-bold text-white ${i === 0 ? "bg-coin text-quest-foreground" : i === 1 ? "bg-siswa" : "bg-muted-foreground/50"}`}>{i + 1}</div>
+                          <div className={`grid size-8 place-items-center rounded-lg font-display text-sm font-bold text-on-color ${i === 0 ? "bg-coin text-quest-foreground" : i === 1 ? "bg-siswa" : "bg-muted-foreground/50"}`}>{i + 1}</div>
                           <div className="min-w-0 flex-1 truncate font-display font-semibold">{s.full_name}</div>
-                          <div className="text-sm font-display font-bold text-primary">{(s.xp ?? 0).toLocaleString()} XP</div>
+                          <div className="text-sm font-display font-bold text-primary-ink">{(s.xp ?? 0).toLocaleString()} XP</div>
                         </li>
                       ))}
                     </ul>
@@ -458,12 +458,12 @@ function FeatureCard({
   return (
     <article className="group relative overflow-hidden rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg transition-all hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-magic sm:p-5">
       <div className="flex items-start gap-3">
-        <div className={`grid size-11 shrink-0 place-items-center rounded-xl text-white shadow-soft ${tint}`}>
+        <div className={`grid size-11 shrink-0 place-items-center rounded-xl text-on-color shadow-soft ${tint}`}>
           {icon}
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-base font-bold leading-snug">
-            <Link to={to} className="rounded-md hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{title}</Link>
+            <Link to={to} className="rounded-md hover:text-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{title}</Link>
           </h3>
           <ExpandableText className="mt-1 text-xs text-muted-foreground">{desc}</ExpandableText>
         </div>

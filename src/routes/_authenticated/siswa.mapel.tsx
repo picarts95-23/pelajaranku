@@ -115,7 +115,7 @@ function SiswaMapelPage() {
             <button
               onClick={() => setActive("__all")}
               className={cn("inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-sm font-display font-semibold transition",
-                active === "__all" ? "border-siswa bg-siswa text-white" : "border-border bg-card hover:border-siswa/50")}
+                active === "__all" ? "border-siswa bg-siswa text-on-color" : "border-border bg-card hover:border-siswa/50")}
             >
               <Library className="size-3.5" /> {lang === "id" ? "Semua" : "All"}
             </button>
@@ -124,7 +124,7 @@ function SiswaMapelPage() {
                 key={s}
                 onClick={() => setActive(s)}
                 className={cn("inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-sm font-display font-semibold transition",
-                  active === s ? "border-siswa bg-siswa text-white" : "border-border bg-card hover:border-siswa/50")}
+                  active === s ? "border-siswa bg-siswa text-on-color" : "border-border bg-card hover:border-siswa/50")}
               >
                 <GraduationCap className="size-3.5" /> {s}
               </button>
@@ -135,16 +135,16 @@ function SiswaMapelPage() {
             {(filtered as any[]).map((m) => {
               const isRead = readMap.has(m.id);
               return (
-                <div key={m.id} className={cn("rounded-2xl border-2 bg-card p-5 shadow-card-rpg transition", isRead ? "border-emerald-400/60" : "border-border")}>
+                <div key={m.id} className={cn("rounded-2xl border-2 bg-card p-5 shadow-card-rpg transition", isRead ? "border-theme-emerald-400/60" : "border-border")}>
                   <div className="flex items-start gap-3">
-                    <div className="grid size-11 place-items-center rounded-xl bg-gradient-magic text-white shrink-0"><BookOpen className="size-5" /></div>
+                    <div className="grid size-11 place-items-center rounded-xl bg-gradient-magic text-on-color shrink-0"><BookOpen className="size-5" /></div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {m.subject && <span className="rounded-full bg-siswa/15 px-2 py-0.5 text-xs font-display font-bold text-siswa">{m.subject}</span>}
+                        {m.subject && <span className="rounded-full bg-siswa/15 px-2 py-0.5 text-xs font-display font-bold text-siswa-ink">{m.subject}</span>}
                         {m.classes?.name && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-display">{m.classes.name}</span>}
                         <span className="text-xs text-muted-foreground">{format(new Date(m.created_at), "dd MMM yyyy")}</span>
                         {isRead && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-display font-bold text-emerald-600">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-theme-emerald-500/15 px-2 py-0.5 text-xs font-display font-bold text-theme-emerald-600">
                             <CheckCircle2 className="size-3" /> {lang === "id" ? "Sudah dibaca" : "Read"}
                           </span>
                         )}
@@ -157,7 +157,7 @@ function SiswaMapelPage() {
                           <Maximize2 className="size-3.5" /> {lang === "id" ? "Buka Materi" : "Open Material"}
                         </Button>
                         {m.link && (
-                          <a href={m.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-siswa/10 px-3 py-1.5 text-xs font-display font-bold text-siswa hover:bg-siswa/20">
+                          <a href={m.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-siswa/10 px-3 py-1.5 text-xs font-display font-bold text-siswa-ink hover:bg-siswa/20">
                             <ExternalLink className="size-3.5" /> {t("openLink")}
                           </a>
                         )}
@@ -177,7 +177,7 @@ function SiswaMapelPage() {
             <>
               <DialogHeader>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  {openMaterial.subject && <span className="rounded-full bg-siswa/15 px-2 py-0.5 text-xs font-display font-bold text-siswa">{openMaterial.subject}</span>}
+                  {openMaterial.subject && <span className="rounded-full bg-siswa/15 px-2 py-0.5 text-xs font-display font-bold text-siswa-ink">{openMaterial.subject}</span>}
                   {openMaterial.classes?.name && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-display">{openMaterial.classes.name}</span>}
                   <span className="text-xs text-muted-foreground">{format(new Date(openMaterial.created_at), "dd MMM yyyy")}</span>
                 </div>
@@ -190,7 +190,7 @@ function SiswaMapelPage() {
                 <MediaViewer mediaType={openMaterial.media_type} mediaUrl={openMaterial.media_url} />
                 <AssignmentFileLink attachmentUrl={openMaterial.attachment_url} attachmentName={openMaterial.attachment_name} />
                 {openMaterial.link && (
-                  <a href={openMaterial.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-siswa/10 px-3 py-1.5 text-xs font-display font-bold text-siswa hover:bg-siswa/20">
+                  <a href={openMaterial.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-siswa/10 px-3 py-1.5 text-xs font-display font-bold text-siswa-ink hover:bg-siswa/20">
                     <ExternalLink className="size-3.5" /> {t("openLink")}
                   </a>
                 )}
@@ -208,7 +208,7 @@ function SiswaMapelPage() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
                     {readMap.has(openMaterial.id)
-                      ? <><CheckCircle2 className="size-4 text-emerald-600" /> {lang === "id" ? "Sudah ditandai dibaca" : "Marked as read"}</>
+                      ? <><CheckCircle2 className="size-4 text-theme-emerald-600" /> {lang === "id" ? "Sudah ditandai dibaca" : "Marked as read"}</>
                       : <><Circle className="size-4" /> {lang === "id" ? "Belum dibaca" : "Not read yet"}</>}
                   </span>
                   <Button

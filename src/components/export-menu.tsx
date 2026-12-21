@@ -85,23 +85,23 @@ export function ExportMenu({ filename, title, columns, rows, variant = "outline"
         {allowGoogleSheets && (
           <>
             <DropdownMenuItem disabled={syncing} onClick={(e) => { e.preventDefault(); syncGoogleSheet(); }}>
-              {syncing ? <Loader2 className="size-4 animate-spin text-emerald-600" /> : <Cloud className="size-4 text-emerald-600" />}
+              {syncing ? <Loader2 className="size-4 animate-spin text-theme-emerald-600" /> : <Cloud className="size-4 text-theme-emerald-600" />}
               {lang === "id" ? "Google Spreadsheet (file guru)" : "Google Sheets (teacher file)"}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
           </>
         )}
         <DropdownMenuItem onClick={() => exportToCSV(filename, columns, getRows())}>
-          <FileSpreadsheet className="size-4 text-emerald-600" /> {lang === "id" ? "CSV (impor manual)" : "CSV file"}
+          <FileSpreadsheet className="size-4 text-theme-emerald-600" /> {lang === "id" ? "CSV (impor manual)" : "CSV file"}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => exportToExcel(filename, title, columns, getRows())}>
-          <Table2 className="size-4 text-emerald-700" /> Microsoft Excel (.xls)
+          <Table2 className="size-4 text-theme-emerald-700" /> Microsoft Excel (.xls)
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => exportToWord(filename, title, columns, getRows())}>
-          <FileType className="size-4 text-blue-600" /> Microsoft Word (.doc)
+          <FileType className="size-4 text-theme-blue-600" /> Microsoft Word (.doc)
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => exportToPDF(title, columns, getRows())}>
-          <FileText className="size-4 text-rose-600" /> PDF
+          <FileText className="size-4 text-theme-rose-600" /> PDF
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

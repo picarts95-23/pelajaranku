@@ -256,15 +256,15 @@ function QuestCard({ a }: { a: any }) {
               <div className="font-display text-base font-bold break-words sm:text-lg">{FORMAT_EMOJI[fmt] ?? "📝"} {a.title}</div>
               <div className="mt-0.5 text-xs text-muted-foreground break-words">{a.classes?.name ?? t("personalTask")}{a.due_at ? ` · ${t("due")}: ${format(new Date(a.due_at), "dd MMM HH:mm")}` : ""}</div>
             </div>
-            {status === "graded" ? <span className="shrink-0 rounded-full bg-xp/20 px-2 py-0.5 text-xs font-display font-bold text-xp">⭐ {a.mySubmission?.score}/{a.max_score}</span>
-              : status === "submitted" ? <span className="shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-xs font-display font-bold text-primary">📤 {t("submitted")}</span>
+            {status === "graded" ? <span className="shrink-0 rounded-full bg-xp/20 px-2 py-0.5 text-xs font-display font-bold text-xp-ink">⭐ {a.mySubmission?.score}/{a.max_score}</span>
+              : status === "submitted" ? <span className="shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-xs font-display font-bold text-primary-ink">📤 {t("submitted")}</span>
               : overdue ? <span className="shrink-0 rounded-full bg-destructive/20 px-2 py-0.5 text-xs font-display font-bold text-destructive">{lang === "id" ? "Lewat" : "Overdue"}</span>
               : <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-display font-bold">{t("notSubmitted")}</span>}
           </div>
           {a.description && <TaskDescription text={a.description} lang={lang} />}
 
           {fmt === "muroja" && (
-            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-display font-bold text-emerald-600">
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-theme-emerald-500/10 px-3 py-1 text-xs font-display font-bold text-theme-emerald-600">
               <BookOpen className="size-3.5" /> {a.muroja_juz ? `Juz ${a.muroja_juz} · ` : ""}{a.muroja_surah}{a.muroja_ayat ? ` : ${a.muroja_ayat}` : ""}
             </div>
           )}
@@ -272,8 +272,8 @@ function QuestCard({ a }: { a: any }) {
           <LinkBadges quizLink={a.quiz_link} gameLink={a.game_link} />
           <AssignmentFileLink attachmentUrl={a.attachment_url} attachmentName={a.attachment_name} />
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-xp/15 px-2 py-1 font-display text-xs font-bold text-xp"><Sparkles className="size-3" /> +{a.xp_reward} XP</span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-coin/15 px-2 py-1 font-display text-xs font-bold text-coin"><Coins className="size-3" /> +{a.coin_reward}</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-xp/15 px-2 py-1 font-display text-xs font-bold text-xp-ink"><Sparkles className="size-3" /> +{a.xp_reward} XP</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-coin/15 px-2 py-1 font-display text-xs font-bold text-coin-ink"><Coins className="size-3" /> +{a.coin_reward}</span>
             {a.mySubmission?.feedback && <span className="text-xs text-muted-foreground italic">💬 "{a.mySubmission.feedback}"</span>}
           </div>
           {overdue && (
@@ -315,7 +315,7 @@ function QuestCard({ a }: { a: any }) {
                               onClick={() => setChoices(checked ? choices.filter((c) => c !== o) : [...choices, o])}
                               className={`flex w-full items-center gap-3 rounded-xl border-2 p-3 text-left transition-colors ${checked ? "border-siswa bg-siswa/10" : "border-border hover:border-siswa/50"}`}
                             >
-                              <span className={`grid size-5 shrink-0 place-items-center rounded-md border-2 ${checked ? "border-siswa bg-siswa text-white" : "border-border text-transparent"}`}>✓</span>
+                              <span className={`grid size-5 shrink-0 place-items-center rounded-md border-2 ${checked ? "border-siswa bg-siswa text-on-color" : "border-border text-transparent"}`}>✓</span>
                               <span className="font-display text-sm font-semibold">{String.fromCharCode(65 + i)}. {o}</span>
                             </button>
                           );
@@ -468,7 +468,7 @@ function QuizCard({ quiz }: { quiz: any }) {
   return (
     <div className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-5">
       <div className="flex items-start gap-2">
-        <FileQuestion className="size-5 shrink-0 text-accent mt-0.5" />
+        <FileQuestion className="size-5 shrink-0 text-accent-ink mt-0.5" />
         <h3 className="min-w-0 flex-1 font-display text-base font-bold break-words sm:text-lg">{quiz.title}</h3>
       </div>
       <p className="mt-1 text-xs text-muted-foreground break-words">
@@ -476,17 +476,17 @@ function QuizCard({ quiz }: { quiz: any }) {
         {quiz.due_at ? ` · ${lang === "id" ? "tenggat" : "due"} ${format(new Date(quiz.due_at), "dd MMM")}` : ""}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-        <span className="rounded-full bg-quest/15 px-3 py-1 font-display font-bold text-quest"><Sparkles className="mr-1 inline size-3" />{quiz.xp_reward} XP</span>
-        <span className="rounded-full bg-coin/15 px-3 py-1 font-display font-bold text-coin"><Coins className="mr-1 inline size-3" />{quiz.coin_reward}</span>
+        <span className="rounded-full bg-quest/15 px-3 py-1 font-display font-bold text-quest-ink"><Sparkles className="mr-1 inline size-3" />{quiz.xp_reward} XP</span>
+        <span className="rounded-full bg-coin/15 px-3 py-1 font-display font-bold text-coin-ink"><Coins className="mr-1 inline size-3" />{quiz.coin_reward}</span>
       </div>
 
       {done ? (
         pendingGrade ? (
-          <div className="mt-4 flex items-center gap-2 rounded-xl bg-amber-500/10 px-4 py-3 text-sm font-display font-bold text-amber-700">
+          <div className="mt-4 flex items-center gap-2 rounded-xl bg-theme-amber-500/10 px-4 py-3 text-sm font-display font-bold text-theme-amber-700">
             <Clock className="size-5" /> {lang === "id" ? "Terkirim · menunggu nilai guru" : "Submitted · awaiting grade"}
           </div>
         ) : (
-          <div className="mt-4 flex items-center gap-2 rounded-xl bg-xp/10 px-4 py-3 text-sm font-display font-bold text-xp">
+          <div className="mt-4 flex items-center gap-2 rounded-xl bg-xp/10 px-4 py-3 text-sm font-display font-bold text-xp-ink">
             <Trophy className="size-5" /> {lang === "id" ? "Selesai" : "Done"} · {quiz.mySubmission.score ?? 0}/{quiz.max_score}
           </div>
         )
@@ -508,7 +508,7 @@ function QuizCard({ quiz }: { quiz: any }) {
             {result ? (
               <div className="space-y-4 py-4 text-center">
                 <div className="text-5xl">{result.manual_pending > 0 ? "📝" : "🎉"}</div>
-                 <div className="font-display text-3xl font-bold text-primary">{result.score}<span className="text-lg text-muted-foreground">/{result.max_score}</span></div>
+                 <div className="font-display text-3xl font-bold text-primary-ink">{result.score}<span className="text-lg text-muted-foreground">/{result.max_score}</span></div>
                  <p className="text-sm text-muted-foreground">{result.manual_pending > 0 ? (lang === "id" ? "Nilai sementara. Sebagian soal dinilai guru secara manual." : "Provisional score. Some answers await teacher grading.") : (lang === "id" ? `Benar ${result.auto_correct} dari ${result.total} soal` : `${result.auto_correct} of ${result.total} correct`)}</p>
                  <ScoreBreakdown items={result.breakdown ?? []} lang={lang} />
               </div>
@@ -530,7 +530,7 @@ function QuizCard({ quiz }: { quiz: any }) {
                             return (
                               <button key={oi} type="button" onClick={() => setAns(qi, oi)}
                                 className={`flex w-full items-center gap-2 rounded-lg border-2 px-3 py-2 text-left text-sm transition-colors ${selected ? "border-siswa bg-siswa/10 font-semibold" : "border-border hover:bg-muted"}`}>
-                                <span className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${selected ? "border-siswa bg-siswa text-white" : "border-muted-foreground/40"}`}>
+                                <span className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${selected ? "border-siswa bg-siswa text-on-color" : "border-muted-foreground/40"}`}>
                                   {selected && <CheckCircle2 className="size-3.5" />}
                                 </span>
                                 <span className="font-display text-xs font-bold text-muted-foreground">{String.fromCharCode(65 + oi)}</span>
@@ -554,7 +554,7 @@ function QuizCard({ quiz }: { quiz: any }) {
                                   setAns(qi, next.map(Number).sort((a, b) => a - b).join(","));
                                 }}
                                 className={`flex w-full items-center gap-2 rounded-lg border-2 px-3 py-2 text-left text-sm transition-colors ${selected ? "border-siswa bg-siswa/10 font-semibold" : "border-border hover:bg-muted"}`}>
-                                <span className={`grid size-5 shrink-0 place-items-center rounded-md border-2 ${selected ? "border-siswa bg-siswa text-white" : "border-muted-foreground/40"}`}>
+                                <span className={`grid size-5 shrink-0 place-items-center rounded-md border-2 ${selected ? "border-siswa bg-siswa text-on-color" : "border-muted-foreground/40"}`}>
                                   {selected && <CheckCircle2 className="size-3.5" />}
                                 </span>
                                 <span className="font-display text-xs font-bold text-muted-foreground">{String.fromCharCode(65 + oi)}</span>
@@ -571,7 +571,7 @@ function QuizCard({ quiz }: { quiz: any }) {
                             const selected = answers[qi] === val;
                             return (
                               <button key={val} type="button" onClick={() => setAns(qi, val)}
-                                className={`flex-1 rounded-lg border-2 px-3 py-2 text-sm font-semibold ${selected ? "border-siswa bg-siswa/10 text-siswa" : "border-border hover:bg-muted"}`}>
+                                className={`flex-1 rounded-lg border-2 px-3 py-2 text-sm font-semibold ${selected ? "border-siswa bg-siswa/10 text-siswa-ink" : "border-border hover:bg-muted"}`}>
                                 {label}
                               </button>
                             );
@@ -689,11 +689,11 @@ function PhotoInput({
       {files.length > 0 && (
         <div className="mt-2 space-y-1.5">
           {files.map((f, i) => (
-            <div key={`${f.name}-${i}`} className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700">
+            <div key={`${f.name}-${i}`} className="flex items-center gap-2 rounded-lg border border-theme-emerald-500/30 bg-theme-emerald-500/10 px-3 py-2 text-xs text-theme-emerald-700">
               <CheckCircle2 className="size-4 shrink-0" />
               <span className="shrink-0 font-display font-bold">{i + 1}.</span>
               <span className="truncate">{f.name}</span>
-              <span className="ml-auto shrink-0 text-emerald-600/70">{(f.size / 1024).toFixed(0)} KB</span>
+              <span className="ml-auto shrink-0 text-theme-emerald-600/70">{(f.size / 1024).toFixed(0)} KB</span>
               <Button
                 type="button"
                 size="icon"
@@ -763,11 +763,11 @@ function DocInput({
       {files.length > 0 && (
         <div className="mt-2 space-y-1.5">
           {files.map((f, i) => (
-            <div key={`${f.name}-${i}`} className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700">
+            <div key={`${f.name}-${i}`} className="flex items-center gap-2 rounded-lg border border-theme-emerald-500/30 bg-theme-emerald-500/10 px-3 py-2 text-xs text-theme-emerald-700">
               <FileText className="size-4 shrink-0" />
               <span className="shrink-0 font-display font-bold">{i + 1}.</span>
               <span className="truncate">{f.name}</span>
-              <span className="ml-auto shrink-0 text-emerald-600/70">{(f.size / 1024).toFixed(0)} KB</span>
+              <span className="ml-auto shrink-0 text-theme-emerald-600/70">{(f.size / 1024).toFixed(0)} KB</span>
               <Button
                 type="button"
                 size="icon"
@@ -841,7 +841,7 @@ function HowToDialog() {
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3">
-      <div className="grid size-7 shrink-0 place-items-center rounded-full bg-siswa font-display text-xs font-bold text-white">{n}</div>
+      <div className="grid size-7 shrink-0 place-items-center rounded-full bg-siswa font-display text-xs font-bold text-on-color">{n}</div>
       <div className="min-w-0">
         <div className="font-display text-sm font-bold">{title}</div>
         <div className="text-xs text-muted-foreground">{children}</div>
@@ -973,7 +973,7 @@ function TaskTypeGuide({ fmt, hasLink }: { fmt: string; hasLink?: boolean }) {
         onClick={() => setOpen(!open)}
         className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left"
       >
-        <span className="inline-flex items-center gap-2 font-display text-sm font-bold text-siswa">
+        <span className="inline-flex items-center gap-2 font-display text-sm font-bold text-siswa-ink">
           <HelpCircle className="size-4" /> {g.emoji} {g.title}
         </span>
         <span className="text-xs text-muted-foreground">{open ? (id ? "Sembunyikan" : "Hide") : (id ? "Lihat langkah" : "Show steps")}</span>
@@ -982,13 +982,13 @@ function TaskTypeGuide({ fmt, hasLink }: { fmt: string; hasLink?: boolean }) {
         <ol className="space-y-1.5 border-t border-siswa/20 px-3 py-2.5 text-xs text-foreground/80">
           {g.steps.map((s, i) => (
             <li key={i} className="flex gap-2">
-              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-siswa font-display text-[10px] font-bold text-white">{i + 1}</span>
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-siswa font-display text-[10px] font-bold text-on-color">{i + 1}</span>
               <span className="min-w-0">{s}</span>
             </li>
           ))}
           {hasLink && (
             <li className="flex gap-2">
-              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary font-display text-[10px] font-bold text-white">🔗</span>
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary font-display text-[10px] font-bold text-on-color">🔗</span>
               <span className="min-w-0">{id ? "Ada tautan kuis/permainan pada kartu tugas — buka & kerjakan dulu, baru kembali ke sini untuk mengirim." : "This task has a quiz/game link — open it first, then come back to submit."}</span>
             </li>
           )}
@@ -1013,7 +1013,7 @@ function TaskDescription({ text, lang }: { text: string; lang: string }) {
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mt-1 font-display text-xs font-bold text-primary underline-offset-2 hover:underline"
+          className="mt-1 font-display text-xs font-bold text-primary-ink underline-offset-2 hover:underline"
         >
           {expanded
             ? (lang === "id" ? "Sembunyikan deskripsi" : "Hide description")

@@ -100,7 +100,7 @@ export function AiPasteDialog<T>({
 
           {result && (
             <div className="rounded-xl border-2 border-border bg-card p-3">
-              <div className="text-xs font-display font-bold text-guru">
+              <div className="text-xs font-display font-bold text-guru-ink">
                 {result.data.length} baris terbaca
               </div>
               {result.warnings.map((w, i) => (

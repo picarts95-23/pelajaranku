@@ -326,7 +326,7 @@ function JournalSection() {
             <div key={j.id} className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="grid size-10 place-items-center rounded-xl bg-gradient-magic text-white"><NotebookPen className="size-4" /></div>
+                  <div className="grid size-10 place-items-center rounded-xl bg-gradient-magic text-on-color"><NotebookPen className="size-4" /></div>
                   <div>
                     <div className="font-display font-bold">{j.topic}</div>
                     <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
@@ -335,7 +335,7 @@ function JournalSection() {
                       <span>·</span><span>{format(new Date(j.date), "dd MMM yyyy")}</span>
                     </div>
                     {j.profiles?.full_name && (
-                      <div className="mt-1 inline-flex items-center gap-1 text-xs font-display font-semibold text-primary">
+                      <div className="mt-1 inline-flex items-center gap-1 text-xs font-display font-semibold text-primary-ink">
                         <User className="size-3" /> {j.profiles.full_name}
                       </div>
                     )}

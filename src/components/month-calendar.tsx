@@ -127,7 +127,7 @@ export function MonthCalendar({ events, onSelectEvent, lang = "id" as string }: 
                 {dayEvents.slice(0, 2).map((e) => (
                   <div key={e.id} className="min-w-0" title={e.title}>
                     <span className="block size-1.5 rounded-full bg-quest sm:hidden" />
-                    <span className="hidden truncate rounded bg-quest/15 px-1 py-0.5 text-[10px] font-display font-bold text-quest sm:block">• {e.title}</span>
+                    <span className="hidden truncate rounded bg-quest/15 px-1 py-0.5 text-[10px] font-display font-bold text-quest-ink sm:block">• {e.title}</span>
                   </div>
                 ))}
                 {(dayEvents.length + dayHolidays.length) > 0 && <span className="w-full text-[9px] font-semibold text-muted-foreground sm:hidden">{dayEvents.length + dayHolidays.length} {lang === "id" ? "agenda" : "items"}</span>}
@@ -158,7 +158,7 @@ export function MonthCalendar({ events, onSelectEvent, lang = "id" as string }: 
           )}
           {selectedHolidays.map((h) => (
             <div key={h.name} className="mb-2 flex flex-wrap items-center gap-2 text-xs">
-              <span className={`rounded-full px-2 py-0.5 font-display font-bold ${h.kind === "national" ? "bg-destructive/15 text-destructive" : "bg-amber-500/15 text-amber-700 dark:text-amber-400"}`}>
+              <span className={`rounded-full px-2 py-0.5 font-display font-bold ${h.kind === "national" ? "bg-destructive/15 text-destructive" : "bg-theme-amber-500/15 text-theme-amber-700 dark:text-theme-amber-400"}`}>
                 {h.kind === "national" ? (lang === "id" ? "Libur Nasional" : "National") : (lang === "id" ? "Hari Raya" : "Religious")}
               </span>
               <span>{h.name}</span>

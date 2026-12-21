@@ -272,7 +272,7 @@ function AuthPage() {
                   menaikkan peran Anda menjadi admin secara otomatis.
                 </p>
                 <p className="mt-2 text-muted-foreground">
-                  Belum mengatur email admin? Jalankan <a href="/setup" className="font-semibold text-primary underline-offset-2 hover:underline">Wizard Setup</a> untuk konfigurasi awal.
+                  Belum mengatur email admin? Jalankan <a href="/setup" className="font-semibold text-primary-ink underline-offset-2 hover:underline">Wizard Setup</a> untuk konfigurasi awal.
                 </p>
               </div>
               <Button type="button" className="w-full" onClick={() => setMode("login")}>

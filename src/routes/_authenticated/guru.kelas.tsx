@@ -147,7 +147,7 @@ function GuruKelasPage() {
           {classes.map((c) => (
             <div key={c.id} className="rounded-2xl border-2 border-border bg-card p-5 shadow-card-rpg">
               <div className="flex items-start justify-between gap-2">
-                <div className="grid size-12 place-items-center rounded-xl bg-gradient-magic text-white shadow-soft">
+                <div className="grid size-12 place-items-center rounded-xl bg-gradient-magic text-on-color shadow-soft">
                   <BookOpen className="size-5" />
                 </div>
                 <button
@@ -162,7 +162,7 @@ function GuruKelasPage() {
               {(c.subjects && c.subjects.length > 0) ? (
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {c.subjects.map((s) => (
-                    <span key={s} className="rounded-full bg-guru/10 px-2 py-0.5 text-xs font-semibold text-guru">{s}</span>
+                    <span key={s} className="rounded-full bg-guru/10 px-2 py-0.5 text-xs font-semibold text-guru-ink">{s}</span>
                   ))}
                 </div>
               ) : (
@@ -575,10 +575,10 @@ function ActivityHistoryDialog({ klass, onClose }: { klass: ClassRow | null; onC
 
   const labelFor = (action: string) => {
     const map: Record<string, { id: string; en: string; icon: typeof Sparkles; tint: string }> = {
-      class_created: { id: "Kelas dibuat", en: "Class created", icon: Sparkles, tint: "bg-magic/15 text-magic" },
-      invite_sent: { id: "Undangan dibagikan", en: "Invite shared", icon: Send, tint: "bg-accent/15 text-accent" },
-      student_enrolled: { id: "Siswa didaftarkan", en: "Student enrolled", icon: UserPlus, tint: "bg-guru/15 text-guru" },
-      student_joined: { id: "Siswa bergabung", en: "Student joined", icon: LogIn, tint: "bg-siswa/15 text-siswa" },
+      class_created: { id: "Kelas dibuat", en: "Class created", icon: Sparkles, tint: "bg-magic/15 text-magic-ink" },
+      invite_sent: { id: "Undangan dibagikan", en: "Invite shared", icon: Send, tint: "bg-accent/15 text-accent-ink" },
+      student_enrolled: { id: "Siswa didaftarkan", en: "Student enrolled", icon: UserPlus, tint: "bg-guru/15 text-guru-ink" },
+      student_joined: { id: "Siswa bergabung", en: "Student joined", icon: LogIn, tint: "bg-siswa/15 text-siswa-ink" },
       student_removed: { id: "Siswa dikeluarkan", en: "Student removed", icon: UserMinus, tint: "bg-destructive/15 text-destructive" },
     };
     return map[action] ?? { id: action, en: action, icon: History, tint: "bg-muted text-muted-foreground" };

@@ -41,10 +41,10 @@ export function SheetBackupCard() {
   const failed = status?.lastStatus && status.lastStatus.startsWith("error");
 
   return (
-    <section className="mt-6 rounded-3xl border-2 border-emerald-500/40 bg-emerald-500/5 p-4 shadow-card-rpg sm:p-5">
+    <section className="mt-6 rounded-3xl border-2 border-theme-emerald-500/40 bg-theme-emerald-500/5 p-4 shadow-card-rpg sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-600 text-white shadow-soft">
+          <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-theme-emerald-600 text-on-color shadow-soft">
             <Cloud className="size-6" />
           </div>
           <div className="min-w-0 flex-1">
@@ -58,7 +58,7 @@ export function SheetBackupCard() {
             </ExpandableText>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
               {status?.lastSyncedAt ? (
-                <span className={`inline-flex items-center gap-1 font-display font-semibold ${failed ? "text-destructive" : "text-emerald-700"}`}>
+                <span className={`inline-flex items-center gap-1 font-display font-semibold ${failed ? "text-destructive" : "text-theme-emerald-700"}`}>
                   {ok && <CheckCircle2 className="size-3.5" />}
                   {lang === "id" ? "Terakhir disinkronkan" : "Last synced"}: {format(new Date(status.lastSyncedAt), "dd MMM yyyy HH:mm")}
                 </span>
@@ -77,7 +77,7 @@ export function SheetBackupCard() {
               </Button>
             </a>
           )}
-          <Button size="sm" disabled={syncing} onClick={runSync} className="bg-emerald-600 text-white hover:bg-emerald-700">
+          <Button size="sm" disabled={syncing} onClick={runSync} className="bg-theme-emerald-600 text-on-color hover:bg-theme-emerald-700">
             {syncing ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
             {lang === "id" ? "Sinkron sekarang" : "Sync now"}
           </Button>

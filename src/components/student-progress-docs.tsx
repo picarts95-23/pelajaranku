@@ -122,8 +122,8 @@ export function StudentProgressDocs() {
             <Button size="sm" variant="outline" onClick={() => setEditStudent(row.student_id)}><Pencil className="size-4" /> Edit Nilai & Catatan</Button>
           </div>
           {open && <div className="mt-4 space-y-3 border-t border-border pt-4">
-            <section><h3 className="flex items-center gap-2 font-display font-semibold"><BookOpenCheck className="size-4 text-primary" />Catatan perkembangan</h3><p className="mt-2 whitespace-pre-wrap text-sm">{record?.development_notes ?? buildDevelopmentSummary(row, studentAttempts)}</p>{studentAttempts.length > 0 && <p className="mt-2 text-xs text-muted-foreground">Dihimpun dari {studentAttempts.length} sesi Latihan AI dan penilaian lain.</p>}</section>
-            <section className="rounded-xl bg-muted/40 p-3"><h3 className="flex items-center gap-2 font-display font-semibold"><FileText className="size-4 text-primary" />Deskripsi rapor</h3><p className="mt-2 text-sm">{row.description}</p></section>
+            <section><h3 className="flex items-center gap-2 font-display font-semibold"><BookOpenCheck className="size-4 text-primary-ink" />Catatan perkembangan</h3><p className="mt-2 whitespace-pre-wrap text-sm">{record?.development_notes ?? buildDevelopmentSummary(row, studentAttempts)}</p>{studentAttempts.length > 0 && <p className="mt-2 text-xs text-muted-foreground">Dihimpun dari {studentAttempts.length} sesi Latihan AI dan penilaian lain.</p>}</section>
+            <section className="rounded-xl bg-muted/40 p-3"><h3 className="flex items-center gap-2 font-display font-semibold"><FileText className="size-4 text-primary-ink" />Deskripsi rapor</h3><p className="mt-2 text-sm">{row.description}</p></section>
           </div>}
         </article>;
       })}</div>}

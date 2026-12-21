@@ -126,7 +126,7 @@ export function TeacherInvitesPanel() {
                     className={
                       s.tone === "ok" ? "bg-primary text-primary-foreground"
                       : s.tone === "bad" ? "border-destructive/40 text-destructive"
-                      : s.tone === "warn" ? "border-yellow-500/40 text-yellow-700 dark:text-yellow-400"
+                      : s.tone === "warn" ? "border-theme-yellow-500/40 text-theme-yellow-700 dark:text-theme-yellow-400"
                       : ""
                     }>
                     {s.tone === "ok" && <CheckCircle2 className="mr-1 size-3" />}

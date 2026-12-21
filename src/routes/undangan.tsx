@@ -75,7 +75,7 @@ function InviteActivation() {
   if (loading) {
     return (
       <div className="grid min-h-screen place-items-center bg-gradient-sunset">
-        <Loader2 className="size-8 animate-spin text-primary" />
+        <Loader2 className="size-8 animate-spin text-primary-ink" />
       </div>
     );
   }
@@ -98,7 +98,7 @@ function InviteActivation() {
           </p>
           {initialCode && (
             <div className="mt-4 rounded-xl border-2 border-primary/30 bg-primary/5 p-3 text-center text-sm">
-              Kode Anda: <code className="font-mono font-semibold text-primary">{initialCode}</code>
+              Kode Anda: <code className="font-mono font-semibold text-primary-ink">{initialCode}</code>
             </div>
           )}
           <div className="mt-5 grid gap-2">
@@ -151,7 +151,7 @@ function InviteActivation() {
 
           {status === "ok" && (
             <div className="flex items-start gap-2 rounded-xl border-2 border-primary/30 bg-primary/5 p-3 text-sm">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary-ink" />
               <span>{message} Mengarahkan ke dashboard guru…</span>
             </div>
           )}

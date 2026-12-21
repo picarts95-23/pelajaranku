@@ -175,7 +175,7 @@ export function InteractiveQuizDialog({ quiz, questions, onFinished }: { quiz: a
         <DialogHeader className="border-b border-border px-4 py-3 sm:px-6">
           <DialogTitle className="flex items-center justify-between gap-3 pr-7">
             <span className="truncate">{quiz.title}</span>
-            {stage === "playing" && <span className={`shrink-0 tabular-nums ${secondsLeft <= 10 ? "text-destructive" : "text-primary"}`}><Clock3 className="mr-1 inline size-4" />{secondsLeft}s</span>}
+            {stage === "playing" && <span className={`shrink-0 tabular-nums ${secondsLeft <= 10 ? "text-destructive" : "text-primary-ink"}`}><Clock3 className="mr-1 inline size-4" />{secondsLeft}s</span>}
           </DialogTitle>
           {stage === "playing" && <Progress value={progress} className="mt-2 h-2" />}
         </DialogHeader>
@@ -183,7 +183,7 @@ export function InteractiveQuizDialog({ quiz, questions, onFinished }: { quiz: a
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
           {stage === "intro" && (
             <div className="mx-auto max-w-md space-y-5 py-4 text-center">
-              <div className="mx-auto grid size-20 place-items-center rounded-full bg-siswa/15"><Trophy className="size-10 text-siswa" /></div>
+              <div className="mx-auto grid size-20 place-items-center rounded-full bg-siswa/15"><Trophy className="size-10 text-siswa-ink" /></div>
                <div><h3 className="font-display text-2xl font-bold">{lang === "id" ? "Siap mengerjakan?" : "Ready to begin?"}</h3><p className="mt-2 text-sm text-muted-foreground">{questions.length} {lang === "id" ? `soal · ${totalPoints} poin` : `questions · ${totalPoints} points`}</p></div>
               <div className="rounded-xl border-2 border-border bg-muted/30 p-4 text-left text-sm">
                 <p>• {lang === "id" ? "Soal tampil satu per satu." : "Questions appear one at a time."}</p>
@@ -201,7 +201,7 @@ export function InteractiveQuizDialog({ quiz, questions, onFinished }: { quiz: a
               {battle && <div className="mb-4"><BossArena boss={boss} bossHp={100} heroHp={HERO_MAX_HP} heroName={lang === "id" ? `Energi serangan ${answeredCount}/${questions.length}` : `Attack energy ${answeredCount}/${questions.length}`} fx={null} /><p className="mt-1 text-center text-xs text-muted-foreground">{lang === "id" ? "Setiap jawaban mengisi energi. Serangan dilepas saat kuis dikirim!" : "Each answer charges energy. The attack lands when you submit!"}</p></div>}
               <Progress value={timerPercent} className={`mb-5 h-1.5 ${secondsLeft <= 10 ? "[&>div]:bg-destructive" : ""}`} />
                <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold text-muted-foreground"><span>{questionPoints(currentQuestion)} {lang === "id" ? "poin" : "pts"}</span><span>· {currentQuestion.indicator || (lang === "id" ? "Umum" : "General")}</span></div>
-               {currentQuestion.stimulus && <div className="mb-4 rounded-lg border-l-4 border-primary bg-primary/5 p-3"><p className="mb-1 text-xs font-bold text-primary">{lang === "id" ? "Stimulus / Bacaan" : "Stimulus / Passage"}</p><p className="whitespace-pre-wrap text-sm leading-relaxed">{currentQuestion.stimulus}</p></div>}
+               {currentQuestion.stimulus && <div className="mb-4 rounded-lg border-l-4 border-primary bg-primary/5 p-3"><p className="mb-1 text-xs font-bold text-primary-ink">{lang === "id" ? "Stimulus / Bacaan" : "Stimulus / Passage"}</p><p className="whitespace-pre-wrap text-sm leading-relaxed">{currentQuestion.stimulus}</p></div>}
                {currentQuestion.image_url && <MediaViewer mediaType="image" mediaUrl={currentQuestion.image_url} />}
                <h3 className="mt-4 font-display text-xl font-bold sm:text-2xl">{currentQuestion.q}</h3>
               <QuestionAnswer question={currentQuestion} value={answers[current]} onChange={setAnswer} lang={lang} onVoice={(blob) => setVoiceBlobs((all) => ({ ...all, [current]: blob }))} onImage={(file) => setImageFiles((all) => ({ ...all, [current]: file }))} />
@@ -217,7 +217,7 @@ export function InteractiveQuizDialog({ quiz, questions, onFinished }: { quiz: a
           )}
 
           {stage === "result" && result && (
-             <div className="mx-auto max-w-md space-y-4 py-8 text-center">{battle && result.manual_pending === 0 && <ResultBattle boss={boss} score={result.score} maxScore={result.max_score} exp={Number(quiz.xp_reward) || 0} lang={lang} />}{battle && result.manual_pending > 0 && <p className="rounded-lg bg-muted p-3 text-sm">{lang === "id" ? `${boss.name} menunggu: hasil pertarungan muncul setelah guru menilai.` : `${boss.name} awaits: the battle result appears after teacher grading.`}</p>}<div className="text-6xl">{result.manual_pending > 0 ? "📝" : "🏆"}</div><h3 className="font-display text-2xl font-bold">{lang === "id" ? "Kuis selesai" : "Quiz complete"}</h3><div className="font-display text-4xl font-bold text-primary">{result.score}<span className="text-xl text-muted-foreground">/{result.max_score}</span></div><p className="text-sm text-muted-foreground">{result.manual_pending > 0 ? (lang === "id" ? "Nilai sementara; sebagian jawaban menunggu penilaian guru." : "Provisional score; some answers await teacher review.") : (lang === "id" ? `${result.auto_correct} dari ${result.total} jawaban benar` : `${result.auto_correct} of ${result.total} correct`)}</p><ScoreBreakdown items={result.breakdown ?? []} lang={lang} /></div>
+             <div className="mx-auto max-w-md space-y-4 py-8 text-center">{battle && result.manual_pending === 0 && <ResultBattle boss={boss} score={result.score} maxScore={result.max_score} exp={Number(quiz.xp_reward) || 0} lang={lang} />}{battle && result.manual_pending > 0 && <p className="rounded-lg bg-muted p-3 text-sm">{lang === "id" ? `${boss.name} menunggu: hasil pertarungan muncul setelah guru menilai.` : `${boss.name} awaits: the battle result appears after teacher grading.`}</p>}<div className="text-6xl">{result.manual_pending > 0 ? "📝" : "🏆"}</div><h3 className="font-display text-2xl font-bold">{lang === "id" ? "Kuis selesai" : "Quiz complete"}</h3><div className="font-display text-4xl font-bold text-primary-ink">{result.score}<span className="text-xl text-muted-foreground">/{result.max_score}</span></div><p className="text-sm text-muted-foreground">{result.manual_pending > 0 ? (lang === "id" ? "Nilai sementara; sebagian jawaban menunggu penilaian guru." : "Provisional score; some answers await teacher review.") : (lang === "id" ? `${result.auto_correct} dari ${result.total} jawaban benar` : `${result.auto_correct} of ${result.total} correct`)}</p><ScoreBreakdown items={result.breakdown ?? []} lang={lang} /></div>
           )}
         </div>
 

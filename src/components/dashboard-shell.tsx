@@ -154,8 +154,8 @@ export function DashboardShell({
                     "flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-display font-semibold transition-all",
                     active
                       ? accent === "guru"
-                        ? "bg-guru text-white shadow-soft"
-                        : "bg-siswa text-white shadow-soft"
+                        ? "bg-guru text-on-color shadow-soft"
+                        : "bg-siswa text-on-color shadow-soft"
                       : "text-foreground/80 hover:bg-muted",
                   )}
                 >
@@ -163,7 +163,7 @@ export function DashboardShell({
                   {badge > 0 && (
                     <span className={cn(
                       "grid min-w-5 place-items-center rounded-full px-1.5 text-[10px] font-bold",
-                      active ? "bg-white text-siswa" : "bg-destructive text-white",
+                      active ? "bg-card text-siswa-ink" : "bg-destructive text-on-color",
                     )}>
                       {badge > 9 ? "9+" : badge}
                     </span>
@@ -210,7 +210,7 @@ export function StatCard({
   return (
     <div className="h-full rounded-2xl border-2 border-border bg-card p-3 shadow-card-rpg sm:p-4">
       <div className="flex items-center gap-3">
-        <div className={`grid size-11 shrink-0 place-items-center rounded-xl sm:size-12 ${tint} text-white shadow-soft`}>{icon}</div>
+        <div className={`grid size-11 shrink-0 place-items-center rounded-xl sm:size-12 ${tint} text-on-color shadow-soft`}>{icon}</div>
         <div className="min-w-0 flex-1">
           <div className="text-xs font-semibold uppercase leading-snug tracking-wide text-muted-foreground">{label}</div>
           <div className="font-display text-2xl font-bold leading-tight tabular-nums">{value}</div>

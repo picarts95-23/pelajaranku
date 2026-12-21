@@ -100,14 +100,14 @@ function SiswaHistoryPage() {
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <h2 className="font-display text-sm font-bold text-foreground/80">{fmtDate(date)}</h2>
                   <div className="flex gap-2 text-xs font-display font-bold">
-                    {dayXp > 0 && <span className="rounded-full bg-xp/20 px-2 py-0.5 text-xp">+{dayXp} XP</span>}
-                    {dayCoin > 0 && <span className="rounded-full bg-coin/20 px-2 py-0.5 text-coin">+{dayCoin} 🪙</span>}
+                    {dayXp > 0 && <span className="rounded-full bg-xp/20 px-2 py-0.5 text-xp-ink">+{dayXp} XP</span>}
+                    {dayCoin > 0 && <span className="rounded-full bg-coin/20 px-2 py-0.5 text-coin-ink">+{dayCoin} 🪙</span>}
                   </div>
                 </div>
                 <div className="space-y-2">
                   {items.map((e, i) => (
                     <div key={i} className="flex items-center gap-3 rounded-2xl border-2 border-border bg-card p-3 shadow-card-rpg">
-                      <div className={`grid size-10 shrink-0 place-items-center rounded-xl text-lg ${e.kind === "badge" ? "bg-gradient-magic text-white shadow-magic" : "bg-siswa/10 text-siswa"}`}>
+                      <div className={`grid size-10 shrink-0 place-items-center rounded-xl text-lg ${e.kind === "badge" ? "bg-gradient-magic text-on-color shadow-magic" : "bg-siswa/10 text-siswa-ink"}`}>
                         {e.kind === "badge" ? e.icon : <Sword className="size-4" />}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -117,8 +117,8 @@ function SiswaHistoryPage() {
                       </div>
                       {e.kind === "xp" && (
                         <div className="flex shrink-0 gap-2 text-xs font-display font-bold">
-                          {(e.xp ?? 0) !== 0 && <span className="text-xp">+{e.xp} XP</span>}
-                          {(e.coin ?? 0) !== 0 && <span className="text-coin">+{e.coin} 🪙</span>}
+                          {(e.xp ?? 0) !== 0 && <span className="text-xp-ink">+{e.xp} XP</span>}
+                          {(e.coin ?? 0) !== 0 && <span className="text-coin-ink">+{e.coin} 🪙</span>}
                         </div>
                       )}
                     </div>

@@ -171,7 +171,7 @@ function AdminPage() {
   }), [users]);
 
   if (loading) {
-    return <div className="grid min-h-screen place-items-center bg-background" role="status"><Loader2 className="size-6 animate-spin text-primary" aria-label="Memuat akun…" /></div>;
+    return <div className="grid min-h-screen place-items-center bg-background" role="status"><Loader2 className="size-6 animate-spin text-primary-ink" aria-label="Memuat akun…" /></div>;
   }
 
   if (role !== "admin") {
@@ -327,7 +327,7 @@ function AdminPage() {
         </p>
         <div className="mt-4 rounded-2xl border-2 border-dashed border-border bg-card p-4 text-center text-sm">
           Ingin memindahkan data ke Supabase Anda sendiri? Ikuti{" "}
-          <a href="/setup" className="font-display font-semibold text-primary underline-offset-2 hover:underline">
+          <a href="/setup" className="font-display font-semibold text-primary-ink underline-offset-2 hover:underline">
             Wizard Setup Supabase
           </a>{" "}— 4 langkah dengan uji koneksi otomatis.
         </div>

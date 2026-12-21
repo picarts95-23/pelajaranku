@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Tambahkan tujuh tema melalui ikon palet dekat bahasa; pertahankan Ungu dan simpan pilihan perangkat sebelum tampilan muncul.
+- [x] Sesuaikan warna seluruh halaman; uji tujuh tema, penyimpanan, dan kontras di 360/768/1280px pada halaman utama dan dashboard guru, serta tema Ceria/gelap pada rekap/presensi/daftar siswa. Akun siswa dan admin belum diuji langsung karena sesi tersedia adalah guru.
+
 - [ ] Rapikan halaman utama, dashboard, dan komponen fitur bersama untuk ponsel, tablet, dan desktop; keterangan panjang di ponsel ringkas dengan buka/tutup.
 - [ ] Verifikasi halaman publik serta dashboard guru pada lebar ponsel, tablet, dan desktop tanpa konten terpotong atau meluber.
 

@@ -19,6 +19,7 @@ import { Toaster } from "../components/ui/sonner";
 import { registerServiceWorker } from "../lib/register-sw";
 import { OfflineOnboarding } from "../components/offline-onboarding";
 import { IosInstallPrompt } from "../components/ios-install-prompt";
+import { AppThemeProvider, THEME_INIT_SCRIPT } from "../lib/app-theme";
 
 function NotFoundComponent() {
   return (
@@ -116,8 +117,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -153,6 +155,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AppThemeProvider>
       <LangContext.Provider value={{ lang, setLang, t }}>
         <AuthProvider>
           <Outlet />
@@ -161,6 +164,7 @@ function RootComponent() {
           <Toaster richColors position="top-center" />
         </AuthProvider>
       </LangContext.Provider>
+      </AppThemeProvider>
     </QueryClientProvider>
   );
 }

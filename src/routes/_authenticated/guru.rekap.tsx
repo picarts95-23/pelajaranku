@@ -75,8 +75,8 @@ function GuruRekapPage() {
     <DashboardShell accent="guru">
       <PageHeader title={lang === "id" ? "Rekap Nilai & TP" : t("recapTitle")} subtitle={lang === "id" ? "Nilai sumatif per TP, formatif sebagai umpan balik, serta Latihan AI sebagai nilai tambahan—semua dalam satu tabel." : "Objective grades, formative feedback, and AI practice in one recap."} />
       <div className="mb-5 flex flex-wrap gap-2">
-        <button onClick={() => setView("rekap")} className={`inline-flex items-center gap-2 rounded-xl border-2 px-4 py-2 font-display text-sm font-bold transition-colors ${view === "rekap" ? "border-guru bg-guru/10 text-guru" : "border-border bg-card text-muted-foreground hover:border-guru/40"}`}><ListChecks className="size-4" /> {lang === "id" ? "Rekap Nilai & TP" : "Grades & Objectives"}</button>
-        <button onClick={() => setView("laporan")} className={`inline-flex items-center gap-2 rounded-xl border-2 px-4 py-2 font-display text-sm font-bold transition-colors ${view === "laporan" ? "border-guru bg-guru/10 text-guru" : "border-border bg-card text-muted-foreground hover:border-guru/40"}`}><LineChart className="size-4" /> {lang === "id" ? "Laporan Progres" : "Progress Report"}</button>
+        <button onClick={() => setView("rekap")} className={`inline-flex items-center gap-2 rounded-xl border-2 px-4 py-2 font-display text-sm font-bold transition-colors ${view === "rekap" ? "border-guru bg-guru/10 text-guru-ink" : "border-border bg-card text-muted-foreground hover:border-guru/40"}`}><ListChecks className="size-4" /> {lang === "id" ? "Rekap Nilai & TP" : "Grades & Objectives"}</button>
+        <button onClick={() => setView("laporan")} className={`inline-flex items-center gap-2 rounded-xl border-2 px-4 py-2 font-display text-sm font-bold transition-colors ${view === "laporan" ? "border-guru bg-guru/10 text-guru-ink" : "border-border bg-card text-muted-foreground hover:border-guru/40"}`}><LineChart className="size-4" /> {lang === "id" ? "Laporan Progres" : "Progress Report"}</button>
       </div>
 
       {view === "laporan" ? <LaporanProgres /> : <>

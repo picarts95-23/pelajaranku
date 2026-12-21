@@ -203,7 +203,7 @@ function UsageCard({ usage }: { usage: BucketUsage }) {
       <div className="mt-1 font-display text-lg font-bold">{formatBytes(usage.totalBytes)}</div>
       <div className="text-xs text-muted-foreground">{usage.fileCount} file</div>
       {usage.orphanCount > 0 && (
-        <Badge variant="outline" className="mt-2 border-yellow-500/40 text-yellow-700 dark:text-yellow-400">
+        <Badge variant="outline" className="mt-2 border-theme-yellow-500/40 text-theme-yellow-700 dark:text-theme-yellow-400">
           {usage.orphanCount} yatim ({formatBytes(usage.orphanBytes)})
         </Badge>
       )}

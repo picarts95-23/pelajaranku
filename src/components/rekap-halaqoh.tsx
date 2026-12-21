@@ -124,7 +124,7 @@ export function RekapHalaqoh({ classId, students }: { classId: string; students:
     <div className="rounded-3xl border-2 border-guru/30 bg-card p-4 shadow-card-rpg sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-display text-base font-bold flex items-center gap-2 sm:text-lg">
-          <BookOpenCheck className="size-5 text-guru" />
+          <BookOpenCheck className="size-5 text-guru-ink" />
           {lang === "id" ? "Rekap Kelas Halaqoh (Mutaba'ah)" : "Halaqoh Class Recap (Mutaba'ah)"}
         </h3>
         {withData.length > 0 && (
@@ -202,7 +202,7 @@ export function RekapHalaqoh({ classId, students }: { classId: string; students:
                       {s.delta == null ? (
                         <span className="text-xs text-muted-foreground">—</span>
                       ) : s.delta > 1 ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600"><TrendingUp className="size-3.5" />+{s.delta}</span>
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-theme-emerald-600"><TrendingUp className="size-3.5" />+{s.delta}</span>
                       ) : s.delta < -1 ? (
                         <span className="inline-flex items-center gap-1 text-xs font-semibold text-destructive"><TrendingDown className="size-3.5" />{s.delta}</span>
                       ) : (
@@ -230,7 +230,7 @@ function Stat({ label, value, big, plain }: { label: string; value: number | nul
   return (
     <div className={`rounded-2xl border-2 px-3 py-2 text-center ${big ? "border-guru/40 bg-guru/5" : "border-border bg-muted/30"}`}>
       <div className="text-[10px] font-display font-bold uppercase tracking-wide text-muted-foreground">{label}</div>
-      <div className={`font-display font-bold ${big ? "text-2xl text-guru" : "text-lg"}`}>{value ?? "—"}</div>
+      <div className={`font-display font-bold ${big ? "text-2xl text-guru-ink" : "text-lg"}`}>{value ?? "—"}</div>
       {!plain && value != null && big && (
         <div className="text-[10px] text-muted-foreground">{predikatOf(value, "id")}</div>
       )}

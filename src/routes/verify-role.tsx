@@ -97,7 +97,7 @@ function VerifyRolePage() {
     return (
       <Shell>
         <div className="flex flex-col items-center text-center">
-          <Loader2 className="size-10 animate-spin text-primary" />
+          <Loader2 className="size-10 animate-spin text-primary-ink" />
           <h1 className="mt-5 font-display text-xl font-bold">
             {lang === "id" ? "Menyinkronkan peran…" : "Syncing role…"}
           </h1>
@@ -173,10 +173,10 @@ function VerifyRolePage() {
     <Shell>
       <div className="flex flex-col items-center text-center">
         <div className={`grid size-16 place-items-center rounded-2xl shadow-glow ${
-          mismatch ? "bg-amber-500/15" : `bg-${roleColor}/15`
+          mismatch ? "bg-theme-amber-500/15" : `bg-${roleColor}/15`
         }`}>
           {mismatch ? (
-            <ShieldAlert className="size-8 text-amber-600" />
+            <ShieldAlert className="size-8 text-theme-amber-600" />
           ) : (
             <CheckCircle2 className={`size-8 text-${roleColor}`} />
           )}
@@ -193,7 +193,7 @@ function VerifyRolePage() {
         </p>
 
         <div className={`mt-6 inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 font-display font-semibold ${
-          dbRole === "guru" ? "border-guru bg-guru/10 text-guru" : "border-siswa bg-siswa/10 text-siswa"
+          dbRole === "guru" ? "border-guru bg-guru/10 text-guru-ink" : "border-siswa bg-siswa/10 text-siswa-ink"
         }`}>
           <Sparkles className="size-4" />
           {lang === "id" ? "Peran tersimpan: " : "Stored role: "} {roleLabel}
@@ -206,7 +206,7 @@ function VerifyRolePage() {
               {chosenRole === "guru" ? (lang === "id" ? "Guru" : "Teacher") : (lang === "id" ? "Siswi" : "Student")}
             </span>
             {mismatch && (
-              <span className="ml-1 text-amber-600">
+              <span className="ml-1 text-theme-amber-600">
                 {lang === "id" ? "(diabaikan)" : "(ignored)"}
               </span>
             )}
@@ -226,7 +226,7 @@ function VerifyRolePage() {
             </p>
           )}
           {mismatch && (
-            <p className="text-xs text-amber-600">
+            <p className="text-xs text-theme-amber-600">
               {lang === "id"
                 ? "Redirect mengikuti peran tersimpan, bukan pilihan saat login."
                 : "Redirect follows the stored role, not your login selection."}

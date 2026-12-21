@@ -94,7 +94,7 @@ function AktivasiPage() {
     <div className="min-h-screen bg-gradient-to-b from-background to-primary/5 py-10">
       <div className="mx-auto max-w-md px-4">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary">
+          <div className="mx-auto mb-3 grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary-ink">
             <ShieldCheck className="size-7" />
           </div>
           <h1 className="font-display text-2xl font-black">Aktivasi Pelajaranku</h1>
@@ -106,7 +106,7 @@ function AktivasiPage() {
         {existing ? (
           <Card className="p-5">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="size-8 shrink-0 text-emerald-500" />
+              <CheckCircle2 className="size-8 shrink-0 text-theme-emerald-500" />
               <div>
                 <p className="font-semibold">Lisensi Aktif</p>
                 <p className="text-xs text-muted-foreground">
@@ -167,8 +167,8 @@ function AktivasiPage() {
         )}
 
         <div className="mt-6 space-y-3 text-center text-xs text-muted-foreground">
-          <p>Belum punya kode lisensi? <Link to="/demo" className="font-medium text-primary underline">Coba demo dulu</Link></p>
-          <p>Butuh bantuan? Hubungi <a className="text-primary underline" href="mailto:pelajaranku.support@gmail.com">pelajaranku.support@gmail.com</a></p>
+          <p>Belum punya kode lisensi? <Link to="/demo" className="font-medium text-primary-ink underline">Coba demo dulu</Link></p>
+          <p>Butuh bantuan? Hubungi <a className="text-primary-ink underline" href="mailto:pelajaranku.support@gmail.com">pelajaranku.support@gmail.com</a></p>
         </div>
       </div>
     </div>

@@ -108,7 +108,7 @@ export function MediaInput({
             accept={kind === "image" ? "image/*" : "video/*"}
             onChange={(e) => onFile(e, kind)}
             disabled={uploading}
-            className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-guru file:px-3 file:py-1.5 file:text-white"
+            className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-guru file:px-3 file:py-1.5 file:text-on-color"
           />
         </div>
       )}
@@ -119,7 +119,7 @@ export function MediaInput({
 
       {value.media_url && !uploading && (
         <div className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-2 text-xs">
-          <span className="flex items-center gap-1.5 text-emerald-600"><CheckCircle2 className="size-4" /> {lang === "id" ? "Media siap" : "Media attached"} ({value.media_type})</span>
+          <span className="flex items-center gap-1.5 text-theme-emerald-600"><CheckCircle2 className="size-4" /> {lang === "id" ? "Media siap" : "Media attached"} ({value.media_type})</span>
           <Button type="button" size="icon" variant="ghost" className="size-7" onClick={clearMedia}><X className="size-4 text-destructive" /></Button>
         </div>
       )}

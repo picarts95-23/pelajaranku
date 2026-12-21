@@ -59,14 +59,14 @@ function SiswaNilaiPage() {
 
       {chartData.length > 0 && (
         <div className="mb-6 rounded-2xl border-2 border-border bg-card p-5 shadow-card-rpg">
-          <h3 className="mb-3 font-display text-lg font-bold flex items-center gap-2"><Sparkles className="size-5 text-xp" /> {t("xpHistory")}</h3>
+          <h3 className="mb-3 font-display text-lg font-bold flex items-center gap-2"><Sparkles className="size-5 text-xp-ink" /> {t("xpHistory")}</h3>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-              <XAxis dataKey="date" tick={{ fontSize: 12 }} />
-              <YAxis tick={{ fontSize: 12 }} />
-              <Tooltip />
-              <Line type="monotone" dataKey="xp" stroke="hsl(var(--xp))" strokeWidth={3} dot={{ r: 4 }} />
+              <XAxis dataKey="date" tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} stroke="var(--border)" />
+              <YAxis tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} stroke="var(--border)" />
+              <Tooltip contentStyle={{ background: "var(--popover)", color: "var(--popover-foreground)", borderColor: "var(--border)" }} labelStyle={{ color: "var(--popover-foreground)" }} />
+              <Line type="monotone" dataKey="xp" stroke="var(--xp)" strokeWidth={3} dot={{ r: 4 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -80,21 +80,21 @@ function SiswaNilaiPage() {
               <div key={s.id} className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="grid size-11 place-items-center rounded-xl bg-gradient-hero text-white"><GraduationCap className="size-5" /></div>
+                    <div className="grid size-11 place-items-center rounded-xl bg-gradient-hero text-on-color"><GraduationCap className="size-5" /></div>
                     <div className="min-w-0">
                       <div className="font-display font-bold truncate">{s.assignments?.title}</div>
                       <div className="text-xs text-muted-foreground">{s.assignments?.classes?.name} · {s.graded_at ? format(new Date(s.graded_at), "dd MMM yyyy") : ""}</div>
                     </div>
                   </div>
-                  <div className={`text-right font-display text-2xl font-bold ${pct >= 80 ? "text-xp" : pct >= 60 ? "text-coin" : "text-destructive"}`}>
+                  <div className={`text-right font-display text-2xl font-bold ${pct >= 80 ? "text-xp-ink" : pct >= 60 ? "text-coin-ink" : "text-destructive"}`}>
                     {s.score}<span className="text-sm text-muted-foreground">/{s.assignments?.max_score}</span>
                   </div>
                 </div>
                 <div className="mt-3"><ScoreBreakdown items={(Array.isArray(s.score_breakdown) ? s.score_breakdown : []) as ScoreBreakdownItem[]} lang={lang} /></div>
-                {s.feedback && <div className="mt-3 flex items-start gap-2 rounded-xl bg-muted/40 p-3 text-sm"><MessageCircle className="size-4 shrink-0 text-primary mt-0.5" /><span>{s.feedback}</span></div>}
+                {s.feedback && <div className="mt-3 flex items-start gap-2 rounded-xl bg-muted/40 p-3 text-sm"><MessageCircle className="size-4 shrink-0 text-primary-ink mt-0.5" /><span>{s.feedback}</span></div>}
                 {s.feedback_media_url && (
                   <div className="mt-3 rounded-xl bg-muted/40 p-3">
-                    <div className="mb-1 flex items-center gap-1.5 text-xs font-display font-bold text-primary">🎁 {lang === "id" ? "Koreksi dari guru" : "Teacher's correction"}</div>
+                    <div className="mb-1 flex items-center gap-1.5 text-xs font-display font-bold text-primary-ink">🎁 {lang === "id" ? "Koreksi dari guru" : "Teacher's correction"}</div>
                     <MediaViewer mediaType={s.feedback_media_type} mediaUrl={s.feedback_media_url} />
                   </div>
                 )}
@@ -128,7 +128,7 @@ function StudentRevisionHistory({ submissionId, maxScore }: { submissionId: stri
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-1.5 text-xs font-display font-bold text-muted-foreground hover:text-primary"
+        className="inline-flex items-center gap-1.5 text-xs font-display font-bold text-muted-foreground hover:text-primary-ink"
       >
         <History className="size-3.5" /> {lang === "id" ? `Nilai ini pernah direvisi (${revs.length})` : `Grade revised (${revs.length})`} {open ? "▾" : "▸"}
       </button>
@@ -143,7 +143,7 @@ function StudentRevisionHistory({ submissionId, maxScore }: { submissionId: stri
             <div key={r.id} className="rounded-lg border border-border bg-muted/30 p-2 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-display font-bold">v{revs.length - i} · {format(new Date(r.created_at), "dd MMM yyyy HH:mm")}</span>
-                <span className="font-display font-bold text-primary">{r.score ?? "—"}<span className="text-[10px] text-muted-foreground">/{maxScore}</span></span>
+                <span className="font-display font-bold text-primary-ink">{r.score ?? "—"}<span className="text-[10px] text-muted-foreground">/{maxScore}</span></span>
               </div>
               {r.feedback && <p className="mt-1 whitespace-pre-wrap text-foreground/80">{r.feedback}</p>}
               {r.feedback_media_url && <div className="mt-1"><MediaViewer mediaType={r.feedback_media_type} mediaUrl={r.feedback_media_url} /></div>}

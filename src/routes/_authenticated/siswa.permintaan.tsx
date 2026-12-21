@@ -166,7 +166,7 @@ function SiswaPermintaanPage() {
 
       <div className="mb-4 rounded-2xl border-2 border-dashed border-siswa/40 bg-siswa/5 p-4 text-sm">
         <div className="flex items-start gap-3">
-          <Sparkles className="mt-0.5 size-5 shrink-0 text-siswa" />
+          <Sparkles className="mt-0.5 size-5 shrink-0 text-siswa-ink" />
           <p className="text-muted-foreground">
             {lang === "id"
               ? "Tips: Tulis judul singkat dan jelas, sertakan materi/topik, dan tenggat yang kamu harapkan. Guru akan menerima, menolak, atau mengubahnya menjadi tugas resmi."
@@ -189,10 +189,10 @@ function SiswaPermintaanPage() {
 function RequestCard({ r, onCancel }: { r: Req; onCancel: () => void }) {
   const { lang } = useLang();
   const badge = {
-    pending: { icon: Clock, cls: "bg-amber-500/15 text-amber-700", label: lang === "id" ? "Menunggu" : "Pending" },
-    accepted: { icon: CheckCircle2, cls: "bg-emerald-500/15 text-emerald-700", label: lang === "id" ? "Diterima" : "Accepted" },
+    pending: { icon: Clock, cls: "bg-theme-amber-500/15 text-theme-amber-700", label: lang === "id" ? "Menunggu" : "Pending" },
+    accepted: { icon: CheckCircle2, cls: "bg-theme-emerald-500/15 text-theme-emerald-700", label: lang === "id" ? "Diterima" : "Accepted" },
     declined: { icon: XCircle, cls: "bg-destructive/15 text-destructive", label: lang === "id" ? "Ditolak" : "Declined" },
-    converted: { icon: Sparkles, cls: "bg-primary/15 text-primary", label: lang === "id" ? "Jadi Tugas ✨" : "Converted to Task ✨" },
+    converted: { icon: Sparkles, cls: "bg-primary/15 text-primary-ink", label: lang === "id" ? "Jadi Tugas ✨" : "Converted to Task ✨" },
     cancelled: { icon: XCircle, cls: "bg-muted text-muted-foreground", label: lang === "id" ? "Dibatalkan" : "Cancelled" },
   }[r.status];
   const Icon = badge.icon;

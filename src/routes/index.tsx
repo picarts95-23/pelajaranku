@@ -45,7 +45,7 @@ function Landing() {
   const features = [
     { icon: ScrollText, key1: "feat1Title", key2: "feat1Desc", tint: "bg-quest text-quest-foreground" },
     { icon: Swords, key1: "feat2Title", key2: "feat2Desc", tint: "bg-accent text-accent-foreground" },
-    { icon: BookOpen, key1: "feat3Title", key2: "feat3Desc", tint: "bg-guru text-white" },
+    { icon: BookOpen, key1: "feat3Title", key2: "feat3Desc", tint: "bg-guru text-on-color" },
     { icon: Trophy, key1: "feat4Title", key2: "feat4Desc", tint: "bg-gradient-magic text-primary-foreground" },
   ] as const;
 
@@ -77,7 +77,7 @@ function Landing() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border-2 border-accent/30 bg-card px-4 py-1.5 text-xs font-semibold text-accent shadow-soft">
+          <span className="inline-flex items-center gap-2 rounded-full border-2 border-accent/30 bg-card px-4 py-1.5 text-xs font-semibold text-accent-ink shadow-soft">
             <Sparkles className="size-3.5" /> {t("tagline")}
           </span>
           <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight min-[380px]:text-5xl md:text-6xl lg:text-7xl">
@@ -113,7 +113,7 @@ function Landing() {
           className="relative"
         >
           <div className="absolute inset-0 -z-10 translate-x-4 translate-y-4 rounded-[2rem] bg-gradient-magic opacity-40 blur-2xl" />
-          <div className="overflow-hidden rounded-[2rem] border-4 border-white shadow-magic ring-4 ring-accent/30">
+          <div className="overflow-hidden rounded-[2rem] border-4 border-card shadow-magic ring-4 ring-accent/30">
             <img
               src={heroImg}
               alt="Siswi Muslimah faceless di taman bunga islami yang indah"
@@ -126,7 +126,7 @@ function Landing() {
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute left-2 top-4 rounded-2xl border-2 border-white bg-card px-3 py-2 shadow-card-rpg sm:-left-4 sm:top-8 sm:px-4 sm:py-2.5"
+            className="absolute left-2 top-4 rounded-2xl border-2 border-card bg-card px-3 py-2 shadow-card-rpg sm:-left-4 sm:top-8 sm:px-4 sm:py-2.5"
           >
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{t("level")}</div>
             <div className="font-display text-2xl font-bold text-gradient-magic">12</div>
@@ -134,7 +134,7 @@ function Landing() {
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="absolute right-2 bottom-4 flex items-center gap-2 rounded-2xl border-2 border-white bg-card px-3 py-2 shadow-card-rpg sm:-right-3 sm:bottom-12 sm:px-4 sm:py-2.5"
+            className="absolute right-2 bottom-4 flex items-center gap-2 rounded-2xl border-2 border-card bg-card px-3 py-2 shadow-card-rpg sm:-right-3 sm:bottom-12 sm:px-4 sm:py-2.5"
           >
             <div className="grid size-8 place-items-center rounded-full bg-coin">
               <span className="font-display text-sm font-bold">¢</span>
@@ -199,7 +199,7 @@ function Landing() {
         </div>
         <div className="mx-auto max-w-7xl px-6">
         <div className="mb-12 text-center">
-          <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">{t("features")}</span>
+          <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent-ink">{t("features")}</span>
           <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">
             <span className="text-gradient-magic">Petualangan Ilmu</span> di Tiap Fitur
           </h2>
@@ -228,7 +228,7 @@ function Landing() {
       <footer className="border-t-2 border-border bg-card/50 py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted-foreground sm:flex-row">
           <div className="flex items-center gap-2">
-            <Compass className="size-4 text-primary" />
+            <Compass className="size-4 text-primary-ink" />
             <span className="font-display font-semibold">Pelajaranku</span>
             <span>© {new Date().getFullYear()}</span>
           </div>
@@ -260,7 +260,7 @@ function RoleCard({
       className="group relative overflow-hidden rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg"
     >
       <div className={`absolute -right-8 -top-8 size-32 rounded-full ${roleColor} opacity-20 blur-2xl transition-all group-hover:opacity-30`} />
-      <div className={`inline-flex size-12 items-center justify-center rounded-2xl ${roleColor} font-display text-xl font-bold text-white shadow-soft`}>
+      <div className={`inline-flex size-12 items-center justify-center rounded-2xl ${roleColor} font-display text-xl font-bold text-on-color shadow-soft`}>
         {title.charAt(0)}
       </div>
       <h3 className="mt-4 font-display text-2xl font-bold">{title}</h3>
