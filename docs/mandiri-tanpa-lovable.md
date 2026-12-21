@@ -56,7 +56,7 @@ OAuth masih berstatus *Testing*, token kedaluwarsa setiap 7 hari — gunakan sta
 
 ### Jadwal backup otomatis
 
-Endpoint `POST /api/public/hooks/sync-sheets` (header `apikey` = anon key) menjalankan backup
+Endpoint `POST /api/public/hooks/sync-sheets` (header `x-sync-token` = nilai kolom `token` di tabel `internal_sync_tokens`, name `sheet_sync`) menjalankan backup
 semua guru. Jadwalkan dari Supabase (SQL Editor), ganti domain dan anon key:
 
 ```sql
@@ -64,7 +64,7 @@ select cron.schedule(
   'sync-sheets-daily', '0 17 * * *',  -- 00:00 WIB
   $$ select net.http_post(
        url := 'https://DOMAIN-ANDA/api/public/hooks/sync-sheets',
-       headers := '{"Content-Type":"application/json","apikey":"ANON-KEY-ANDA"}'::jsonb,
+       headers := '{"Content-Type":"application/json","x-sync-token":"TOKEN-SYNC-ANDA"}'::jsonb,
        body := '{}'::jsonb) $$
 );
 ```
