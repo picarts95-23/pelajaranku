@@ -102,7 +102,7 @@ export function OfflineOnboarding() {
         onClick={() => setOpen(true)}
         aria-label="Info mode offline"
         className={cn(
-          "fixed bottom-3 left-3 z-40 flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold shadow-md backdrop-blur transition-all",
+          "fixed bottom-2 left-2 z-40 flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold shadow-md backdrop-blur transition-all",
           "sm:bottom-4 sm:left-4 sm:px-3 sm:text-xs",
           ready === "ready" && online && "border-emerald-400/60 bg-emerald-50/95 text-emerald-800",
           ready === "ready" && !online && "border-amber-400/60 bg-amber-50/95 text-amber-800",
@@ -115,23 +115,23 @@ export function OfflineOnboarding() {
           online ? (
             <>
               <CheckCircle2 className="size-3.5" aria-hidden />
-              <span>Siap offline</span>
+              <span className="hidden sm:inline">Siap offline</span>
             </>
           ) : (
             <>
               <WifiOff className="size-3.5" aria-hidden />
-              <span>Mode offline aktif</span>
+              <span className="hidden sm:inline">Mode offline aktif</span>
             </>
           )
         ) : online ? (
           <>
             <Wifi className="size-3.5" aria-hidden />
-            <span>{ready === "unavailable" ? "Offline belum tersedia" : "Menyiapkan offline…"}</span>
+            <span className="hidden sm:inline">{ready === "unavailable" ? "Offline belum tersedia" : "Menyiapkan offline…"}</span>
           </>
         ) : (
           <>
             <WifiOff className="size-3.5" aria-hidden />
-            <span>Tanpa koneksi</span>
+            <span className="hidden sm:inline">Tanpa koneksi</span>
           </>
         )}
       </button>

@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
 import { syncDatabaseToSheet, getSheetSyncStatus } from "@/lib/google-sheets.functions";
+import { ExpandableText } from "@/components/expandable-text";
 
 export function SheetBackupCard() {
   const { lang } = useLang();
@@ -40,21 +41,21 @@ export function SheetBackupCard() {
   const failed = status?.lastStatus && status.lastStatus.startsWith("error");
 
   return (
-    <section className="mt-6 rounded-3xl border-2 border-emerald-500/40 bg-emerald-500/5 p-5 shadow-card-rpg">
+    <section className="mt-6 rounded-3xl border-2 border-emerald-500/40 bg-emerald-500/5 p-4 shadow-card-rpg sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-start gap-3">
-          <div className="grid size-11 place-items-center rounded-xl bg-emerald-600 text-white shadow-soft">
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-600 text-white shadow-soft">
             <Cloud className="size-6" />
           </div>
-          <div>
-            <h2 className="font-display text-lg font-bold">
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display text-lg font-bold leading-snug">
               {lang === "id" ? "Backup Database ke Google Spreadsheet" : "Database Backup to Google Sheets"}
             </h2>
-            <p className="mt-0.5 max-w-xl text-sm text-muted-foreground">
+            <ExpandableText className="mt-0.5 max-w-xl text-sm text-muted-foreground" lines={3}>
               {lang === "id"
-                ? "Seluruh data fitur Anda dicadangkan ke 40 tab dalam spreadsheet pribadi yang sudah ada: kelas, siswa, nilai dan TP, soal, jawaban, presensi, Mutaba'ah, administrasi, interaksi, hingga status kalender. Token dan kredensial tidak disalin. Backup diperbarui otomatis setiap hari."
-                : "All feature data is backed up into 40 tabs in your existing private spreadsheet. Access tokens and credentials are never copied. Backup refreshes daily."}
-            </p>
+                ? "Seluruh data fitur Anda dicadangkan ke 41 tab dalam spreadsheet pribadi yang sudah ada: kelas, siswa, nilai dan TP, soal, jawaban, presensi, Mutaba'ah, administrasi, interaksi, hingga status kalender. Token dan kredensial tidak disalin. Backup diperbarui otomatis setiap hari."
+                : "All feature data is backed up into 41 tabs in your existing private spreadsheet. Access tokens and credentials are never copied. Backup refreshes daily."}
+            </ExpandableText>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
               {status?.lastSyncedAt ? (
                 <span className={`inline-flex items-center gap-1 font-display font-semibold ${failed ? "text-destructive" : "text-emerald-700"}`}>
@@ -68,9 +69,9 @@ export function SheetBackupCard() {
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="grid w-full gap-2 sm:flex sm:w-auto sm:items-center">
           {status?.url && (
-            <a href={status.url} target="_blank" rel="noopener noreferrer">
+            <a href={status.url} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
               <Button variant="outline" size="sm">
                 <ExternalLink className="size-4" /> {lang === "id" ? "Buka Spreadsheet" : "Open Sheet"}
               </Button>

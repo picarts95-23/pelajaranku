@@ -3,7 +3,7 @@
 - [ ] Rapikan halaman utama, dashboard, dan komponen fitur bersama untuk ponsel, tablet, dan desktop; keterangan panjang di ponsel ringkas dengan buka/tutup.
 - [ ] Verifikasi halaman publik serta dashboard guru pada lebar ponsel, tablet, dan desktop tanpa konten terpotong atau meluber.
 
-- [x] Lengkapi backup seluruh fitur guru ke spreadsheet yang sudah ada dalam 40 tab; baca semua halaman data (termasuk 1.220 presensi) dan verifikasi isi melalui Google Sheets.
+- [x] Lengkapi backup seluruh fitur guru ke spreadsheet yang sudah ada dalam 41 tab; baca semua halaman data (termasuk 1.220 presensi) dan verifikasi isi melalui Google Sheets.
 
 - [x] Create assignments directly from student requests and edit linked assignments.
 - [x] Verify request creation, saved assignment edits and phone-width controls.

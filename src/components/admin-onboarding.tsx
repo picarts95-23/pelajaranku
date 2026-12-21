@@ -113,8 +113,9 @@ export function AdminOnboarding({ email }: { email: string | null | undefined })
     <>
       {/* Floating re-open button */}
       <Button variant="outline" size="sm" onClick={() => { setStep(0); setOpen(true); }}
-        className="fixed bottom-4 right-4 z-30 shadow-magic">
-        <Rocket className="size-4" /> Panduan Admin
+        aria-label="Panduan Admin"
+        className="fixed bottom-3 right-3 z-30 size-12 rounded-full p-0 shadow-magic sm:bottom-4 sm:right-4 sm:w-auto sm:px-4">
+        <Rocket className="size-4" /> <span className="hidden sm:inline">Panduan Admin</span>
       </Button>
 
       <Dialog open={open} onOpenChange={(o) => !o && close(false)}>

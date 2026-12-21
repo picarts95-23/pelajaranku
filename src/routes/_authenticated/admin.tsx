@@ -196,8 +196,8 @@ function AdminPage() {
               <ShieldCheck className="size-6 text-primary-foreground" />
             </div>
             <div>
-              <div className="font-display text-lg font-bold leading-tight">Panel Admin</div>
-              <div className="text-xs text-muted-foreground">Kelola akun pengguna</div>
+              <h1 className="font-display text-lg font-bold leading-tight">Panel Admin</h1>
+              <p className="text-xs text-muted-foreground">Kelola akun pengguna</p>
             </div>
           </div>
           <div className="flex w-full items-center justify-between gap-2 border-t border-border pt-3 sm:w-auto sm:justify-end sm:border-t-0 sm:pt-0">
