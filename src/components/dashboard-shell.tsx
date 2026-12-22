@@ -36,6 +36,7 @@ const GURU_NAV: NavItem[] = [
   { to: "/guru/bank-soal", key: "navQuestionBank", icon: Database },
   { to: "/guru/latihan-ai", key: "navAiPractice", icon: Sparkles },
   { to: "/guru/gamifikasi", key: "navGamification", icon: Trophy },
+  { to: "/guru/profil", key: "navProfile", icon: UserCircle2 },
   { to: "/panduan", key: "navGuide", icon: HelpCircle },
 ];
 
@@ -116,17 +117,17 @@ export function DashboardShell({
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <LangToggle />
-            <div className="hidden items-center gap-3 rounded-2xl border-2 border-border bg-card px-3 py-1.5 shadow-soft md:flex">
-              <div className={cn("grid size-10 place-items-center overflow-hidden rounded-xl ring-2", accent === "guru" ? "ring-guru bg-guru/10" : "ring-siswa bg-siswa/10")}>
+            <Link to={accent === "guru" ? "/guru/profil" : "/siswa/profil"} aria-label={lang === "id" ? "Buka profil" : "Open profile"} className="flex items-center gap-3 rounded-2xl border-2 border-border bg-card p-0.5 shadow-soft transition-colors hover:border-foreground/30 md:px-3 md:py-1.5">
+              <div className={cn("grid size-8 shrink-0 place-items-center overflow-hidden rounded-xl ring-2 md:size-10", accent === "guru" ? "ring-guru bg-guru/10" : "ring-siswa bg-siswa/10")}>
                 <img src={avatarSrc} alt={profile?.full_name ?? "Avatar"} width={40} height={40} className="size-full object-cover" loading="lazy" />
               </div>
-              <div className="min-w-0 max-w-48 leading-tight">
+              <div className="hidden min-w-0 max-w-48 leading-tight md:block">
                 <div className="text-xs text-muted-foreground">
                   {(role ?? accent) === "guru" ? t("guru") : t("siswa")}
                 </div>
                 <div className="truncate font-display text-sm font-semibold">{profile?.full_name ?? "—"}</div>
               </div>
-            </div>
+            </Link>
             <Button variant="outline" size="sm" onClick={handleLogout}>
               <LogOut className="size-4" /> <span className="hidden sm:inline">{t("logout")}</span>
             </Button>
@@ -208,12 +209,12 @@ export function StatCard({
   icon: ReactNode; label: string; value: string | number; tint: string; sub?: string;
 }) {
   return (
-    <div className="h-full rounded-2xl border-2 border-border bg-card p-3 shadow-card-rpg sm:p-4">
-      <div className="flex items-center gap-3">
-        <div className={`grid size-11 shrink-0 place-items-center rounded-xl sm:size-12 ${tint} text-on-color shadow-soft`}>{icon}</div>
+    <div className="h-full rounded-2xl border-2 border-border bg-card p-2.5 shadow-card-rpg sm:p-4">
+      <div className="flex items-center gap-2 sm:gap-3">
+        <div className={`grid size-9 shrink-0 place-items-center rounded-lg sm:size-12 sm:rounded-xl ${tint} text-on-color shadow-soft`}>{icon}</div>
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-semibold uppercase leading-snug tracking-wide text-muted-foreground">{label}</div>
-          <div className="font-display text-2xl font-bold leading-tight tabular-nums">{value}</div>
+          <div className="text-[11px] font-semibold uppercase leading-snug tracking-wide text-muted-foreground sm:text-xs">{label}</div>
+          <div className="font-display text-xl font-bold sm:text-2xl leading-tight tabular-nums">{value}</div>
           {sub && <div className="text-xs leading-snug text-muted-foreground">{sub}</div>}
         </div>
       </div>

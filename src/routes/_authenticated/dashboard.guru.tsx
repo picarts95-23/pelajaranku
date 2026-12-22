@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { BookOpen, GraduationCap, ScrollText, TrendingUp, Users, ClipboardCheck, FileQuestion, CalendarCheck, NotebookPen, Trophy, CalendarDays, ArrowRight, Library, BarChart3, BookOpenCheck, Megaphone, AlertTriangle } from "lucide-react";
@@ -12,6 +12,7 @@ import { resolveAvatar } from "@/lib/character-roster";
 import { SheetBackupCard } from "@/components/sheet-backup-card";
 import { ExpandableText } from "@/components/expandable-text";
 import { format } from "date-fns";
+import { CollapseButton, CountPill, useCollapsed } from "@/components/collapse";
 
 export const Route = createFileRoute("/_authenticated/dashboard/guru")({
   head: () => ({ meta: [{ title: "Dashboard Guru · Pelajaranku" },
@@ -24,10 +25,18 @@ export const Route = createFileRoute("/_authenticated/dashboard/guru")({
   component: GuruDashboard,
 });
 
+const MISSED_PREVIEW = 5;
+
 function GuruDashboard() {
   const { user, profile, role, loading } = useAuth();
   const navigate = useNavigate();
   const { t, lang } = useLang();
+  const [openSubs, toggleSubs] = useCollapsed("guru-subs");
+  const [openMissed, toggleMissed] = useCollapsed("guru-missed");
+  const [openShort, toggleShort] = useCollapsed("guru-shortcuts");
+  const [openRecent, toggleRecent] = useCollapsed("guru-recent");
+  const [openTop, toggleTop] = useCollapsed("guru-top");
+  const [showAllMissed, setShowAllMissed] = useState(false);
 
   useEffect(() => {
     if (!loading && role && role !== "guru") navigate({ to: role === "admin" ? "/admin" : "/dashboard/siswa" });
@@ -163,26 +172,26 @@ function GuruDashboard() {
     <DashboardShell accent="guru">
       <motion.section
         initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-        className="relative overflow-hidden rounded-3xl border-2 border-border bg-gradient-magic p-4 text-primary-foreground shadow-magic sm:p-8"
+        className="relative overflow-hidden rounded-3xl border-2 border-border bg-gradient-magic p-3.5 text-primary-foreground shadow-magic sm:p-8"
       >
         <div className="absolute -right-10 -top-10 size-48 rounded-full bg-card/20 blur-3xl" />
         <div className="absolute -left-10 -bottom-10 size-56 rounded-full bg-guru/40 blur-3xl" />
-        <div className="relative grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
+        <div className="relative grid gap-4 sm:gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
           <div>
             <div className="text-sm font-display font-semibold uppercase tracking-wider opacity-80">{t("dashboard")} · {t("guru")}</div>
-            <h1 className="mt-1 font-display text-2xl font-bold leading-tight sm:text-4xl">
+            <h1 className="mt-1 font-display text-xl font-bold leading-tight sm:text-4xl">
               {lang === "id"
                 ? `Selamat datang kembali, ${profile?.full_name ?? "Bapak/Ibu Guru"} 🌟`
                 : `Welcome back, ${profile?.full_name ?? "Teacher"} 🌟`}
             </h1>
-            <p className="mt-2 max-w-xl opacity-90">
+            <p className="mt-1.5 max-w-xl text-sm opacity-90 sm:mt-2 sm:text-base">
               {lang === "id"
                 ? `Mata pelajaran: ${profile?.subject ?? "—"} · Semoga mengajarmu hari ini penuh berkah.`
                 : `Subject: ${profile?.subject ?? "—"} · May your teaching today be blessed.`}
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/guru/kelas" className="w-full sm:w-auto"><Button variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("navClasses")}</Button></Link>
-              <Link to="/guru/tugas" className="w-full sm:w-auto"><Button variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("navAssignments")}</Button></Link>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:flex-wrap">
+              <Link to="/guru/kelas" className="sm:w-auto"><Button size="sm" variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("navClasses")}</Button></Link>
+              <Link to="/guru/tugas" className="sm:w-auto"><Button size="sm" variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("navAssignments")}</Button></Link>
             </div>
           </div>
           <motion.div
@@ -205,7 +214,7 @@ function GuruDashboard() {
         </div>
       </motion.section>
 
-      <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4 lg:grid-cols-4">
         <Link to="/guru/kelas" className="transition-transform hover:-translate-y-0.5"><StatCard icon={<BookOpen className="size-6" />} label={t("navClasses")} value={stats?.classes ?? 0} tint="bg-guru" /></Link>
         <Link to="/guru/siswa" className="transition-transform hover:-translate-y-0.5"><StatCard icon={<Users className="size-6" />} label={t("navStudents")} value={stats?.students ?? 0} tint="bg-siswa" /></Link>
         <Link to="/guru/tugas" className="transition-transform hover:-translate-y-0.5"><StatCard icon={<ClipboardCheck className="size-6" />} label={t("submissions")} value={stats?.pending ?? 0} tint="bg-xp" sub={lang === "id" ? "menunggu nilai" : "to review"} /></Link>
@@ -221,11 +230,14 @@ function GuruDashboard() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-lg font-bold flex items-center gap-2">
               <ClipboardCheck className="size-5 text-guru-ink" /> {lang === "id" ? "Pengumpulan Baru Siswa" : "New Student Submissions"}
-              <span className="grid min-w-6 place-items-center rounded-full bg-destructive px-1.5 text-xs font-bold text-on-color">{recentSubs.length}</span>
+              <CountPill>{recentSubs.length}</CountPill>
             </h2>
-            <Link to="/guru/tugas"><Button size="sm" variant="ghost">{lang === "id" ? "Nilai sekarang" : "Grade now"} →</Button></Link>
+            <div className="flex items-center gap-1">
+              <Link to="/guru/tugas"><Button size="sm" variant="ghost">{lang === "id" ? "Nilai sekarang" : "Grade now"} →</Button></Link>
+              <CollapseButton open={openSubs} onToggle={toggleSubs} label={lang === "id" ? "Ciutkan/buka" : "Collapse/expand"} />
+            </div>
           </div>
-          <ul className="grid gap-2 sm:grid-cols-2">
+          {openSubs && <ul className="grid gap-2 sm:grid-cols-2">
             {recentSubs.map((s: any) => (
               <li key={s.id} className="flex items-center gap-3 rounded-xl bg-card p-3 shadow-soft">
                 <div className="grid size-9 place-items-center rounded-lg bg-guru/15 text-guru-ink">📤</div>
@@ -235,66 +247,88 @@ function GuruDashboard() {
                 </div>
               </li>
             ))}
-          </ul>
+          </ul>}
         </section>
       )}
 
-      <section className="mt-6 rounded-3xl border-2 border-destructive/40 bg-destructive/5 p-4 shadow-card-rpg sm:p-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-lg font-bold flex items-center gap-2">
-            <AlertTriangle className="size-5 text-destructive" />
-            {lang === "id" ? "Rekap Siswa Tidak Mengerjakan Tugas" : "Missed Assignments Recap"}
-            <span className="grid min-w-6 place-items-center rounded-full bg-destructive px-1.5 text-xs font-bold text-on-color">{missed.length}</span>
+      <section className="mt-4 rounded-3xl border-2 border-destructive/40 bg-destructive/5 p-3.5 shadow-card-rpg sm:mt-6 sm:p-5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="flex min-w-0 items-center gap-2 font-display text-base font-bold sm:text-lg">
+            <AlertTriangle className="size-5 shrink-0 text-destructive" />
+            <span className="min-w-0 leading-snug">{lang === "id" ? "Rekap Siswa Tidak Mengerjakan Tugas" : "Missed Assignments Recap"}</span>
+            <CountPill>{missed.length}</CountPill>
           </h2>
-          <Link to="/guru/tugas"><Button size="sm" variant="ghost">{lang === "id" ? "Buka tugas" : "Open tasks"} →</Button></Link>
+          <CollapseButton open={openMissed} onToggle={toggleMissed} label={lang === "id" ? "Ciutkan/buka rekap" : "Collapse/expand recap"} />
         </div>
-        {missed.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+        {openMissed && (missed.length === 0 ? (
+          <p className="mt-3 text-sm text-muted-foreground">
             {lang === "id"
               ? "Alhamdulillah, tidak ada siswa yang melewatkan tugas."
               : "No students have missed a deadline."}
           </p>
         ) : (
-          <div className="app-table-scroll max-h-[360px] overflow-auto rounded-2xl border-2 border-border bg-card" tabIndex={0} role="region" aria-label={lang === "id" ? "Tabel siswa yang belum mengerjakan; geser untuk semua kolom" : "Missed assignments table; scroll for all columns"}>
-            <table className="w-full min-w-[640px] text-sm">
-              <thead className="sticky top-0 bg-muted/80 text-left text-xs uppercase tracking-wider text-muted-foreground">
-                <tr>
-                  <th className="px-3 py-2">{lang === "id" ? "Siswa" : "Student"}</th>
-                  <th className="px-3 py-2">NIS</th>
-                  <th className="px-3 py-2">{lang === "id" ? "Kelas" : "Class"}</th>
-                  <th className="px-3 py-2">{lang === "id" ? "Tugas" : "Assignment"}</th>
-                  <th className="px-3 py-2">{lang === "id" ? "Tenggat" : "Deadline"}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {missed.map((r) => (
-                  <tr key={r.key} className="border-t border-border">
-                    <td className="px-3 py-2 font-display font-semibold">{r.studentName}</td>
-                    <td className="px-3 py-2 text-muted-foreground">{r.nis ?? "—"}</td>
-                    <td className="px-3 py-2">{r.className}</td>
-                    <td className="px-3 py-2">{r.title}</td>
-                    <td className="px-3 py-2 text-destructive">{format(new Date(r.dueAt), "dd MMM yyyy HH:mm")}</td>
+          <div className="mt-3">
+            {/* Phones: compact cards. Tablet/desktop: table. Only the visible rows are rendered. */}
+            <ul className="grid gap-2 sm:hidden">
+              {(showAllMissed ? missed : missed.slice(0, MISSED_PREVIEW)).map((r) => (
+                <li key={r.key} className="rounded-xl border border-border bg-card p-2.5 text-sm">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 font-display font-semibold leading-snug">{r.studentName}</div>
+                    <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-semibold">{r.className}</span>
+                  </div>
+                  <div className="mt-0.5 text-xs leading-snug text-muted-foreground">{r.title}</div>
+                  <div className="mt-0.5 text-xs text-destructive">{format(new Date(r.dueAt), "dd MMM yyyy HH:mm")}</div>
+                </li>
+              ))}
+            </ul>
+            <div className="app-table-scroll hidden max-h-[420px] overflow-auto rounded-2xl border-2 border-border bg-card sm:block" tabIndex={0} role="region" aria-label={lang === "id" ? "Tabel siswa yang belum mengerjakan" : "Missed assignments table"}>
+              <table className="w-full text-sm">
+                <thead className="sticky top-0 bg-muted/80 text-left text-xs uppercase tracking-wider text-muted-foreground">
+                  <tr>
+                    <th className="px-3 py-2">{lang === "id" ? "Siswa" : "Student"}</th>
+                    <th className="px-3 py-2">NIS</th>
+                    <th className="whitespace-nowrap px-3 py-2">{lang === "id" ? "Kelas" : "Class"}</th>
+                    <th className="px-3 py-2">{lang === "id" ? "Tugas" : "Assignment"}</th>
+                    <th className="whitespace-nowrap px-3 py-2">{lang === "id" ? "Tenggat" : "Deadline"}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {(showAllMissed ? missed : missed.slice(0, MISSED_PREVIEW)).map((r) => (
+                    <tr key={r.key} className="border-t border-border">
+                      <td className="px-3 py-2 font-display font-semibold">{r.studentName}</td>
+                      <td className="whitespace-nowrap px-3 py-2 text-muted-foreground">{r.nis ?? "—"}</td>
+                      <td className="whitespace-nowrap px-3 py-2">{r.className}</td>
+                      <td className="px-3 py-2">{r.title}</td>
+                      <td className="whitespace-nowrap px-3 py-2 text-destructive">{format(new Date(r.dueAt), "dd MMM yyyy HH:mm")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              {missed.length > MISSED_PREVIEW ? (
+                <Button size="sm" variant="outline" onClick={() => setShowAllMissed((v) => !v)}>
+                  {showAllMissed
+                    ? (lang === "id" ? "Tampilkan lebih sedikit" : "Show less")
+                    : (lang === "id" ? `Lihat semua (${missed.length})` : `Show all (${missed.length})`)}
+                </Button>
+              ) : <span />}
+              <Link to="/guru/tugas"><Button size="sm" variant="ghost">{lang === "id" ? "Buka tugas" : "Open tasks"} →</Button></Link>
+            </div>
           </div>
-        )}
+        ))}
       </section>
 
-
-
-      <section className="mt-6">
-        <div className="mb-3 flex items-end justify-between">
+      <section className="mt-4 sm:mt-6">
+        <div className="mb-3 flex items-center justify-between">
           <h2 className="font-display text-xl font-bold flex items-center gap-2">
             <ScrollText className="size-5 text-guru-ink" /> {lang === "id" ? "Pintasan" : "Shortcuts"}
           </h2>
-          <span className="text-xs text-muted-foreground">
-            {lang === "id" ? "Geser untuk lihat semua fitur" : "Scroll to see all tools"}
-          </span>
+          <CollapseButton open={openShort} onToggle={toggleShort} label={lang === "id" ? "Ciutkan/buka pintasan" : "Collapse/expand shortcuts"} />
         </div>
+        {openShort && (
           <div className="rounded-3xl border-2 border-border bg-muted/20 p-2 shadow-inner sm:max-h-[440px] sm:overflow-y-auto sm:p-3">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             <FeatureCard
               to="/guru/kelas"
               icon={<BookOpen className="size-6" />}
@@ -389,12 +423,16 @@ function GuruDashboard() {
             />
           </div>
         </div>
+        )}
       </section>
 
-      <section className="mt-6 grid gap-6 lg:grid-cols-3">
+      <section className="mt-6 grid gap-4 sm:gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
-          <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><BookOpen className="size-5 text-guru-ink" /> {t("assignments")}</h2>
-          {recentAssignments.length === 0 ? (
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-bold flex items-center gap-2 sm:text-xl"><BookOpen className="size-5 text-guru-ink" /> {t("assignments")}</h2>
+            <CollapseButton open={openRecent} onToggle={toggleRecent} label={lang === "id" ? "Ciutkan/buka" : "Collapse/expand"} />
+          </div>
+          {!openRecent ? null : recentAssignments.length === 0 ? (
             <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div>
           ) : (
             <div className="app-table-scroll overflow-x-auto rounded-2xl border-2 border-border" tabIndex={0} role="region" aria-label={lang === "id" ? "Tabel tugas terbaru; geser untuk semua kolom" : "Recent assignments table; scroll for all columns"}>
@@ -418,9 +456,12 @@ function GuruDashboard() {
         </div>
 
         <div className="rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
-          <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><GraduationCap className="size-5 text-accent-ink" /> {lang === "id" ? "Murid Terbaik per Kelas" : "Top Students per Class"}</h2>
-          {topByClass.length === 0 ? <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div> : (
-            <div className="max-h-[420px] space-y-4 overflow-y-auto pr-1">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-bold flex items-center gap-2 sm:text-xl"><GraduationCap className="size-5 text-accent-ink" /> {lang === "id" ? "Murid Terbaik per Kelas" : "Top Students per Class"}</h2>
+            <CollapseButton open={openTop} onToggle={toggleTop} label={lang === "id" ? "Ciutkan/buka" : "Collapse/expand"} />
+          </div>
+          {!openTop ? null : topByClass.length === 0 ? <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div> : (
+            <div className="max-h-[320px] space-y-4 overflow-y-auto pr-1 sm:max-h-[420px]">
               {topByClass.map((c: any) => (
                 <div key={c.id}>
                   <div className="mb-2 flex items-center gap-2 text-sm font-display font-bold text-guru-ink">
