@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { cloudflareAiConfigured, cloudflareChat } from "./cloudflare-ai";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 export type AiProvider = "gemini" | "openai";
@@ -73,8 +74,23 @@ export const askAssistant = createServerFn({ method: "POST" })
       if (!openaiKey) throw new Error("AI_UNAVAILABLE");
       reply = await chatOpenAi(openaiKey, "gpt-4o-mini", data.messages);
     } else {
-      if (!geminiKey) throw new Error("AI_UNAVAILABLE");
-      reply = await chatGeminiNative(geminiKey, "gemini-3.5-flash", data.messages);
+      let lastErr: unknown = null;
+      if (geminiKey) {
+        try {
+          reply = await chatGeminiNative(geminiKey, "gemini-3.5-flash", data.messages);
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+      // Free fallback: Cloudflare Workers AI when Gemini is missing, full, or failing.
+      if (!reply && cloudflareAiConfigured()) {
+        try {
+          reply = await cloudflareChat({ system: SYSTEM_PROMPT, messages: data.messages });
+        } catch (e) {
+          lastErr = lastErr ?? e;
+        }
+      }
+      if (!reply) throw lastErr instanceof Error ? lastErr : new Error("AI_UNAVAILABLE");
     }
     return { reply };
   });
