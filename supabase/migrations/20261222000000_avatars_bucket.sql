@@ -16,3 +16,8 @@ CREATE POLICY "Avatar update own folder" ON storage.objects FOR UPDATE TO authen
 DROP POLICY IF EXISTS "Avatar delete own folder" ON storage.objects;
 CREATE POLICY "Avatar delete own folder" ON storage.objects FOR DELETE TO authenticated
   USING (bucket_id = 'avatars' AND (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Diperlukan oleh upload dengan "upsert" (menimpa foto lama): pemilik boleh melihat file di folder miliknya
+DROP POLICY IF EXISTS "Avatar select own folder" ON storage.objects;
+CREATE POLICY "Avatar select own folder" ON storage.objects FOR SELECT TO authenticated
+  USING (bucket_id = 'avatars' AND (storage.foldername(name))[1] = auth.uid()::text);
