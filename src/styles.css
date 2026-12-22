@@ -680,41 +680,41 @@ html[data-theme="adem"] {
   --sidebar-ring: var(--ring);
 }
 html[data-theme="berani"] {
-  --primary-ink: #A12B2B;
-  --guru-ink: #A12B2B;
-  --siswa-ink: #A12B2B;
-  --magic-ink: #A12B2B;
-  --quest-ink: #A12B2B;
-  --coin-ink: #A12B2B;
+  --primary-ink: #7A1A31;
+  --guru-ink: #7A1A31;
+  --siswa-ink: #7A1A31;
+  --magic-ink: #7A1A31;
+  --quest-ink: #7A1A31;
+  --coin-ink: #7A1A31;
   --xp-ink: #166534;
-  --accent-ink: #A12B2B;
+  --accent-ink: #7A1A31;
   color-scheme: light;
-  --background: #FFF3F0;
-  --foreground: #4D1D18;
+  --background: #FFF2F0;
+  --foreground: #3F0F1A;
   --card: #FFFFFF;
-  --card-foreground: #4D1D18;
+  --card-foreground: #3F0F1A;
   --popover: #FFFFFF;
-  --popover-foreground: #4D1D18;
-  --primary: #F5A79F;
-  --primary-foreground: #4D1410;
-  --secondary: #FBDCD4;
-  --secondary-foreground: #4D1D18;
-  --muted: #FDE8E2;
-  --muted-foreground: #8A4338;
-  --accent: #FAC8A0;
-  --accent-foreground: #4F2208;
-  --border: #F5C7BC;
-  --input: #F5C7BC;
-  --ring: #A12B2B;
-  --magic: #F7B99A;
-  --magic-foreground: #4D1410;
-  --quest: #FCD3B2;
-  --quest-foreground: #4F2208;
+  --popover-foreground: #3F0F1A;
+  --primary: #8E1F3A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F9D7D9;
+  --secondary-foreground: #3F0F1A;
+  --muted: #FCE6E6;
+  --muted-foreground: #7D3345;
+  --accent: #FAD3C3;
+  --accent-foreground: #4A1A12;
+  --border: #F0C4C8;
+  --input: #F0C4C8;
+  --ring: #7A1A31;
+  --magic: #A33A57;
+  --magic-foreground: #FFFFFF;
+  --quest: #FBD8C8;
+  --quest-foreground: #4A1A12;
   --xp: #15803d;
   --coin: #F7DE8A;
-  --guru: #F5A79F;
-  --siswa: #F7C09A;
-  --on-color: #4D1410;
+  --guru: #7A1A31;
+  --siswa: #B04560;
+  --on-color: #FFFFFF;
   --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
   --theme-amber-50: #fffbeb;
@@ -725,7 +725,7 @@ html[data-theme="berani"] {
   --theme-amber-700: #92400e;
   --theme-amber-800: #92400e;
   --theme-amber-900: #92400e;
-  --theme-blue-600: #1D4ED8;
+  --theme-blue-600: #3B4FA0;
   --theme-emerald-50: #ecfdf5;
   --theme-emerald-300: #ecfdf5;
   --theme-emerald-400: #15803d;
@@ -739,23 +739,23 @@ html[data-theme="berani"] {
   --theme-red-400: #b91c1c;
   --theme-red-800: #b91c1c;
   --theme-rose-600: #b91c1c;
-  --theme-sky-500: #2563EB;
-  --theme-sky-600: #1D4ED8;
-  --theme-sky-700: #1E40AF;
-  --theme-slate-50: #FCF3F0;
-  --theme-slate-200: #F2E3DE;
-  --theme-slate-300: #E7D0C8;
-  --theme-slate-500: #7F5A50;
-  --theme-slate-700: #523830;
+  --theme-sky-500: #4A5FB5;
+  --theme-sky-600: #3B4FA0;
+  --theme-sky-700: #2F3F85;
+  --theme-slate-50: #FBF2F2;
+  --theme-slate-200: #F0E1E2;
+  --theme-slate-300: #E3CDCF;
+  --theme-slate-500: #7A5459;
+  --theme-slate-700: #4C3034;
   --theme-teal-500: #15803d;
   --theme-teal-700: #15803d;
   --theme-yellow-400: #92400e;
   --theme-yellow-500: #92400e;
   --theme-yellow-700: #92400e;
-  --gradient-hero: linear-gradient(135deg, #FBC9C1 0%, #F5A79F 50%, #F7B98F 100%);
-  --gradient-magic: linear-gradient(135deg, #F7B0A8, #F7B98F);
-  --gradient-sunset: linear-gradient(180deg, #FFF6F3 0%, #FBD2C8 55%, #F5A79F 100%);
-  --gradient-quest: linear-gradient(135deg, #FDE0C8, #FCD3B2);
+  --gradient-hero: linear-gradient(135deg, #FBD9D6 0%, #F4B9BE 50%, #E8A3B0 100%);
+  --gradient-magic: linear-gradient(135deg, #8E1F3A, #A63353);
+  --gradient-sunset: linear-gradient(180deg, #FFF5F3 0%, #F9D0D2 55%, #C9707F 100%);
+  --gradient-quest: linear-gradient(135deg, #FDE3D6, #FBD8C8);
   --shadow-soft: 0 4px 16px -2px color-mix(in srgb, var(--primary) 18%, transparent);
   --shadow-magic: 0 12px 40px -8px color-mix(in srgb, var(--primary) 30%, transparent);
   --shadow-glow: 0 0 32px color-mix(in srgb, var(--accent) 40%, transparent);
@@ -958,7 +958,7 @@ html[data-theme="mister-hitam"] {
 html[data-theme="ungu"] { color-scheme: light; }
 .theme-swatch-segar { background: linear-gradient(135deg, #9AD8B0 0 55%, #CDEBB0 55% 100%); }
 .theme-swatch-adem { background: linear-gradient(135deg, #9FC6F3 0 55%, #C9C6F4 55% 100%); }
-.theme-swatch-berani { background: linear-gradient(135deg, #F5A79F 0 55%, #FAC8A0 55% 100%); }
+.theme-swatch-berani { background: linear-gradient(135deg, #8E1F3A 0 55%, #F4B9BE 55% 100%); }
 .theme-swatch-ceria { background: linear-gradient(135deg, #FBE28A 0 55%, #BFE3F5 55% 100%); }
 .theme-swatch-mister-hitam { background: linear-gradient(135deg, #E7BF63 0 55%, #C4C7D0 55% 100%); }
 .theme-swatch-ungu { background: linear-gradient(135deg, #b83a6b 0 55%, #e7c06a 55% 100%); }
@@ -969,6 +969,9 @@ html[data-theme]:not([data-theme="ungu"]) :is(.bg-theme-emerald-500, .bg-theme-e
 html[data-theme="mister-hitam"] :is(.bg-theme-emerald-500, .bg-theme-emerald-600, .bg-theme-emerald-700) { color: #052e16; }
 html[data-theme]:not([data-theme="ungu"]) .bg-destructive { color: var(--destructive-foreground); }
 html[data-theme="mister-hitam"] .hover\:text-accent-foreground:hover { color: var(--foreground); }
+/* Berani: banner pastel dengan tulisan maroon; tombol dan elemen penting tetap maroon pekat. */
+html[data-theme="berani"] .bg-gradient-hero { color: #5C1325; }
+html[data-theme="berani"] .bg-gradient-hero .text-on-color { color: #5C1325; }
 /* Light primary fills (especially yellow) cannot also serve as text on light cards. */
 html[data-theme]:not([data-theme="ungu"]) :is(.text-gradient-hero, .text-gradient-magic) {
   background: none;
