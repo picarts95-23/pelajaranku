@@ -1,8 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 export const THEMES = [
-  { id: "ungu", name: "Ungu (bawaan)" },
-  { id: "sweet", name: "Sweet" },
+  { id: "ungu", name: "Sweet (bawaan)" },
   { id: "segar", name: "Segar" },
   { id: "adem", name: "Adem" },
   { id: "berani", name: "Berani" },

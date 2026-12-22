@@ -7,7 +7,7 @@ test("Ungu is the default for missing or invalid device preferences", () => {
   expect(normalizeTheme("<script>" )).toBe("ungu");
 });
 
-test("all seven stored themes restore before paint, including dark mode", () => {
+test("all six stored themes restore before paint, including dark mode", () => {
   for (const theme of THEMES) {
     expect(normalizeTheme(theme.id)).toBe(theme.id);
     const html = { dataset: { theme: "" }, classList: { toggle: (_name, enabled) => { dark = enabled; } } };
@@ -17,7 +17,7 @@ test("all seven stored themes restore before paint, including dark mode", () => 
     expect(html.dataset.theme).toBe(theme.id);
     expect(dark).toBe(theme.id === "mister-hitam");
   }
-  expect(THEMES).toHaveLength(7);
+  expect(THEMES).toHaveLength(6);
 });
 
 test("blocked device storage still displays the default theme", () => {
