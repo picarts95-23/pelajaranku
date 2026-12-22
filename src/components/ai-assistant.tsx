@@ -15,7 +15,7 @@ const SUGGESTIONS_ID = [
   "Beri ide tugas proyek tema lingkungan",
 ];
 
-/** Floating AI assistant for teachers. Uses Gemini or ChatGPT via an authenticated server function. */
+/** Floating AI assistant for teachers. Uses Gemini or Cloudflare AI via an authenticated server function. */
 export function AiAssistant() {
   const { t, lang } = useLang();
   const [open, setOpen] = useState(false);
@@ -69,14 +69,14 @@ export function AiAssistant() {
             </div>
             <div className="ml-auto flex items-center gap-1 sm:gap-2">
               <div className="inline-flex rounded-full bg-card/15 p-0.5 text-xs font-display font-semibold">
-                {(["gemini", "openai"] as const).map((p) => (
+                {(["gemini", "cloudflare"] as const).map((p) => (
                   <button
                     key={p}
                     type="button"
                     onClick={() => setProvider(p)}
                     className={cn("rounded-full px-2.5 py-1 transition", provider === p ? "bg-card text-guru-ink" : "text-on-color/80 hover:text-on-color")}
                   >
-                    {p === "gemini" ? "Gemini" : "ChatGPT"}
+                    {p === "gemini" ? "Gemini" : "Cloudflare AI"}
                   </button>
                 ))}
               </div>
