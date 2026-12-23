@@ -12,6 +12,7 @@ import { useLang } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveAvatar } from "@/lib/character-roster";
 import { format } from "date-fns";
+import { CollapseButton, useCollapsed } from "@/components/collapse";
 import { isActiveStudentWork } from "@/lib/student-work";
 import { ExpandableText } from "@/components/expandable-text";
 
@@ -30,6 +31,8 @@ function SiswaDashboard() {
   const { user, profile, role, loading } = useAuth();
   const navigate = useNavigate();
   const { t, lang } = useLang();
+  const [openMenu, toggleMenu] = useCollapsed("siswa-menu");
+  const [openBoard, toggleBoard] = useCollapsed("siswa-board");
 
   useEffect(() => {
     if (!loading && role && role !== "siswa") navigate({ to: role === "admin" ? "/admin" : "/dashboard/guru" });
@@ -75,20 +78,20 @@ function SiswaDashboard() {
     <DashboardShell accent="siswa">
       <motion.section
         initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-        className="relative overflow-hidden rounded-3xl border-2 border-border bg-gradient-hero p-4 text-primary-foreground shadow-magic sm:p-6 lg:p-8"
+        className="relative overflow-hidden rounded-3xl border-2 border-border bg-gradient-hero p-3.5 text-primary-foreground shadow-magic sm:p-6 lg:p-8"
       >
         <div className="absolute -right-10 -top-10 size-48 rounded-full bg-card/20 blur-3xl" />
         <div className="absolute -left-10 -bottom-10 size-56 rounded-full bg-accent/40 blur-3xl" />
-        <div className="relative grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+        <div className="relative grid gap-4 sm:gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
           <div className="min-w-0">
             <div className="text-xs font-display font-semibold uppercase tracking-wider opacity-80 sm:text-sm">{t("welcome")}</div>
-            <h1 className="mt-1 font-display text-2xl font-bold break-words sm:text-3xl lg:text-4xl">{profile?.full_name ?? "Siswi"} ✨</h1>
-            <p className="mt-2 max-w-xl text-sm opacity-90 sm:text-base">
+            <h1 className="mt-1 font-display text-xl font-bold leading-tight break-words sm:text-3xl lg:text-4xl">{profile?.full_name ?? "Siswi"} ✨</h1>
+            <p className="mt-1.5 max-w-xl text-sm opacity-90 sm:mt-2 sm:text-base">
               {lang === "id"
                 ? `Kelas ${profile?.class_name ?? "—"} · Lanjutkan perjalanan belajarmu hari ini!`
                 : `Class ${profile?.class_name ?? "—"} · Continue your learning journey today!`}
             </p>
-            <div className="mt-5 max-w-md">
+            <div className="mt-3 max-w-md sm:mt-5">
               <div className="mb-1.5 flex items-end justify-between text-sm">
                 <span className="font-display font-semibold">{t("level")} {level}</span>
                 <span className="opacity-90">{xp % 100} / 100 XP</span>
@@ -97,9 +100,9 @@ function SiswaDashboard() {
                 <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 1.1, ease: "easeOut" }} className="h-full rounded-full bg-xp shadow-glow" />
               </div>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/siswa/tugas" className="w-full sm:w-auto"><Button size="sm" variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("navMyQuests")}</Button></Link>
-              <Link to="/siswa/kelas" className="w-full sm:w-auto"><Button size="sm" variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("myClasses")}</Button></Link>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:flex-wrap">
+              <Link to="/siswa/tugas" className="sm:w-auto"><Button size="sm" variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("navMyQuests")}</Button></Link>
+              <Link to="/siswa/kelas" className="sm:w-auto"><Button size="sm" variant="outline" className="w-full bg-card/10 border-card/30 text-on-color hover:bg-card/20 sm:w-auto">{t("myClasses")}</Button></Link>
             </div>
           </div>
           <motion.div
@@ -122,14 +125,14 @@ function SiswaDashboard() {
         </div>
       </motion.section>
 
-      <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4 lg:grid-cols-4">
         <StatCard icon={<Star className="size-6" />} label={t("level")} value={level} tint="bg-gradient-magic" sub={`${xp} ${t("xp")} total`} />
         <StatCard icon={<Coins className="size-6" />} label={t("coins")} value={coins.toLocaleString()} tint="bg-coin" />
         <StatCard icon={<Flame className="size-6" />} label={t("navMyQuests")} value={questsPending || questsError ? "—" : activeQuests.length} tint="bg-destructive" sub={lang === "id" ? "aktif" : "active"} />
         <StatCard icon={<Trophy className="size-6" />} label={t("leaderboard")} value={!leaderboardError && rank > 0 ? `#${rank}` : "—"} tint="bg-quest" />
       </section>
 
-      <section className="mt-6 grid gap-6 lg:grid-cols-3">
+      <section className="mt-4 grid gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-xl font-bold flex items-center gap-2"><ScrollText className="size-5 text-accent-ink" /> {t("myQuests")}</h2>
@@ -153,8 +156,11 @@ function SiswaDashboard() {
         </div>
 
         <div className="rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:p-6">
-          <h2 className="mb-4 font-display text-xl font-bold flex items-center gap-2"><Trophy className="size-5 text-coin-ink" /> {t("leaderboard")}</h2>
-          {leaderboardError ? <div role="alert" className="py-8 text-center text-sm text-destructive"><p>{lang === "id" ? "Peringkat gagal dimuat." : "Could not load ranking."}</p><Button variant="outline" className="mt-3" onClick={() => void retryLeaderboard()}>{lang === "id" ? "Coba lagi" : "Try again"}</Button></div> : leaderboardPending ? <div role="status" className="py-8 text-center text-sm text-muted-foreground">{lang === "id" ? "Memuat peringkat…" : "Loading ranking…"}</div> : leaderboard.length === 0 ? <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div> : (
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-bold flex items-center gap-2 sm:text-xl"><Trophy className="size-5 text-coin-ink" /> {t("leaderboard")}</h2>
+            <CollapseButton open={openBoard} onToggle={toggleBoard} label={lang === "id" ? "Ciutkan/buka" : "Collapse/expand"} />
+          </div>
+          {!openBoard ? null : leaderboardError ? <div role="alert" className="py-8 text-center text-sm text-destructive"><p>{lang === "id" ? "Peringkat gagal dimuat." : "Could not load ranking."}</p><Button variant="outline" className="mt-3" onClick={() => void retryLeaderboard()}>{lang === "id" ? "Coba lagi" : "Try again"}</Button></div> : leaderboardPending ? <div role="status" className="py-8 text-center text-sm text-muted-foreground">{lang === "id" ? "Memuat peringkat…" : "Loading ranking…"}</div> : leaderboard.length === 0 ? <div className="text-center py-8 text-sm text-muted-foreground">{t("empty")}</div> : (
             <ul className="space-y-2">
               {leaderboard.slice(0, 5).map((p: any, i: number) => {
                 const you = p.id === user?.id;
@@ -178,17 +184,19 @@ function SiswaDashboard() {
         </div>
       </section>
 
-      <section className="mt-8">
-        <div className="mb-4 flex items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-2xl font-bold">{lang === "id" ? "Menu Siswa" : "Student Menu"}</h2>
-            <p className="text-sm text-muted-foreground">
+      <section className="mt-6 sm:mt-8">
+        <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
+          <div className="min-w-0">
+            <h2 className="font-display text-xl font-bold sm:text-2xl">{lang === "id" ? "Menu Siswa" : "Student Menu"}</h2>
+            <p className="hidden text-sm text-muted-foreground sm:block">
               {lang === "id" ? "Akses cepat ke semua fitur belajar & sosial kamu" : "Quick access to all your learning & social features"}
             </p>
           </div>
+          <CollapseButton open={openMenu} onToggle={toggleMenu} label={lang === "id" ? "Ciutkan/buka menu" : "Collapse/expand menu"} />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {openMenu && (<>
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
           <FeatureCard to="/siswa/kelas" icon={BookOpen} title={lang === "id" ? "Kelas" : "Classes"} desc={lang === "id" ? "Lihat & gabung kelas dengan kode dari guru" : "View & join classes with a teacher code"} tint="bg-quest text-on-color" />
           <FeatureCard to="/siswa/mapel" icon={GraduationCap} title={lang === "id" ? "Mata Pelajaran & Materi" : "Subjects & Materials"} desc={lang === "id" ? "Jelajahi materi tiap mapel" : "Explore subject materials"} tint="bg-gradient-magic text-on-color" />
           <FeatureCard to="/siswa/tugas" icon={ClipboardList} title={lang === "id" ? "Tugas & Latihan" : "Tasks & Practice"} desc={lang === "id" ? "Semua misi, tugas & kuis dalam satu tempat — kerjakan, kirim & dapat XP" : "All missions, tasks & quizzes in one place — submit & earn XP"} tint="bg-accent text-accent-foreground" />
@@ -202,7 +210,7 @@ function SiswaDashboard() {
           <FeatureCard to="/siswa/leaderboard" icon={Trophy} title={lang === "id" ? "Papan Peringkat" : "Leaderboard"} desc={lang === "id" ? "Peringkat XP & beri reaksi emoji" : "XP ranking & emoji reactions"} tint="bg-gradient-magic text-on-color" />
         </div>
 
-        <div className="mt-6 rounded-3xl border-2 border-dashed border-border bg-muted/30 p-5">
+        <div className="mt-6 hidden rounded-3xl border-2 border-dashed border-border bg-muted/30 p-5 sm:block">
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <Heart className="size-4 text-destructive" />
             <span className="font-display font-semibold">{lang === "id" ? "Reaksi favorit" : "Favorite reactions"}:</span>
@@ -211,6 +219,7 @@ function SiswaDashboard() {
             ))}
           </div>
         </div>
+        </>)}
       </section>
     </DashboardShell>
   );
@@ -221,19 +230,19 @@ function FeatureCard({
 }: {
   to?: string; href?: string; icon: ComponentType<{ className?: string }>; title: string; desc: string; tint: string;
 }) {
-  const titleClass = "rounded-md font-display text-base font-bold leading-snug hover:text-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-lg";
+  const titleClass = "rounded-md font-display text-sm font-bold leading-snug hover:text-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-lg";
   return (
-    <article className="group relative h-full overflow-hidden rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-magic sm:p-5">
-      <div className="flex items-start gap-3 sm:block">
-        <div className={`grid size-11 shrink-0 place-items-center rounded-xl shadow-soft sm:mb-3 sm:size-12 ${tint}`}>
+    <article className="group relative h-full overflow-hidden rounded-2xl border-2 border-border bg-card p-3 shadow-card-rpg transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-magic sm:p-5">
+      <div className="flex flex-col items-start gap-2 sm:block">
+        <div className={`grid size-9 shrink-0 place-items-center rounded-xl shadow-soft sm:mb-3 sm:size-12 ${tint}`}>
           <Icon className="size-6" />
         </div>
-        <div className="min-w-0 flex-1 pr-4">
+        <div className="min-w-0 w-full flex-1 pr-3 sm:pr-4">
           <h3>{to ? <Link to={to} className={titleClass}>{title}</Link> : <a href={href} className={titleClass}>{title}</a>}</h3>
-          <ExpandableText className="mt-1 text-sm text-muted-foreground">{desc}</ExpandableText>
+          <ExpandableText className="mt-1 hidden text-sm text-muted-foreground sm:block">{desc}</ExpandableText>
         </div>
       </div>
-      <ArrowRight aria-hidden="true" className="absolute right-4 top-5 size-4 text-muted-foreground opacity-70 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+      <ArrowRight aria-hidden="true" className="absolute right-3 top-4 size-4 text-muted-foreground opacity-70 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
     </article>
   );
 }
