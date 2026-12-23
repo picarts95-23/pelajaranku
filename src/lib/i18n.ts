@@ -97,6 +97,7 @@ export const translations = {
   navBadges: { id: "Badge", en: "Badges", ar: "الشارات" },
   navAiPractice: { id: "Latihan AI", en: "AI Practice", ar: "تدريب الذكاء" },
   navHistory: { id: "Riwayat", en: "History", ar: "السجل" },
+  navTahsin: { id: "Modul Tahsin", en: "Tahsin Module", ar: "وحدة التحسين" },
   navProfile: { id: "Profil", en: "Profile", ar: "الملف الشخصي" },
   navTaskRequests: { id: "Permintaan Tugas", en: "Task Requests", ar: "طلبات المهام" },
   navGuide: { id: "Panduan", en: "Guide", ar: "الدليل" },

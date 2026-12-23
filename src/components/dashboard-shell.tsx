@@ -36,6 +36,7 @@ const GURU_NAV: NavItem[] = [
   { to: "/guru/bank-soal", key: "navQuestionBank", icon: Database },
   { to: "/guru/latihan-ai", key: "navAiPractice", icon: Sparkles },
   { to: "/guru/gamifikasi", key: "navGamification", icon: Trophy },
+  { to: "/modul-tahsin", key: "navTahsin", icon: BookOpenCheck },
   { to: "/guru/profil", key: "navProfile", icon: UserCircle2 },
   { to: "/panduan", key: "navGuide", icon: HelpCircle },
 ];
@@ -54,6 +55,7 @@ const SISWA_NAV: NavItem[] = [
   { to: "/siswa/badge", key: "navBadges", icon: Award },
   { to: "/siswa/riwayat", key: "navHistory", icon: History },
   { to: "/siswa/leaderboard", key: "leaderboard", icon: Trophy },
+  { to: "/modul-tahsin", key: "navTahsin", icon: BookOpenCheck },
   { to: "/siswa/profil", key: "navProfile", icon: UserCircle2 },
   { to: "/panduan", key: "navGuide", icon: HelpCircle },
 ];

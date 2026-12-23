@@ -41,6 +41,7 @@ import { Route as AuthenticatedGuruRekapTpRouteImport } from './routes/_authenti
 import { Route as AuthenticatedGuruRppRouteImport } from './routes/_authenticated/guru.rpp'
 import { Route as AuthenticatedGuruSiswaRouteImport } from './routes/_authenticated/guru.siswa'
 import { Route as AuthenticatedGuruProfilRouteImport } from './routes/_authenticated/guru.profil'
+import { Route as AuthenticatedModulTahsinRouteImport } from './routes/_authenticated/modul-tahsin'
 import { Route as AuthenticatedGuruTugasRouteImport } from './routes/_authenticated/guru.tugas'
 import { Route as AuthenticatedSiswaBadgeRouteImport } from './routes/_authenticated/siswa.badge'
 import { Route as AuthenticatedSiswaEventRouteImport } from './routes/_authenticated/siswa.event'
@@ -232,6 +233,11 @@ const AuthenticatedGuruProfilRoute = AuthenticatedGuruProfilRouteImport.update({
   path: '/guru/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedModulTahsinRoute = AuthenticatedModulTahsinRouteImport.update({
+  id: '/modul-tahsin',
+  path: '/modul-tahsin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedGuruTugasRoute = AuthenticatedGuruTugasRouteImport.update({
   id: '/guru/tugas',
   path: '/guru/tugas',
@@ -384,6 +390,7 @@ export interface FileRoutesByFullPath {
   '/guru/rpp': typeof AuthenticatedGuruRppRoute
   '/guru/siswa': typeof AuthenticatedGuruSiswaRoute
   '/guru/profil': typeof AuthenticatedGuruProfilRoute
+  '/modul-tahsin': typeof AuthenticatedModulTahsinRoute
   '/guru/tugas': typeof AuthenticatedGuruTugasRoute
   '/siswa/badge': typeof AuthenticatedSiswaBadgeRoute
   '/siswa/event': typeof AuthenticatedSiswaEventRoute
@@ -438,6 +445,7 @@ export interface FileRoutesByTo {
   '/guru/rpp': typeof AuthenticatedGuruRppRoute
   '/guru/siswa': typeof AuthenticatedGuruSiswaRoute
   '/guru/profil': typeof AuthenticatedGuruProfilRoute
+  '/modul-tahsin': typeof AuthenticatedModulTahsinRoute
   '/guru/tugas': typeof AuthenticatedGuruTugasRoute
   '/siswa/badge': typeof AuthenticatedSiswaBadgeRoute
   '/siswa/event': typeof AuthenticatedSiswaEventRoute
@@ -494,6 +502,7 @@ export interface FileRoutesById {
   '/_authenticated/guru/rpp': typeof AuthenticatedGuruRppRoute
   '/_authenticated/guru/siswa': typeof AuthenticatedGuruSiswaRoute
   '/_authenticated/guru/profil': typeof AuthenticatedGuruProfilRoute
+  '/_authenticated/modul-tahsin': typeof AuthenticatedModulTahsinRoute
   '/_authenticated/guru/tugas': typeof AuthenticatedGuruTugasRoute
   '/_authenticated/siswa/badge': typeof AuthenticatedSiswaBadgeRoute
   '/_authenticated/siswa/event': typeof AuthenticatedSiswaEventRoute
@@ -550,6 +559,7 @@ export interface FileRouteTypes {
     | '/guru/rpp'
     | '/guru/siswa'
     | '/guru/profil'
+    | '/modul-tahsin'
     | '/guru/tugas'
     | '/siswa/badge'
     | '/siswa/event'
@@ -604,6 +614,7 @@ export interface FileRouteTypes {
     | '/guru/rpp'
     | '/guru/siswa'
     | '/guru/profil'
+    | '/modul-tahsin'
     | '/guru/tugas'
     | '/siswa/badge'
     | '/siswa/event'
@@ -659,6 +670,7 @@ export interface FileRouteTypes {
     | '/_authenticated/guru/rpp'
     | '/_authenticated/guru/siswa'
     | '/_authenticated/guru/profil'
+    | '/_authenticated/modul-tahsin'
     | '/_authenticated/guru/tugas'
     | '/_authenticated/siswa/badge'
     | '/_authenticated/siswa/event'
@@ -927,6 +939,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGuruProfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/modul-tahsin': {
+      id: '/_authenticated/modul-tahsin'
+      path: '/modul-tahsin'
+      fullPath: '/modul-tahsin'
+      preLoaderRoute: typeof AuthenticatedModulTahsinRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/guru/tugas': {
       id: '/_authenticated/guru/tugas'
       path: '/guru/tugas'
@@ -1099,6 +1118,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedGuruRppRoute: typeof AuthenticatedGuruRppRoute
   AuthenticatedGuruSiswaRoute: typeof AuthenticatedGuruSiswaRoute
   AuthenticatedGuruProfilRoute: typeof AuthenticatedGuruProfilRoute
+  AuthenticatedModulTahsinRoute: typeof AuthenticatedModulTahsinRoute
   AuthenticatedGuruTugasRoute: typeof AuthenticatedGuruTugasRoute
   AuthenticatedSiswaBadgeRoute: typeof AuthenticatedSiswaBadgeRoute
   AuthenticatedSiswaEventRoute: typeof AuthenticatedSiswaEventRoute
@@ -1139,6 +1159,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedGuruRppRoute: AuthenticatedGuruRppRoute,
   AuthenticatedGuruSiswaRoute: AuthenticatedGuruSiswaRoute,
   AuthenticatedGuruProfilRoute: AuthenticatedGuruProfilRoute,
+  AuthenticatedModulTahsinRoute: AuthenticatedModulTahsinRoute,
   AuthenticatedGuruTugasRoute: AuthenticatedGuruTugasRoute,
   AuthenticatedSiswaBadgeRoute: AuthenticatedSiswaBadgeRoute,
   AuthenticatedSiswaEventRoute: AuthenticatedSiswaEventRoute,
