@@ -1,0 +1,54 @@
+name: Backup database mingguan
+
+# Jadwal: setiap Senin 03:00 WIB (Minggu 20:00 UTC). Bisa juga dijalankan manual lewat tab Actions.
+on:
+  schedule:
+    - cron: "0 20 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Pasang klien PostgreSQL 17
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y -qq postgresql-client-17
+
+      - name: Dump database (skema public + akun login)
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          test -n "$DB_URL" || { echo "Secret SUPABASE_DB_URL belum diisi"; exit 1; }
+          STAMP=$(date -u +%Y%m%d-%H%M)
+          /usr/lib/postgresql/17/bin/pg_dump "$DB_URL" \
+            --no-owner --no-privileges -n public -n auth \
+            --format=plain --file=pelajaranku-$STAMP.sql
+          gzip -9 pelajaranku-$STAMP.sql
+          ls -lh pelajaranku-$STAMP.sql.gz
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+
+      - name: Enkripsi (opsional, jika BACKUP_PASSPHRASE diisi)
+        env:
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -n "$PASS" ]; then
+            gpg --batch --yes --pinentry-mode loopback --passphrase "$PASS" \
+              --symmetric --cipher-algo AES256 "pelajaranku-$STAMP.sql.gz"
+            rm "pelajaranku-$STAMP.sql.gz"
+          fi
+          ls -lh pelajaranku-*
+
+      - name: Simpan sebagai artifact (90 hari, privat)
+        uses: actions/upload-artifact@v4
+        with:
+          name: backup-db-${{ env.STAMP }}
+          path: pelajaranku-*
+          retention-days: 90
+          if-no-files-found: error
