@@ -59,6 +59,7 @@ import { Route as AuthenticatedSiswaTugasRouteImport } from './routes/_authentic
 import { Route as ApiPublicExportStorageLinksRouteImport } from './routes/api/public/export-storage-links'
 import { Route as AuthenticatedSiswaProfilEditRouteImport } from './routes/_authenticated/siswa.profil_.edit'
 import { Route as ApiPublicHooksSyncSheetsRouteImport } from './routes/api/public/hooks/sync-sheets'
+import { Route as ApiPublicHooksCleanupSetoranRouteImport } from './routes/api/public/hooks/cleanup-setoran'
 import { Route as ApiPublicCalendarTokenIcsRouteImport } from './routes/api/public/calendar.$token.ics'
 import { Route as ApiPublicGoogleCalendarCallbackRouteImport } from './routes/api/public/google.calendar.callback'
 
@@ -332,6 +333,12 @@ const ApiPublicHooksSyncSheetsRoute =
     path: '/api/public/hooks/sync-sheets',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicHooksCleanupSetoranRoute =
+  ApiPublicHooksCleanupSetoranRouteImport.update({
+    id: '/api/public/hooks/cleanup-setoran',
+    path: '/api/public/hooks/cleanup-setoran',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicCalendarTokenIcsRoute =
   ApiPublicCalendarTokenIcsRouteImport.update({
     id: '/api/public/calendar/$token/ics',
@@ -395,6 +402,7 @@ export interface FileRoutesByFullPath {
   '/api/public/export-storage-links': typeof ApiPublicExportStorageLinksRoute
   '/siswa/profil/edit': typeof AuthenticatedSiswaProfilEditRoute
   '/api/public/hooks/sync-sheets': typeof ApiPublicHooksSyncSheetsRoute
+  '/api/public/hooks/cleanup-setoran': typeof ApiPublicHooksCleanupSetoranRoute
   '/api/public/calendar/$token/ics': typeof ApiPublicCalendarTokenIcsRoute
   '/api/public/google/calendar/callback': typeof ApiPublicGoogleCalendarCallbackRoute
 }
@@ -448,6 +456,7 @@ export interface FileRoutesByTo {
   '/api/public/export-storage-links': typeof ApiPublicExportStorageLinksRoute
   '/siswa/profil/edit': typeof AuthenticatedSiswaProfilEditRoute
   '/api/public/hooks/sync-sheets': typeof ApiPublicHooksSyncSheetsRoute
+  '/api/public/hooks/cleanup-setoran': typeof ApiPublicHooksCleanupSetoranRoute
   '/api/public/calendar/$token/ics': typeof ApiPublicCalendarTokenIcsRoute
   '/api/public/google/calendar/callback': typeof ApiPublicGoogleCalendarCallbackRoute
 }
@@ -503,6 +512,7 @@ export interface FileRoutesById {
   '/api/public/export-storage-links': typeof ApiPublicExportStorageLinksRoute
   '/_authenticated/siswa/profil_/edit': typeof AuthenticatedSiswaProfilEditRoute
   '/api/public/hooks/sync-sheets': typeof ApiPublicHooksSyncSheetsRoute
+  '/api/public/hooks/cleanup-setoran': typeof ApiPublicHooksCleanupSetoranRoute
   '/api/public/calendar/$token/ics': typeof ApiPublicCalendarTokenIcsRoute
   '/api/public/google/calendar/callback': typeof ApiPublicGoogleCalendarCallbackRoute
 }
@@ -558,6 +568,7 @@ export interface FileRouteTypes {
     | '/api/public/export-storage-links'
     | '/siswa/profil/edit'
     | '/api/public/hooks/sync-sheets'
+    | '/api/public/hooks/cleanup-setoran'
     | '/api/public/calendar/$token/ics'
     | '/api/public/google/calendar/callback'
   fileRoutesByTo: FileRoutesByTo
@@ -611,6 +622,7 @@ export interface FileRouteTypes {
     | '/api/public/export-storage-links'
     | '/siswa/profil/edit'
     | '/api/public/hooks/sync-sheets'
+    | '/api/public/hooks/cleanup-setoran'
     | '/api/public/calendar/$token/ics'
     | '/api/public/google/calendar/callback'
   id:
@@ -665,6 +677,7 @@ export interface FileRouteTypes {
     | '/api/public/export-storage-links'
     | '/_authenticated/siswa/profil_/edit'
     | '/api/public/hooks/sync-sheets'
+    | '/api/public/hooks/cleanup-setoran'
     | '/api/public/calendar/$token/ics'
     | '/api/public/google/calendar/callback'
   fileRoutesById: FileRoutesById
@@ -683,6 +696,7 @@ export interface RootRouteChildren {
   VerifyRoleRoute: typeof VerifyRoleRoute
   ApiPublicExportStorageLinksRoute: typeof ApiPublicExportStorageLinksRoute
   ApiPublicHooksSyncSheetsRoute: typeof ApiPublicHooksSyncSheetsRoute
+  ApiPublicHooksCleanupSetoranRoute: typeof ApiPublicHooksCleanupSetoranRoute
   ApiPublicCalendarTokenIcsRoute: typeof ApiPublicCalendarTokenIcsRoute
   ApiPublicGoogleCalendarCallbackRoute: typeof ApiPublicGoogleCalendarCallbackRoute
 }
@@ -1039,6 +1053,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksSyncSheetsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/hooks/cleanup-setoran': {
+      id: '/api/public/hooks/cleanup-setoran'
+      path: '/api/public/hooks/cleanup-setoran'
+      fullPath: '/api/public/hooks/cleanup-setoran'
+      preLoaderRoute: typeof ApiPublicHooksCleanupSetoranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/calendar/$token/ics': {
       id: '/api/public/calendar/$token/ics'
       path: '/api/public/calendar/$token/ics'
@@ -1153,6 +1174,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyRoleRoute: VerifyRoleRoute,
   ApiPublicExportStorageLinksRoute: ApiPublicExportStorageLinksRoute,
   ApiPublicHooksSyncSheetsRoute: ApiPublicHooksSyncSheetsRoute,
+  ApiPublicHooksCleanupSetoranRoute: ApiPublicHooksCleanupSetoranRoute,
   ApiPublicCalendarTokenIcsRoute: ApiPublicCalendarTokenIcsRoute,
   ApiPublicGoogleCalendarCallbackRoute: ApiPublicGoogleCalendarCallbackRoute,
 }

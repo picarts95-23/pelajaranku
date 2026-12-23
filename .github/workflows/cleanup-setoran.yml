@@ -1,0 +1,25 @@
+name: Hapus rekaman setoran kedaluwarsa
+
+# Setiap hari 02:00 WIB (19:00 UTC). Bisa dijalankan manual dari tab Actions.
+on:
+  schedule:
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Panggil endpoint pembersihan
+        env:
+          TOKEN: ${{ secrets.CLEANUP_TOKEN }}
+        run: |
+          test -n "$TOKEN" || { echo "Secret CLEANUP_TOKEN belum diisi"; exit 1; }
+          code=$(curl -sS -o out.json -w "%{http_code}" -X POST \
+            -H "x-cleanup-token: $TOKEN" https://pelajaranku.my.id/api/public/hooks/cleanup-setoran)
+          cat out.json; echo
+          test "$code" = "200"

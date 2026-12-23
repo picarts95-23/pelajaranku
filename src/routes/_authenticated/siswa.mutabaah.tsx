@@ -8,6 +8,7 @@ import { useLang } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { SETORAN_TYPES, setoranLabel } from "@/lib/mutabaah";
 import { RecordCard } from "./guru.mutabaah";
+import { SiswaSetoranPanel } from "@/components/setoran-suara";
 
 export const Route = createFileRoute("/_authenticated/siswa/mutabaah")({
   head: () => ({ meta: [{ title: "Mutaba'ah Tahfidz Siswa · Pelajaranku" },
@@ -50,6 +51,7 @@ function SiswaMutabaahPage() {
   return (
     <DashboardShell accent="siswa">
       <PageHeader title={lang === "id" ? "Mutaba'ah Tahfidz" : "Tahfidz Mutaba'ah"} subtitle={lang === "id" ? "Riwayat penilaian setoran hafalanmu di Halaqoh Tahfidz" : "Your Halaqoh Tahfidz assessment history"} />
+      <SiswaSetoranPanel />
       {list.length === 0 ? (
         <EmptyState message={lang === "id" ? "Belum ada penilaian Mutaba'ah dari gurumu." : "No Mutaba'ah records from your teacher yet."} />
       ) : (

@@ -15,6 +15,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useLang } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { ExportMenu } from "@/components/export-menu";
+import { GuruSetoranPanel } from "@/components/setoran-suara";
 import { SURAHS, JUZ_LIST } from "@/lib/quran-data";
 import {
   TAJWID_TOLERANCE, HELP_TOLERANCE, computeTotal, predikatOf, setoranLabel,
@@ -473,6 +474,7 @@ function GuruMutabaahPage() {
           </div>
         }
       />
+      <GuruSetoranPanel />
 
       {/* Summary strip */}
       <div className="mb-4 grid gap-3 sm:grid-cols-3">

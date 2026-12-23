@@ -7,7 +7,9 @@ type Props = {
   /** Existing recording URL (e.g. previously saved answer) */
   value?: string | null;
   /** Called with the recorded blob + an object URL whenever a new clip is captured or cleared */
-  onChange?: (data: { blob: Blob | null; url: string | null }) => void;
+  onChange?: (data: { blob: Blob | null; url: string | null; seconds?: number }) => void;
+  /** Auto-stop after this many seconds (keeps uploads small). */
+  maxSeconds?: number;
 };
 
 function fmt(s: number) {
@@ -16,7 +18,7 @@ function fmt(s: number) {
   return `${m}:${sec.toString().padStart(2, "0")}`;
 }
 
-export function VoiceRecorder({ value, onChange }: Props) {
+export function VoiceRecorder({ value, onChange, maxSeconds }: Props) {
   const { lang } = useLang();
   const [recording, setRecording] = useState(false);
   const [url, setUrl] = useState<string | null>(value ?? null);
@@ -30,6 +32,7 @@ export function VoiceRecorder({ value, onChange }: Props) {
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const secondsRef = useRef(0);
 
   useEffect(() => () => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -72,7 +75,7 @@ export function VoiceRecorder({ value, onChange }: Props) {
         }
         const newUrl = URL.createObjectURL(blob);
         setUrl(newUrl);
-        onChange?.({ blob, url: newUrl });
+        onChange?.({ blob, url: newUrl, seconds: secondsRef.current });
         streamRef.current?.getTracks().forEach((t) => t.stop());
       };
       // Flush data every second so short clips still capture audio on iOS.
@@ -80,7 +83,8 @@ export function VoiceRecorder({ value, onChange }: Props) {
       recRef.current = rec;
       setRecording(true);
       setSeconds(0);
-      timerRef.current = setInterval(() => setSeconds((s) => s + 1), 1000);
+      secondsRef.current = 0;
+      timerRef.current = setInterval(() => { secondsRef.current += 1; setSeconds((s) => s + 1); }, 1000);
     } catch (err: any) {
       const name = err?.name || "";
       const msg = err?.message || "";
@@ -99,6 +103,11 @@ export function VoiceRecorder({ value, onChange }: Props) {
       setRequesting(false);
     }
   }
+
+  useEffect(() => {
+    if (recording && maxSeconds && seconds >= maxSeconds) stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seconds, recording, maxSeconds]);
 
   function stop() {
     recRef.current?.stop();
@@ -136,7 +145,7 @@ export function VoiceRecorder({ value, onChange }: Props) {
 
         {recording && (
           <span className="inline-flex items-center gap-2 font-display text-sm font-bold text-destructive">
-            <span className="size-2 animate-pulse rounded-full bg-destructive" /> {fmt(seconds)}
+            <span className="size-2 animate-pulse rounded-full bg-destructive" /> {fmt(seconds)}{maxSeconds ? ` / ${fmt(maxSeconds)}` : ""}
           </span>
         )}
 
