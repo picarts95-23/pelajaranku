@@ -1,12 +1,14 @@
 // Membuat public/modul/tajwid-praktis.pdf dari konten yang sama dengan aplikasi.
 // Jalankan: node --experimental-strip-types scripts/build-modul-pdf.mjs  (butuh Google Chrome)
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
-const { CHAPTERS } = await import(pathToFileURL(path.join(root, "src/content/tahsin/content.ts")).href);
+const { CHAPTERS_1_2 } = await import(pathToFileURL(path.join(root, "src/content/tahsin/content.ts")).href);
+const { CHAPTERS_3_8 } = await import(pathToFileURL(path.join(root, "src/content/tahsin/bab-3-8.ts")).href);
+const CHAPTERS = [...CHAPTERS_1_2, ...CHAPTERS_3_8];
 const { DIAGRAMS } = await import(pathToFileURL(path.join(root, "src/content/tahsin/diagrams.ts")).href);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const hasAr = (s) => /[\u0600-\u06FF]/.test(s) && s.length < 14;
@@ -20,6 +22,7 @@ const block = (b) => {
     case "box": return `<div class="box ${b.kind}"><b>${esc(b.title)}</b><br>${esc(b.text)}</div>`;
     case "table": return `<table><thead><tr>${b.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${hasAr(c) ? `<span class="ar" dir="rtl" lang="ar">${esc(c)}</span>` : esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     case "svg": return `<figure>${DIAGRAMS[b.name] ?? ""}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+    case "img": return existsSync(path.join(root, "public/modul/img", b.src)) ? `<figure><img src="${pathToFileURL(path.join(root, "public/modul/img", b.src)).href}" alt="${esc(b.alt)}" style="max-width:100%">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>` : "";
     default: return "";
   }
 };

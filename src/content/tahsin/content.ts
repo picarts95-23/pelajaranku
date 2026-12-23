@@ -8,7 +8,9 @@ export type Block =
   | { t: "arab"; text: string; latin?: string; arti?: string }
   | { t: "box"; kind: "tip" | "warn" | "key"; title: string; text: string }
   | { t: "table"; head: string[]; rows: string[][] }
-  | { t: "svg"; name: string; caption?: string };
+  | { t: "svg"; name: string; caption?: string }
+  // Gambar buatan pengajar: taruh berkas di public/modul/img/. Bila berkas belum ada, blok ini tidak ditampilkan.
+  | { t: "img"; src: string; alt: string; caption?: string };
 
 export type QuizItem = { q: string; options: string[]; answer: number; why: string };
 
@@ -22,7 +24,7 @@ export type Chapter = {
   quiz: QuizItem[];
 };
 
-export const CHAPTERS: Chapter[] = [
+export const CHAPTERS_1_2: Chapter[] = [
   {
     id: "p1",
     no: "I",
@@ -210,3 +212,4 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
 ];
+

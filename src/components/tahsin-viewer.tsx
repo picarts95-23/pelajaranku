@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Download, Lightbulb, AlertTriangle, Star, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CHAPTERS, type Block, type Chapter } from "@/content/tahsin/content";
+import { CHAPTERS_1_2, type Block, type Chapter } from "@/content/tahsin/content";
+import { CHAPTERS_3_8 } from "@/content/tahsin/bab-3-8";
 import { DIAGRAMS } from "@/content/tahsin/diagrams";
 import { cn } from "@/lib/utils";
 
+const CHAPTERS: Chapter[] = [...CHAPTERS_1_2, ...CHAPTERS_3_8];
 const KEY = "pelajaranku:tahsin-bab";
 const ARABIC_FONT = "'Amiri','Noto Naskh Arabic','Traditional Arabic',serif";
 
@@ -61,6 +63,13 @@ function BlockView({ b }: { b: Block }) {
             </tbody>
           </table>
         </div>
+      );
+    case "img":
+      return (
+        <figure className="overflow-hidden rounded-2xl border-2 border-border bg-card">
+          <img src={`/modul/img/${b.src}`} alt={b.alt} loading="lazy" className="h-auto w-full" onError={(e) => { (e.currentTarget.closest("figure") as HTMLElement | null)?.style.setProperty("display", "none"); }} />
+          {b.caption && <figcaption className="px-3 py-2 text-center text-xs text-muted-foreground">{b.caption}</figcaption>}
+        </figure>
       );
     case "svg":
       return (
@@ -141,7 +150,7 @@ export function TahsinViewer() {
             <ArrowRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1" />
           </button>
         ))}
-        <p className="text-center text-xs text-muted-foreground">Bab berikutnya (Sifat Huruf, Hukum Nun Sukun dan Tanwin, Mad, dst.) menyusul.</p>
+        <p className="text-center text-xs text-muted-foreground">Bab Pendalaman akan dilengkapi sesuai buku rujukan.</p>
       </div>
     );
   }
