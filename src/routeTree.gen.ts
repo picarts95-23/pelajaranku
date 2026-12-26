@@ -22,6 +22,7 @@ import { Route as UndanganRouteImport } from './routes/undangan'
 import { Route as VerifyRoleRouteImport } from './routes/verify-role'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedPanduanRouteImport } from './routes/_authenticated/panduan'
+import { Route as AuthenticatedGameBelajarRouteImport } from './routes/_authenticated/game-belajar'
 import { Route as AuthenticatedDashboardGuruRouteImport } from './routes/_authenticated/dashboard.guru'
 import { Route as AuthenticatedDashboardSiswaRouteImport } from './routes/_authenticated/dashboard.siswa'
 import { Route as AuthenticatedGuruBankSoalRouteImport } from './routes/_authenticated/guru.bank-soal'
@@ -125,6 +126,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
 const AuthenticatedPanduanRoute = AuthenticatedPanduanRouteImport.update({
   id: '/panduan',
   path: '/panduan',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedGameBelajarRoute = AuthenticatedGameBelajarRouteImport.update({
+  id: '/game-belajar',
+  path: '/game-belajar',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDashboardGuruRoute =
@@ -365,6 +371,7 @@ export interface FileRoutesByFullPath {
   '/verify-role': typeof VerifyRoleRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/panduan': typeof AuthenticatedPanduanRoute
+  '/game-belajar': typeof AuthenticatedGameBelajarRoute
   '/dashboard/guru': typeof AuthenticatedDashboardGuruRoute
   '/dashboard/siswa': typeof AuthenticatedDashboardSiswaRoute
   '/guru/bank-soal': typeof AuthenticatedGuruBankSoalRoute
@@ -419,6 +426,7 @@ export interface FileRoutesByTo {
   '/verify-role': typeof VerifyRoleRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/panduan': typeof AuthenticatedPanduanRoute
+  '/game-belajar': typeof AuthenticatedGameBelajarRoute
   '/dashboard/guru': typeof AuthenticatedDashboardGuruRoute
   '/dashboard/siswa': typeof AuthenticatedDashboardSiswaRoute
   '/guru/bank-soal': typeof AuthenticatedGuruBankSoalRoute
@@ -475,6 +483,7 @@ export interface FileRoutesById {
   '/verify-role': typeof VerifyRoleRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/panduan': typeof AuthenticatedPanduanRoute
+  '/_authenticated/game-belajar': typeof AuthenticatedGameBelajarRoute
   '/_authenticated/dashboard/guru': typeof AuthenticatedDashboardGuruRoute
   '/_authenticated/dashboard/siswa': typeof AuthenticatedDashboardSiswaRoute
   '/_authenticated/guru/bank-soal': typeof AuthenticatedGuruBankSoalRoute
@@ -531,6 +540,7 @@ export interface FileRouteTypes {
     | '/verify-role'
     | '/admin'
     | '/panduan'
+    | '/game-belajar'
     | '/dashboard/guru'
     | '/dashboard/siswa'
     | '/guru/bank-soal'
@@ -585,6 +595,7 @@ export interface FileRouteTypes {
     | '/verify-role'
     | '/admin'
     | '/panduan'
+    | '/game-belajar'
     | '/dashboard/guru'
     | '/dashboard/siswa'
     | '/guru/bank-soal'
@@ -640,6 +651,7 @@ export interface FileRouteTypes {
     | '/verify-role'
     | '/_authenticated/admin'
     | '/_authenticated/panduan'
+    | '/_authenticated/game-belajar'
     | '/_authenticated/dashboard/guru'
     | '/_authenticated/dashboard/siswa'
     | '/_authenticated/guru/bank-soal'
@@ -792,6 +804,13 @@ declare module '@tanstack/react-router' {
       path: '/panduan'
       fullPath: '/panduan'
       preLoaderRoute: typeof AuthenticatedPanduanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/game-belajar': {
+      id: '/_authenticated/game-belajar'
+      path: '/game-belajar'
+      fullPath: '/game-belajar'
+      preLoaderRoute: typeof AuthenticatedGameBelajarRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard/guru': {
@@ -1080,6 +1099,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedPanduanRoute: typeof AuthenticatedPanduanRoute
+  AuthenticatedGameBelajarRoute: typeof AuthenticatedGameBelajarRoute
   AuthenticatedDashboardGuruRoute: typeof AuthenticatedDashboardGuruRoute
   AuthenticatedDashboardSiswaRoute: typeof AuthenticatedDashboardSiswaRoute
   AuthenticatedGuruBankSoalRoute: typeof AuthenticatedGuruBankSoalRoute
@@ -1120,6 +1140,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedPanduanRoute: AuthenticatedPanduanRoute,
+  AuthenticatedGameBelajarRoute: AuthenticatedGameBelajarRoute,
   AuthenticatedDashboardGuruRoute: AuthenticatedDashboardGuruRoute,
   AuthenticatedDashboardSiswaRoute: AuthenticatedDashboardSiswaRoute,
   AuthenticatedGuruBankSoalRoute: AuthenticatedGuruBankSoalRoute,

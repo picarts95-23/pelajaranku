@@ -3,8 +3,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LogOut, Compass, LayoutDashboard, BookOpen, Users, ScrollText, CalendarCheck,
   NotebookPen, CalendarDays, Database, Trophy, Sword, GraduationCap, Award, Menu, X, UserCircle2, History,
-  Library, BarChart3, ArrowLeft, BookOpenCheck, Megaphone, Inbox, HelpCircle, Sparkles,
-} from "lucide-react";
+  Library, BarChart3, ArrowLeft, BookOpenCheck, Megaphone, Inbox, HelpCircle, Sparkles, Gamepad2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -37,6 +36,7 @@ const GURU_NAV: NavItem[] = [
   { to: "/guru/bank-soal", key: "navQuestionBank", icon: Database },
   { to: "/guru/latihan-ai", key: "navAiPractice", icon: Sparkles },
   { to: "/guru/gamifikasi", key: "navGamification", icon: Trophy },
+  { to: "/game-belajar", key: "navGame", icon: Gamepad2 },
   { to: "/guru/profil", key: "navProfile", icon: UserCircle2 },
   { to: "/panduan", key: "navGuide", icon: HelpCircle },
 ];
@@ -55,6 +55,7 @@ const SISWA_NAV: NavItem[] = [
   { to: "/siswa/badge", key: "navBadges", icon: Award },
   { to: "/siswa/riwayat", key: "navHistory", icon: History },
   { to: "/siswa/leaderboard", key: "leaderboard", icon: Trophy },
+  { to: "/game-belajar", key: "navGame", icon: Gamepad2 },
   { to: "/siswa/profil", key: "navProfile", icon: UserCircle2 },
   { to: "/panduan", key: "navGuide", icon: HelpCircle },
 ];
