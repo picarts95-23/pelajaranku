@@ -48,13 +48,6 @@ export const CHAPTERS_3_8: Chapter[] = [
         { t: "arab", text: "سِرَاط · صِرَاط", latin: "sirāth · shirāth", arti: "Beda arti bila salah: bacalah ص dengan tebal." },
       ] },
     ],
-    quiz: [
-      { q: "Huruf yang selalu dibaca tebal adalah huruf …", options: ["Hams", "Isti'la", "Qalqalah", "Idzlaq"], answer: 1, why: "Huruf isti'la (خ ص ض غ ط ق ظ) selalu tebal." },
-      { q: "Huruf qalqalah adalah …", options: ["ق ط ب ج د", "ص ز س", "ل ر", "ن م"], answer: 0, why: "Jembatan penghafal: قُطْبُ جَدٍّ." },
-      { q: "Sifat shafir (berdesis) dimiliki huruf …", options: ["ص ز س", "ل ر", "ب م", "ف و"], answer: 0, why: "Shafir: ص ز س." },
-      { q: "Lawan dari isti'la adalah …", options: ["Infitah", "Istifal", "Ishmat", "Jahr"], answer: 1, why: "Isti'la (naik) berlawanan dengan istifal (turun)." },
-      { q: "Ghunnah (dengung) terdapat pada huruf …", options: ["ن dan م", "ب dan م", "ل dan ر", "ق dan ك"], answer: 0, why: "Ghunnah dimiliki nun dan mim." },
-    ],
   },
 
   /* ================== IV. HUKUM NUN SUKUN DAN TANWIN ================== */
@@ -104,13 +97,6 @@ export const CHAPTERS_3_8: Chapter[] = [
         { t: "list", items: ["مِنْ عِلْمٍ → izhar halqi", "مِنْ وَلِيٍّ → idgham bighunnah", "مِنْ لَدُنْهُ → idgham bilaghunnah", "مِنْ بَعْدِ → iqlab", "مِنْ قَبْلُ → ikhfa haqiqi"] },
       ] },
     ],
-    quiz: [
-      { q: "Nun sukun bertemu huruf ب hukumnya …", options: ["Izhar", "Iqlab", "Ikhfa", "Idgham"], answer: 1, why: "Nun sukun/tanwin bertemu ba = iqlab." },
-      { q: "Huruf idgham bighunnah adalah …", options: ["ل ر", "ي ن م و", "ء ه ع ح غ خ", "ب"], answer: 1, why: "Jembatan penghafal: يَنْمُو." },
-      { q: "Jumlah huruf ikhfa haqiqi adalah …", options: ["4", "6", "15", "28"], answer: 2, why: "Ikhfa haqiqi memiliki 15 huruf." },
-      { q: "Pada kata الدُّنْيَا nun sukun dibaca …", options: ["Idgham bighunnah", "Izhar (satu kata)", "Iqlab", "Ikhfa"], answer: 1, why: "Nun sukun dan ya dalam satu kata dibaca izhar." },
-      { q: "Panjang dengung nun/mim bertasydid sekitar …", options: ["1 ketukan", "2 ketukan", "4 ketukan", "6 ketukan"], answer: 1, why: "Ghunnah musyaddadah sekitar dua ketukan." },
-    ],
   },
 
   /* ======================== V. HUKUM MIM SUKUN ======================== */
@@ -134,11 +120,6 @@ export const CHAPTERS_3_8: Chapter[] = [
         { t: "box", kind: "warn", title: "Hati-hati bertemu و dan ف", text: "Mim sukun sebelum و atau ف sering tersamar. Rapatkan bibir sejenak sebelum membaca و atau ف agar tetap jelas, jangan dikaburkan menjadi ikhfa." },
         { t: "arab", text: "هُمْ فِيهَا · أَنْتُمْ وَ", latin: "hum fīhā · antum wa" },
       ] },
-    ],
-    quiz: [
-      { q: "Mim sukun bertemu ب hukumnya …", options: ["Izhar syafawi", "Ikhfa syafawi", "Idgham mimi", "Iqlab"], answer: 1, why: "Mim sukun + ba = ikhfa syafawi." },
-      { q: "Mim sukun bertemu mim dibaca …", options: ["Izhar", "Ikhfa", "Idgham mimi", "Qalqalah"], answer: 2, why: "Itu idgham mimi (mutamatsilain)." },
-      { q: "Mim sukun bertemu huruf selain ب dan م dibaca …", options: ["Samar", "Jelas (izhar syafawi)", "Lebur", "Mad"], answer: 1, why: "Izhar syafawi: jelas tanpa dengung." },
     ],
   },
 
@@ -165,11 +146,6 @@ export const CHAPTERS_3_8: Chapter[] = [
         ] },
         { t: "box", kind: "warn", title: "Cocokkan dengan buku", text: "Rincian huruf pada idgham naqish berbeda-beda antarbuku. Gunakan daftar dari buku rujukan guru." },
       ] },
-    ],
-    quiz: [
-      { q: "Dua huruf yang makhraj dan sifatnya sama disebut …", options: ["Mutamatsilain", "Mutajanisain", "Mutaqaribain", "Mutabaidain"], answer: 0, why: "Mutamatsilain: sama makhraj dan sifat." },
-      { q: "قَدْ تَّبَيَّنَ termasuk idgham …", options: ["Mutamatsilain", "Mutajanisain", "Mutaqaribain", "Bighunnah"], answer: 1, why: "Dal dan ta: makhraj sama, sifat beda." },
-      { q: "Idgham yang sebagian sifat huruf pertamanya masih terdengar disebut …", options: ["Kamil", "Naqish", "Shaghir", "Kabir"], answer: 1, why: "Itu idgham naqish." },
     ],
   },
 
@@ -210,13 +186,6 @@ export const CHAPTERS_3_8: Chapter[] = [
         { t: "box", kind: "key", title: "Aturan panjang", text: "Jika dua mad bertemu dalam satu bacaan, samakan panjangnya. Misalnya bila mad jaiz dibaca 4, mad jaiz lain dalam ayat itu juga 4." },
       ] },
     ],
-    quiz: [
-      { q: "Mad yang wajib dibaca 6 harakat adalah mad …", options: ["Thabi'i", "Lazim", "Badal", "Jaiz munfashil"], answer: 1, why: "Mad lazim selalu 6 harakat." },
-      { q: "جَاءَ termasuk mad …", options: ["Badal", "Wajib muttashil", "Lin", "Jaiz munfashil"], answer: 1, why: "Mad dan hamzah dalam satu kata." },
-      { q: "آمَنُوا termasuk mad …", options: ["Badal", "Wajib muttashil", "Shilah kubra", "'Aridh lis sukun"], answer: 0, why: "Hamzah mendahului huruf mad." },
-      { q: "Panjang mad ashliy adalah …", options: ["2 harakat", "4 harakat", "5 harakat", "6 harakat"], answer: 0, why: "Mad ashliy dibaca dua harakat." },
-      { q: "Mad yang terjadi karena waqaf pada huruf akhir disebut mad …", options: ["Lazim", "Badal", "'Aridh lis sukun", "Muttashil"], answer: 2, why: "Sukun yang datang karena waqaf = 'aridh lis sukun." },
-    ],
   },
 
   /* ========================== VIII. HUKUM RA ========================== */
@@ -246,11 +215,6 @@ export const CHAPTERS_3_8: Chapter[] = [
         { t: "p", text: "Pada kata فِرْقٍ (ra sukun setelah kasrah, lalu huruf isti'la yang berharakat kasrah) boleh dibaca tipis atau tebal." },
         { t: "box", kind: "warn", title: "Cocokkan dengan buku", text: "Pembahasan rinci ra waqaf dan kasus khusus lainnya berbeda tingkat kedalamannya antarbuku. Ikuti buku rujukan guru." },
       ] },
-    ],
-    quiz: [
-      { q: "Ra berharakat kasrah dibaca …", options: ["Tebal", "Tipis", "Boleh keduanya", "Mad"], answer: 1, why: "Ra berkasrah selalu tipis." },
-      { q: "أَرْسَلَ: ra sukun setelah fathah dibaca …", options: ["Tebal", "Tipis", "Boleh keduanya", "Dengung"], answer: 0, why: "Ra sukun setelah fathah = tafkhim." },
-      { q: "فِرْعَوْنَ: ra sukun setelah kasrah asli dan tanpa isti'la dibaca …", options: ["Tebal", "Tipis", "Qalqalah", "Ikhfa"], answer: 1, why: "Ra sukun setelah kasrah asli = tarqiq." },
     ],
   },
 
@@ -286,10 +250,6 @@ export const CHAPTERS_3_8: Chapter[] = [
       { id: "menyusul", title: "4. Materi yang Menyusul", blocks: [
         { t: "box", kind: "key", title: "Menunggu materi dari buku", text: "Mengenal nabr serta kaidah mad jaiz dari Jalur Thayyibatun Nasyr perlu mengikuti penjelasan buku rujukan secara tepat. Kirim halaman yang boleh dipakai agar bab ini dilengkapi." },
       ] },
-    ],
-    quiz: [
-      { q: "Tanda waqaf yang berarti 'jangan berhenti' adalah …", options: ["مـ", "لا", "ج", "صلى"], answer: 1, why: "لا berarti jangan berhenti." },
-      { q: "Jumlah tempat saktah yang disebut pada pelajaran ini adalah …", options: ["1", "2", "4", "6"], answer: 2, why: "Al-Kahf: 1, Yasin: 52, Al-Qiyamah: 27, Al-Muthaffifin: 14." },
     ],
   },
 ];

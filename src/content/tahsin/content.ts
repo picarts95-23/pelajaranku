@@ -10,9 +10,10 @@ export type Block =
   | { t: "table"; head: string[]; rows: string[][] }
   | { t: "svg"; name: string; caption?: string }
   // Gambar buatan pengajar: taruh berkas di public/modul/img/. Bila berkas belum ada, blok ini tidak ditampilkan.
-  | { t: "img"; src: string; alt: string; caption?: string };
+  | { t: "img"; src: string; alt: string; caption?: string }
+  // Daftar contoh bacaan: tiap baris berisi teks Arab dan keterangan (hukum/sumber).
+  | { t: "contoh"; title?: string; rows: [string, string][] };
 
-export type QuizItem = { q: string; options: string[]; answer: number; why: string };
 
 export type Section = { id: string; title: string; blocks: Block[] };
 export type Chapter = {
@@ -21,7 +22,6 @@ export type Chapter = {
   title: string;
   goals: string[];
   sections: Section[];
-  quiz: QuizItem[];
 };
 
 export const CHAPTERS_1_2: Chapter[] = [
@@ -98,12 +98,6 @@ export const CHAPTERS_1_2: Chapter[] = [
           { t: "box", kind: "key", title: "Pegangan", text: "Cepat bukan berarti boleh asal. Saat belajar, pilih tartil agar makhraj dan hukum tajwid terdengar jelas." },
         ],
       },
-    ],
-    quiz: [
-      { q: "Basmalah dibaca di awal setiap surat, kecuali …", options: ["Al-Fatihah", "At-Taubah", "Al-Baqarah", "Al-Ikhlas"], answer: 1, why: "Surat At-Taubah tidak dibuka dengan basmalah." },
-      { q: "Bacaan 'A'ūdzu billāhi minasy-syaithānir-rajīm' disebut …", options: ["Basmalah", "Tahmid", "Isti'adzah", "Takbir"], answer: 2, why: "Itu isti'adzah, permohonan perlindungan dari setan." },
-      { q: "Tempo bacaan yang tenang dan jelas, dipakai untuk bacaan dan setoran sehari-hari, disebut …", options: ["Hadr", "Tadwir", "Tahqiq", "Tartil"], answer: 3, why: "Tartil adalah tempo tenang dan jelas." },
-      { q: "Cara yang TIDAK dibolehkan di antara dua surat adalah …", options: ["Semuanya disambung", "Basmalah disambung dengan awal surat kedua", "Akhir surat disambung basmalah lalu berhenti di basmalah", "Berhenti di akhir surat dan berhenti di basmalah"], answer: 2, why: "Menyambung akhir surat dengan basmalah lalu berhenti di basmalah keliru." },
     ],
   },
   {
@@ -202,13 +196,6 @@ export const CHAPTERS_1_2: Chapter[] = [
           { t: "arab", text: "إِنَّ  ·  ثُمَّ", latin: "inna · tsumma", arti: "Tahan dengung sekitar dua ketukan." },
         ],
       },
-    ],
-    quiz: [
-      { q: "Berapa jumlah tempat keluar huruf (makhraj) menurut pembagian umum?", options: ["5", "10", "17", "28"], answer: 2, why: "Lima daerah yang dirinci menjadi 17 tempat." },
-      { q: "Huruf ع dan ح keluar dari …", options: ["Pangkal tenggorokan", "Tengah tenggorokan", "Ujung tenggorokan", "Pangkal lidah"], answer: 1, why: "Ain dan ha keluar dari tengah tenggorokan." },
-      { q: "Daerah dengan makhraj terbanyak adalah …", options: ["Al-Jauf", "Al-Halq", "Al-Lisan", "Asy-Syafatain"], answer: 2, why: "Al-Lisan memiliki 10 tempat dan 18 huruf." },
-      { q: "Huruf ب dan م keluar dari …", options: ["Dua bibir", "Pangkal hidung", "Tengah lidah", "Rongga mulut"], answer: 0, why: "Keduanya keluar dari dua bibir yang bertemu rapat." },
-      { q: "Tempat keluarnya ghunnah (dengung) adalah …", options: ["Al-Jauf", "Al-Halq", "Al-Khaisyum", "Al-Lisan"], answer: 2, why: "Ghunnah keluar dari pangkal hidung (al-khaisyum)." },
     ],
   },
 ];
