@@ -58,6 +58,8 @@ function GuruBankSoalPage() {
   const [filterGrade, setFilterGrade] = useState("all");
   const [filterCategory, setFilterCategory] = useState("all");
   const [filterType, setFilterType] = useState("all");
+  const [groupBy, setGroupBy] = useState<"none" | "subject" | "category">("none");
+  const [limit, setLimit] = useState(15);
   const [importOpen, setImportOpen] = useState(false);
   const [importText, setImportText] = useState("");
   const [importPreview, setImportPreview] = useState<{ questions: BQ[]; warnings: string[] } | null>(null);
@@ -202,6 +204,10 @@ function GuruBankSoalPage() {
     }
     return true;
   });
+  useEffect(() => { setLimit(15); }, [search, filterGrade, filterCategory, filterType, groupBy]);
+  const groupKey = (q: any) => (groupBy === "subject" ? (q.subject || "Tanpa mapel") : groupBy === "category" ? (EXAM_CATEGORIES.find((c) => c.value === (q.exam_category ?? "harian"))?.[lang === "id" ? "id" : "en"] ?? "Lainnya") : "");
+  const orderedItems2 = groupBy === "none" ? filteredItems : [...filteredItems].sort((a: any, b: any) => groupKey(a).localeCompare(groupKey(b), "id"));
+  const visibleItems = orderedItems2.slice(0, limit);
 
   return (
     <DashboardShell accent="guru">
@@ -461,6 +467,14 @@ function GuruBankSoalPage() {
                 {ALL_TYPES.map((tp) => <SelectItem key={tp} value={tp}>{TYPE_LABEL(tp, lang)}</SelectItem>)}
               </SelectContent>
             </Select>
+            <Select value={groupBy} onValueChange={(v) => setGroupBy(v as any)}>
+              <SelectTrigger className="h-9 w-auto min-w-[9rem]"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">{lang === "id" ? "Tanpa kelompok" : "No grouping"}</SelectItem>
+                <SelectItem value="subject">{lang === "id" ? "Per mapel" : "By subject"}</SelectItem>
+                <SelectItem value="category">{lang === "id" ? "Per kategori" : "By category"}</SelectItem>
+              </SelectContent>
+            </Select>
             {(search || filterGrade !== "all" || filterCategory !== "all" || filterType !== "all") && (
               <Button size="sm" variant="ghost" onClick={() => { setSearch(""); setFilterGrade("all"); setFilterCategory("all"); setFilterType("all"); }}>
                 <X className="size-4" /> {lang === "id" ? "Reset" : "Reset"}
@@ -473,10 +487,13 @@ function GuruBankSoalPage() {
             <EmptyState message={lang === "id" ? "Tidak ada soal yang cocok dengan filter." : "No questions match the filters."} />
           ) : (
           <div className="space-y-3">
-          {filteredItems.map((q: any) => {
+          {visibleItems.map((q: any, idx: number) => {
             const isSel = selected.includes(q.id);
+            const showHead = groupBy !== "none" && (idx === 0 || groupKey(visibleItems[idx - 1]) !== groupKey(q));
             return (
-              <div key={q.id} className={`rounded-2xl border-2 bg-card p-4 shadow-card-rpg transition ${isSel ? "border-quest" : "border-border"}`}>
+              <div key={q.id}>
+              {showHead && <h3 className="mb-2 mt-3 border-b-2 border-border pb-1 font-display text-sm font-bold text-primary-ink">{groupKey(q)} <span className="font-normal text-muted-foreground">({filteredItems.filter((x: any) => groupKey(x) === groupKey(q)).length})</span></h3>}
+              <div className={`rounded-2xl border-2 bg-card p-4 shadow-card-rpg transition ${isSel ? "border-quest" : "border-border"}`}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-3 min-w-0">
                     <button type="button" onClick={() => toggleSel(q.id)} aria-label="select"
@@ -499,8 +516,13 @@ function GuruBankSoalPage() {
                       </div>
                       <p className="mt-2 font-display font-semibold">{q.question}</p>
                       {q.image_url && <MediaViewer mediaType="image" mediaUrl={q.image_url} />}
-                      {q.options && <ul className="mt-2 ml-4 list-disc text-sm text-muted-foreground">{(q.options as string[]).map((o, i) => <li key={i}>{o}</li>)}</ul>}
-                      {q.answer && !q.halaqoh_kind && <div className="mt-2 text-xs"><span className="font-display font-bold text-xp-ink">{t("answer")}:</span> {q.answer}</div>}
+                      {(q.options || (q.answer && !q.halaqoh_kind)) && (
+                        <details className="mt-2 rounded-lg bg-muted/30 px-3 py-1.5 text-sm">
+                          <summary className="cursor-pointer font-display text-xs font-semibold text-muted-foreground">{lang === "id" ? "Lihat pilihan & kunci" : "Show options & key"}</summary>
+                          {q.options && <ul className="mt-1.5 ml-4 list-disc text-muted-foreground">{(q.options as string[]).map((o, i) => <li key={i}>{o}</li>)}</ul>}
+                          {q.answer && !q.halaqoh_kind && <div className="mt-1.5 text-xs"><span className="font-display font-bold text-xp-ink">{t("answer")}:</span> {q.answer}</div>}
+                        </details>
+                      )}
                       <LinkBadges quizLink={q.quiz_link} gameLink={q.game_link} />
                     </div>
                   </div>
@@ -511,8 +533,14 @@ function GuruBankSoalPage() {
 
                 </div>
               </div>
+              </div>
             );
           })}
+          {orderedItems2.length > limit && (
+            <div className="pt-1 text-center">
+              <Button variant="outline" onClick={() => setLimit((l) => l + 15)}>{lang === "id" ? `Tampilkan lebih banyak (${orderedItems2.length - limit} lagi)` : `Show more (${orderedItems2.length - limit} left)`}</Button>
+            </div>
+          )}
         </div>
           )}
         </>

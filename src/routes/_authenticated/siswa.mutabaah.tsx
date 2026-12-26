@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { scopeNow } from "@/lib/semester";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpenCheck, Sparkles } from "lucide-react";
 import { DashboardShell, PageHeader, EmptyState } from "@/components/dashboard-shell";
@@ -34,6 +35,7 @@ function SiswaMutabaahPage() {
     queryFn: async () => (await scopeNow((supabase as any).from("tahfidz_mutabaah").select("*, classes(name)")).order("session_date", { ascending: false })).data ?? [],
   });
 
+  const [limit, setLimit] = useState(10);
   const list = records as any[];
   const avg = list.length ? Math.round(list.reduce((s, r) => s + (r.total_score ?? 0), 0) / list.length) : null;
 
@@ -80,7 +82,10 @@ function SiswaMutabaahPage() {
             </div>
           )}
           <div className="space-y-3">
-            {list.map((r) => <RecordCard key={r.id} r={r} lang={lang} />)}
+            {list.slice(0, limit).map((r) => <RecordCard key={r.id} r={r} lang={lang} />)}
+            {list.length > limit && (
+              <div className="text-center"><Button variant="outline" onClick={() => setLimit((n) => n + 10)}>{lang === "id" ? `Tampilkan lebih banyak (${list.length - limit} lagi)` : `Show more (${list.length - limit} left)`}</Button></div>
+            )}
           </div>
         </>
       )}

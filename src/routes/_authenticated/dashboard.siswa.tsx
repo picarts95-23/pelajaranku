@@ -34,6 +34,7 @@ function SiswaDashboard() {
   const { t, lang } = useLang();
   const [openMenu, toggleMenu] = useCollapsed("siswa-menu");
   const [openBoard, toggleBoard] = useCollapsed("siswa-board");
+  const [openRekap, toggleRekap] = useCollapsed("siswa-rekap", false);
 
   useEffect(() => {
     if (!loading && role && role !== "siswa") navigate({ to: role === "admin" ? "/admin" : "/dashboard/guru" });
@@ -178,11 +179,15 @@ function SiswaDashboard() {
         </div>
       </section>
 
-      <section className="mt-6">
-        <RekapNilaiSiswa compact />
-        <div className="mt-3 flex justify-end">
-          <Link to="/siswa/nilai"><Button size="sm" variant="ghost">{lang === "id" ? "Lihat rekap lengkap" : "View full recap"} →</Button></Link>
+      <section className="mt-6 rounded-3xl border-2 border-border bg-card p-3.5 shadow-card-rpg sm:p-5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold sm:text-xl"><GraduationCap className="size-5 text-accent-ink" /> {lang === "id" ? "Ringkasan Nilai" : "Grade Summary"}</h2>
+          <div className="flex items-center gap-1">
+            <Link to="/siswa/nilai"><Button size="sm" variant="ghost">{lang === "id" ? "Nilai Saya" : "My grades"} →</Button></Link>
+            <CollapseButton open={openRekap} onToggle={toggleRekap} label={lang === "id" ? "Ciutkan/buka ringkasan nilai" : "Collapse/expand grade summary"} />
+          </div>
         </div>
+        {openRekap ? <div className="mt-3"><RekapNilaiSiswa compact /></div> : <p className="mt-1 text-sm text-muted-foreground">{lang === "id" ? "Ketuk panah untuk melihat ringkasan, atau buka Nilai Saya untuk detail lengkap." : "Tap the arrow for a summary, or open My grades for details."}</p>}
       </section>
 
       <section className="mt-6 sm:mt-8">

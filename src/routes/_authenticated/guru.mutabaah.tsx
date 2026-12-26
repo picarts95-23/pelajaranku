@@ -275,6 +275,7 @@ function GuruMutabaahPage() {
     });
   }, [records, filterClass, filterDate, filterType, search]);
 
+  const [dayLimit, setDayLimit] = useState(7);
   // Group filtered records by date for scannable daily overview.
   const grouped = useMemo(() => {
     const g = new Map<string, any[]>();
@@ -580,20 +581,25 @@ function GuruMutabaahPage() {
       ) : filtered.length === 0 ? (
         <EmptyState message={lang === "id" ? "Tidak ada catatan sesuai filter." : "No records match your filter."} />
       ) : (
-        <div className="space-y-5">
-          {grouped.map(([date, rows]) => (
-            <section key={date}>
-              <div className="mb-2 flex items-center justify-between">
+        <div className="space-y-3">
+          {grouped.slice(0, dayLimit).map(([date, rows], gi) => (
+            <details key={date} open={gi < 2} className="group rounded-2xl border-2 border-border bg-card/50 p-2 sm:p-3">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-1 py-1">
                 <h3 className="font-display text-sm font-bold text-foreground">
                   {format(new Date(date), "EEEE, dd MMM yyyy")}
                 </h3>
-                <span className="text-xs text-muted-foreground">{rows.length} {lang === "id" ? "setoran" : "sessions"}</span>
+                <span className="text-xs text-muted-foreground">{rows.length} {lang === "id" ? "setoran" : "sessions"} ▾</span>
+              </summary>
+              <div className="mt-2 space-y-2">
+                {rows.map((r: any) => <RecordCard key={r.id} r={r} lang={lang} onEdit={() => startEdit(r)} onDelete={() => { if (confirm(lang === "id" ? "Hapus catatan ini?" : "Delete this record?")) deleteMut.mutate(r.id); }} showStudent />)}
               </div>
-              <div className="space-y-2">
-                {rows.map((r: any) => <RecordCard key={r.id} r={r} lang={lang} onEdit={() => startEdit(r)} onDelete={() => deleteMut.mutate(r.id)} showStudent />)}
-              </div>
-            </section>
+            </details>
           ))}
+          {grouped.length > dayLimit && (
+            <div className="text-center">
+              <Button variant="outline" onClick={() => setDayLimit((n) => n + 7)}>{lang === "id" ? `Tampilkan hari sebelumnya (${grouped.length - dayLimit} hari lagi)` : `Show earlier days (${grouped.length - dayLimit} left)`}</Button>
+            </div>
+          )}
         </div>
       )}
     </DashboardShell>
@@ -670,8 +676,9 @@ export function RecordCard({ r, lang, onEdit, onDelete, showStudent }: { r: any;
   const helpsOver = r.kelancaran_helps > HELP_TOLERANCE;
   const isIqro = (r.session_type ?? "").toLowerCase().startsWith("iqro");
   const letters = (r.iqro_letters ?? []) as string[];
+  const [detail, setDetail] = useState(false);
   return (
-    <div className="rounded-2xl border-2 border-border bg-card p-4 shadow-card-rpg">
+    <div className="rounded-2xl border-2 border-border bg-card p-3 shadow-card-rpg sm:p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
           <div className={`grid size-10 shrink-0 place-items-center rounded-xl text-on-color ${isIqro ? "bg-linear-to-br from-theme-amber-500 to-theme-orange-600" : "bg-gradient-magic"}`}>
@@ -715,12 +722,15 @@ export function RecordCard({ r, lang, onEdit, onDelete, showStudent }: { r: any;
           {onDelete && <Button size="icon" variant="ghost" onClick={onDelete} title={lang === "id" ? "Hapus" : "Delete"}><Trash2 className="size-4 text-destructive" /></Button>}
         </div>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
+      <button type="button" onClick={() => setDetail((d) => !d)} aria-expanded={detail} className="mt-2 text-xs font-display font-semibold text-primary-ink hover:underline">
+        {detail ? (lang === "id" ? "Sembunyikan rincian ▴" : "Hide details ▴") : (lang === "id" ? "Lihat rincian nilai ▾" : "Show details ▾")}
+      </button>
+      {detail && <><div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs">
         <Metric label="Tajwid" value={r.tajwid_score} extra={`${r.tajwid_errors} ${lang === "id" ? "salah" : "err"}`} warn={tajwidOver} />
         <Metric label={lang === "id" ? "Kelancaran" : "Fluency"} value={r.kelancaran_score} extra={`${r.kelancaran_helps} ${lang === "id" ? "bantuan" : "help"}`} warn={helpsOver} />
         <Metric label="Fashohah & Adab" value={r.fashohah_score} extra={[r.adab_aurat ? "🧕" : "", r.adab_focus ? "🎯" : "", r.adab_etika ? "🤝" : ""].filter(Boolean).join(" ")} />
       </div>
-      {r.notes && <p className="mt-2 rounded-lg bg-muted/40 px-3 py-2 text-xs text-muted-foreground">{r.notes}</p>}
+      {r.notes && <p className="mt-2 rounded-lg bg-muted/40 px-3 py-2 text-xs text-muted-foreground">{r.notes}</p>}</>}
     </div>
   );
 }
