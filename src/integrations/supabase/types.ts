@@ -792,6 +792,7 @@ export type Database = {
           created_at: string
           description: string
           id: string
+          indicators: string[]
           sort_order: number
           subject: string
           teacher_id: string
@@ -803,6 +804,7 @@ export type Database = {
           created_at?: string
           description: string
           id?: string
+          indicators?: string[]
           sort_order?: number
           subject: string
           teacher_id: string
@@ -814,6 +816,7 @@ export type Database = {
           created_at?: string
           description?: string
           id?: string
+          indicators?: string[]
           sort_order?: number
           subject?: string
           teacher_id?: string
