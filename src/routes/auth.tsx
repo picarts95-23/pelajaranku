@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { signInWithIdentifier } from "@/lib/login-id.functions";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { motion } from "framer-motion";
@@ -127,8 +128,16 @@ function AuthPage() {
         navigate({ to: "/loading", search: { role: "siswa" } });
         return;
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
+        if (email.includes("@")) {
+          const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+          if (error) throw error;
+        } else {
+          // Nama akun / nama lengkap: dicocokkan ke email di server.
+          const res = await signInWithIdentifier({ data: { identifier: email, password } });
+          if (!res.ok) throw new Error(res.error);
+          const { error } = await supabase.auth.setSession({ access_token: res.access_token, refresh_token: res.refresh_token });
+          if (error) throw error;
+        }
         setFailedAttempts(0);
         await refresh();
         toast.success(lang === "id" ? "Selamat datang kembali!" : "Welcome back!");
@@ -141,7 +150,7 @@ function AuthPage() {
         const next = failedAttempts + 1;
         setFailedAttempts(next);
         if (next >= 3) {
-          setResetEmail(email);
+          setResetEmail(email.includes("@") ? email : "");
           setForgotOpen(true);
           toast.error(lang === "id"
             ? "Sudah 3 kali gagal. Silakan atur ulang kata sandi Anda."
@@ -292,7 +301,9 @@ function AuthPage() {
                 )}
               </>
             )}
-            <Field label={t("email")} type="email" value={email} onChange={setEmail} required placeholder="you@school.edu" />
+            {mode === "login"
+              ? <Field label={lang === "id" ? "Email atau Nama Akun" : "Email or Username"} value={email} onChange={setEmail} required placeholder={lang === "id" ? "email / nama akun / nama lengkap" : "email / username / full name"} />
+              : <Field label={t("email")} type="email" value={email} onChange={setEmail} required placeholder="you@school.edu" />}
             <Field label={t("password")} type="password" value={password} onChange={setPassword} required placeholder="••••••••" />
 
             {mode === "login" && (
