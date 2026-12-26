@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarDays, Plus, Trash2, MapPin, Copy, Check, ExternalLink, List, LayoutGrid, RefreshCw, CheckCircle2, AlertCircle, Pencil } from "lucide-react";
-import { MonthCalendar } from "@/components/month-calendar";
+import { MonthCalendar, EVENT_CATEGORIES, categoryOf } from "@/components/month-calendar";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -44,9 +44,9 @@ function GuruEventPage() {
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
-  const [form, setForm] = useState({ class_id: "", title: "", description: "", location: "", start_at: "", end_at: "", quiz_link: "", game_link: "" });
+  const [form, setForm] = useState({ category: "kelas", class_id: "", title: "", description: "", location: "", start_at: "", end_at: "", quiz_link: "", game_link: "" });
 
-  const emptyForm = () => ({ class_id: "", title: "", description: "", location: "", start_at: "", end_at: "", quiz_link: "", game_link: "" });
+  const emptyForm = () => ({ category: "kelas", class_id: "", title: "", description: "", location: "", start_at: "", end_at: "", quiz_link: "", game_link: "" });
   const toLocalDateTime = (value?: string | null) => value ? format(new Date(value), "yyyy-MM-dd'T'HH:mm") : "";
 
   const openNew = () => {
@@ -64,7 +64,8 @@ function GuruEventPage() {
   const openEdit = (event: any) => {
     setEditingId(event.id);
     setForm({
-      class_id: event.class_id,
+      category: event.category ?? "kelas",
+      class_id: event.class_id ?? "",
       title: event.title,
       description: event.description ?? "",
       location: event.location ?? "",
@@ -85,6 +86,7 @@ function GuruEventPage() {
     setEditingId(null);
     const date = programItemDate({ month: p.month, weeks: p.weeks, academic_year: p.academic_year });
     setForm({
+      category: "kelas",
       class_id: p.class_id ?? "",
       title: p.material,
       description: [p.sourceTitle, p.subject, p.note, p.hours ? `Alokasi ${p.hours} jam` : null].filter(Boolean).join(" · "),
@@ -111,9 +113,10 @@ function GuruEventPage() {
 
   const saveMut = useMutation({
     mutationFn: async () => {
-      if (!user || !form.class_id || !form.title || !form.start_at) throw new Error(t("required"));
+      if (!user || !form.title || !form.start_at || (form.category === "kelas" && !form.class_id)) throw new Error(t("required"));
       const values = {
-        class_id: form.class_id, title: form.title,
+        category: form.category,
+        class_id: form.category === "kelas" ? form.class_id : null, title: form.title,
         description: form.description || null, location: form.location || null,
         start_at: new Date(form.start_at).toISOString(),
         end_at: form.end_at ? new Date(form.end_at).toISOString() : null,
@@ -198,12 +201,32 @@ function GuruEventPage() {
             <DialogContent>
               <DialogHeader><DialogTitle>{editingId ? (lang === "id" ? "Edit Kegiatan" : "Edit Event") : t("newEvent")}</DialogTitle></DialogHeader>
               <div className="space-y-3">
+                <div><Label>{lang === "id" ? "Jenis kegiatan" : "Event type"}</Label>
+                  <div className="mt-1 grid gap-2">
+                    {EVENT_CATEGORIES.map((c) => (
+                      <button key={c.value} type="button" onClick={() => setForm({ ...form, category: c.value })}
+                        className={`flex items-center gap-2 rounded-xl border-2 p-2 text-left text-sm transition ${form.category === c.value ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50"}`}>
+                        <span className={`size-3 shrink-0 rounded-full ${c.dot}`} />
+                        <span>
+                          <span className="block font-display font-bold">{lang === "id" ? c.id : c.en}</span>
+                          <span className="block text-[11px] text-muted-foreground">
+                            {c.value === "umum" && (lang === "id" ? "Terlihat oleh semua guru & siswa" : "Visible to everyone")}
+                            {c.value === "sekolah" && (lang === "id" ? "PTS, PAS, bagi rapor, kemah, libur sekolah — terlihat semua kelas" : "Exams, report day, camp — visible to all classes")}
+                            {c.value === "kelas" && (lang === "id" ? "Timeline praktik/karya, outing — hanya kelas terpilih" : "Only the selected class")}
+                          </span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {form.category === "kelas" && (
                 <div><Label>{t("navClasses")}</Label>
                   <Select value={form.class_id} onValueChange={(v) => setForm({ ...form, class_id: v })}>
                     <SelectTrigger><SelectValue placeholder={t("selectClass")} /></SelectTrigger>
                     <SelectContent>{classes.map((c: any) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
+                )}
                 <div><Label>{t("title")}</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
                 <div><Label>{t("description")}</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
                 <div><Label>{t("location")}</Label><Input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} /></div>
@@ -278,7 +301,7 @@ function GuruEventPage() {
               if (event) openEdit(event);
             }}
             events={events.map((e: any) => ({
-              id: e.id, title: e.title, start_at: e.start_at, end_at: e.end_at, className: e.classes?.name ?? null,
+              id: e.id, title: e.title, start_at: e.start_at, end_at: e.end_at, className: e.classes?.name ?? null, category: e.category,
             }))}
           />
         </TabsContent>
@@ -293,7 +316,7 @@ function GuruEventPage() {
                       <div className="grid size-12 place-items-center rounded-xl bg-gradient-quest text-quest-foreground"><CalendarDays className="size-5" /></div>
                       <div>
                         <div className="font-display font-bold">{e.title}</div>
-                        <div className="text-xs text-muted-foreground">{e.classes?.name} · {format(new Date(e.start_at), "dd MMM yyyy HH:mm")}</div>
+                        <div className="text-xs text-muted-foreground"><span className={`mr-1 rounded-full px-1.5 py-0.5 font-display font-bold ${categoryOf(e.category).chip}`}>{lang === "id" ? categoryOf(e.category).id.split(" / ")[0] : categoryOf(e.category).en}</span>{e.classes?.name} · {format(new Date(e.start_at), "dd MMM yyyy HH:mm")}</div>
                         {e.location && <div className="mt-1 flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="size-3" />{e.location}</div>}
                       </div>
                     </div>

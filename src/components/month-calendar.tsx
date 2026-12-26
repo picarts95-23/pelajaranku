@@ -11,7 +11,19 @@ export type CalendarEvent = {
   end_at?: string | null;
   className?: string | null;
   color?: string;
+  /** 'umum' | 'sekolah' | 'kelas' */
+  category?: string | null;
 };
+
+export const EVENT_CATEGORIES = [
+  { value: "umum", id: "Umum", en: "General", dot: "bg-primary", chip: "bg-primary/15 text-primary" },
+  { value: "sekolah", id: "Kegiatan Sekolah / Kalender Pendidikan", en: "School / Academic calendar", dot: "bg-theme-amber-500", chip: "bg-theme-amber-500/20 text-theme-amber-700 dark:text-theme-amber-400" },
+  { value: "kelas", id: "Kegiatan Per Kelas", en: "Class activity", dot: "bg-quest", chip: "bg-quest/15 text-quest-ink" },
+] as const;
+
+export function categoryOf(value?: string | null) {
+  return EVENT_CATEGORIES.find((c) => c.value === value) ?? EVENT_CATEGORIES[2];
+}
 
 type Props = {
   events: CalendarEvent[];
@@ -128,8 +140,8 @@ export function MonthCalendar({ events, onSelectEvent, onAddOnDay, lang = "id" a
                 ))}
                 {dayEvents.slice(0, 2).map((e) => (
                   <div key={e.id} className="min-w-0" title={e.title}>
-                    <span className="block size-1.5 rounded-full bg-quest sm:hidden" />
-                    <span className="hidden truncate rounded bg-quest/15 px-1 py-0.5 text-[10px] font-display font-bold text-quest-ink sm:block">• {e.title}</span>
+                    <span className={`block size-1.5 rounded-full sm:hidden ${categoryOf(e.category).dot}`} />
+                    <span className={`hidden truncate rounded px-1 py-0.5 text-[10px] font-display font-bold sm:block ${categoryOf(e.category).chip}`}>• {e.title}</span>
                   </div>
                 ))}
                 {(dayEvents.length + dayHolidays.length) > 0 && <span className="w-full text-[9px] font-semibold text-muted-foreground sm:hidden">{dayEvents.length + dayHolidays.length} {lang === "id" ? "agenda" : "items"}</span>}
@@ -142,7 +154,9 @@ export function MonthCalendar({ events, onSelectEvent, onAddOnDay, lang = "id" a
 
       {/* Legend */}
       <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-quest" /> {lang === "id" ? "Kegiatan Anda" : "Your event"}</span>
+        {EVENT_CATEGORIES.map((c) => (
+          <span key={c.value} className="inline-flex items-center gap-1.5"><span className={`size-2.5 rounded-full ${c.dot}`} /> {lang === "id" ? c.id : c.en}</span>
+        ))}
         <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-destructive" /> {lang === "id" ? "Libur / Hari Raya" : "Holiday"}</span>
         <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-muted-foreground/40" /> {lang === "id" ? "Bulan lain" : "Other month"}</span>
       </div>
@@ -177,13 +191,14 @@ export function MonthCalendar({ events, onSelectEvent, onAddOnDay, lang = "id" a
               onClick={() => onSelectEvent?.(e.id)}
               className="mt-1 flex w-full items-start gap-2 rounded-lg border border-border bg-card p-2 text-left hover:bg-muted/50"
             >
-              <span className="mt-1 size-2 shrink-0 rounded-full bg-quest" />
+              <span className={`mt-1 size-2 shrink-0 rounded-full ${categoryOf(e.category).dot}`} />
               <div className="min-w-0 flex-1">
                 <div className="font-display text-sm font-bold leading-snug">{e.title}</div>
                 <div className="text-[11px] text-muted-foreground">
                   {format(new Date(e.start_at), "HH:mm")}
                   {e.end_at ? `–${format(new Date(e.end_at), "HH:mm")}` : ""}
                   {e.className ? ` · ${e.className}` : ""}
+                  {` · ${lang === "id" ? categoryOf(e.category).id : categoryOf(e.category).en}`}
                 </div>
               </div>
             </button>

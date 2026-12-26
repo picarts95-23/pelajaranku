@@ -599,7 +599,8 @@ export type Database = {
       }
       events: {
         Row: {
-          class_id: string
+          category: string
+          class_id: string | null
           created_at: string
           description: string | null
           end_at: string | null
@@ -614,7 +615,8 @@ export type Database = {
           updated_at: string
         }
         Insert: {
-          class_id: string
+          category?: string
+          class_id?: string | null
           created_at?: string
           description?: string | null
           end_at?: string | null
@@ -629,7 +631,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          class_id?: string
+          category?: string
+          class_id?: string | null
           created_at?: string
           description?: string | null
           end_at?: string | null

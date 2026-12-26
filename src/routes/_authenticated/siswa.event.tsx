@@ -6,7 +6,7 @@ import { CalendarDays, MapPin } from "lucide-react";
 import { format } from "date-fns";
 import { DashboardShell, PageHeader, EmptyState } from "@/components/dashboard-shell";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { MonthCalendar } from "@/components/month-calendar";
+import { MonthCalendar, categoryOf } from "@/components/month-calendar";
 import { useAuth } from "@/lib/auth-context";
 import { useLang } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -64,7 +64,7 @@ function SiswaEventPage() {
           <MonthCalendar
             lang={lang}
             events={events.map((e: any) => ({
-              id: e.id, title: e.title, start_at: e.start_at, end_at: e.end_at, className: e.classes?.name ?? null,
+              id: e.id, title: e.title, start_at: e.start_at, end_at: e.end_at, className: e.classes?.name ?? null, category: e.category,
             }))}
           />
         </TabsContent>
@@ -81,7 +81,7 @@ function SiswaEventPage() {
                     <div className="min-w-0">
                       <div className="font-display font-bold">{e.title}</div>
                       <div className="text-xs text-muted-foreground">
-                        {e.classes?.name} · {format(new Date(e.start_at), "dd MMM yyyy HH:mm")}
+                        <span className={`mr-1 rounded-full px-1.5 py-0.5 font-display font-bold ${categoryOf(e.category).chip}`}>{lang === "id" ? categoryOf(e.category).id.split(" / ")[0] : categoryOf(e.category).en}</span>{e.classes?.name} · {format(new Date(e.start_at), "dd MMM yyyy HH:mm")}
                       </div>
                       {e.location && (
                         <div className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
