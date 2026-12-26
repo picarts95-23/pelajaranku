@@ -55,6 +55,12 @@ function GuruEventPage() {
     setOpen(true);
   };
 
+  const openNewOnDay = (date: string) => {
+    setEditingId(null);
+    setForm({ ...emptyForm(), start_at: `${date}T07:30`, end_at: `${date}T09:00` });
+    setOpen(true);
+  };
+
   const openEdit = (event: any) => {
     setEditingId(event.id);
     setForm({
@@ -266,6 +272,7 @@ function GuruEventPage() {
         <TabsContent value="calendar" className="mt-0">
           <MonthCalendar
             lang={lang}
+            onAddOnDay={openNewOnDay}
             onSelectEvent={(id) => {
               const event = events.find((item: any) => item.id === id);
               if (event) openEdit(event);

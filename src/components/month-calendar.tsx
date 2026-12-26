@@ -16,6 +16,8 @@ export type CalendarEvent = {
 type Props = {
   events: CalendarEvent[];
   onSelectEvent?: (id: string) => void;
+  /** Tombol "Tambah kegiatan" pada hari terpilih (hanya untuk guru). */
+  onAddOnDay?: (isoDate: string) => void;
   lang?: string;
 };
 
@@ -29,7 +31,7 @@ function toISODate(d: Date) {
   return `${y}-${m}-${day}`;
 }
 
-export function MonthCalendar({ events, onSelectEvent, lang = "id" as string }: Props) {
+export function MonthCalendar({ events, onSelectEvent, onAddOnDay, lang = "id" as string }: Props) {
   const [cursor, setCursor] = useState(() => startOfMonth(new Date()));
   const [selected, setSelected] = useState<Date | null>(new Date());
 
@@ -148,8 +150,13 @@ export function MonthCalendar({ events, onSelectEvent, lang = "id" as string }: 
       {/* Detail hari terpilih */}
       {selected && (
         <div className="mt-3 rounded-xl border-2 border-border bg-background p-3">
-          <div className="mb-2 font-display font-bold">
-            {format(selected, "EEEE, dd MMMM yyyy")}
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="font-display font-bold">{format(selected, "EEEE, dd MMMM yyyy")}</div>
+            {onAddOnDay && (
+              <Button size="sm" variant="outline" onClick={() => onAddOnDay(toISODate(selected))}>
+                + {lang === "id" ? "Tambah kegiatan" : "Add event"}
+              </Button>
+            )}
           </div>
           {selectedHolidays.length === 0 && selectedEvents.length === 0 && (
             <div className="text-xs text-muted-foreground">

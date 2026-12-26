@@ -1,8 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { ArrowLeft, Check, Loader2, Save, Sparkles } from "lucide-react";
+import { ArrowLeft, Camera, Check, Loader2, Save, Sparkles, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { DashboardShell } from "@/components/dashboard-shell";
@@ -17,6 +17,10 @@ import { useLang } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { SISWA_CHARACTERS, GURU_CHARACTERS, getCharacterByKey } from "@/lib/character-roster";
 import { getIslamicAvatar } from "@/lib/islamic-avatar";
+import { compressAvatar } from "@/lib/image-compress";
+
+const MAX_PICK_BYTES = 15 * 1024 * 1024;
+const isUploadedPhoto = (url?: string | null) => !!url && url.includes("/avatars/");
 
 export const Route = createFileRoute("/_authenticated/siswa/profil_/edit")({
   head: () => ({ meta: [{ title: "Atur Profil & Karakter Siswa · Pelajaranku" },
@@ -82,7 +86,54 @@ function EditProfil() {
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
 
   const selectedChar = getCharacterByKey(form.character_key) ?? null;
-  const previewSrc = selectedChar?.src ?? getIslamicAvatar(user?.id ?? form.full_name, role === "guru" ? "guru" : "siswa");
+  // Foto unggahan tetap dipakai selama karakter tidak diganti.
+  const characterChanged = (form.character_key || "") !== (((profile as any)?.character_key as string | null) ?? "");
+  const keepPhoto = isUploadedPhoto(profile?.avatar_url) && !characterChanged;
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+
+  const onPickPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !user) return;
+    if (file.size > MAX_PICK_BYTES) return toast.error(lang === "id" ? "Foto terlalu besar (maks 15 MB)" : "Photo too large (max 15 MB)");
+    setUploading(true);
+    try {
+      const { blob, ext } = await compressAvatar(file);
+      const path = `${user.id}/avatar.${ext}`;
+      await supabase.storage.from("avatars").remove([`${user.id}/avatar.${ext === "webp" ? "jpg" : "webp"}`]);
+      const { error: upErr } = await supabase.storage.from("avatars").upload(path, blob, { upsert: true, contentType: blob.type, cacheControl: "3600" });
+      if (upErr) throw upErr;
+      const { data } = supabase.storage.from("avatars").getPublicUrl(path);
+      const { error } = await supabase.from("profiles").update({ avatar_url: `${data.publicUrl}?v=${Date.now()}` } as any).eq("id", user.id);
+      if (error) throw error;
+      await refresh();
+      toast.success(lang === "id" ? "Foto profil diperbarui" : "Photo updated");
+    } catch (err: any) {
+      toast.error(err?.message ?? (lang === "id" ? "Gagal mengunggah foto" : "Upload failed"));
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const removePhoto = async () => {
+    if (!user) return;
+    setUploading(true);
+    try {
+      await supabase.storage.from("avatars").remove([`${user.id}/avatar.webp`, `${user.id}/avatar.jpg`]);
+      const fallback = getCharacterByKey((profile as any)?.character_key ?? null)?.src ?? null;
+      const { error } = await supabase.from("profiles").update({ avatar_url: fallback } as any).eq("id", user.id);
+      if (error) throw error;
+      await refresh();
+      toast.success(lang === "id" ? "Foto dihapus" : "Photo removed");
+    } catch (err: any) {
+      toast.error(err?.message ?? "Error");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const previewSrc = keepPhoto ? (profile!.avatar_url as string) : selectedChar?.src ?? getIslamicAvatar(user?.id ?? form.full_name, role === "guru" ? "guru" : "siswa");
 
   const saveMut = useMutation({
     mutationFn: async (values: FormState) => {
@@ -100,7 +151,7 @@ function EditProfil() {
         motto: parsed.motto || null,
         bio: parsed.bio || null,
         character_key: parsed.character_key || null,
-        avatar_url: chosen?.src ?? (profile?.avatar_url ?? null),
+        avatar_url: keepPhoto ? profile!.avatar_url : chosen?.src ?? (profile?.avatar_url ?? null),
       };
       const { error } = await supabase.from("profiles").update(payload as any).eq("id", user.id);
       if (error) throw error;
@@ -157,6 +208,24 @@ function EditProfil() {
           </div>
         </div>
       </motion.section>
+
+      <section className="mt-4 flex flex-col items-center gap-3 rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg sm:flex-row sm:p-5">
+        <div className="text-center sm:text-left">
+          <div className="font-display font-bold">{lang === "id" ? "Foto profil" : "Profile photo"}</div>
+          <p className="text-xs text-muted-foreground">{lang === "id" ? "Pakai fotomu sendiri (otomatis diperkecil ±30 KB), atau pilih karakter di bawah." : "Use your own photo (auto-shrunk), or pick a character below."}</p>
+        </div>
+        <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPickPhoto} />
+        <div className="flex flex-wrap justify-center gap-2 sm:ml-auto">
+          <Button type="button" size="sm" disabled={uploading} onClick={() => fileRef.current?.click()}>
+            {uploading ? <Loader2 className="mr-1 size-4 animate-spin" /> : <Camera className="mr-1 size-4" />} {lang === "id" ? "Ganti foto" : "Change photo"}
+          </Button>
+          {isUploadedPhoto(profile?.avatar_url) && (
+            <Button type="button" size="sm" variant="outline" disabled={uploading} onClick={removePhoto}>
+              <Trash2 className="mr-1 size-4" /> {lang === "id" ? "Hapus" : "Remove"}
+            </Button>
+          )}
+        </div>
+      </section>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <section className="rounded-3xl border-2 border-border bg-card p-6 shadow-card-rpg">

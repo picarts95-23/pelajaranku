@@ -61,6 +61,8 @@ export function resolveAvatar(
     | undefined,
   role: "siswa" | "guru" | null | undefined,
 ): string {
+  // Foto unggahan pengguna (bucket avatars) lebih diutamakan daripada karakter.
+  if (p?.avatar_url && p.avatar_url.includes("/avatars/")) return p.avatar_url;
   const chosen = getCharacterByKey(p?.character_key);
   if (chosen) return chosen.src;
   if (p?.avatar_url) return p.avatar_url;
