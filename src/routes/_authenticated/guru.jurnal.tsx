@@ -21,6 +21,7 @@ import { hasProgramPrefill, takeProgramPrefill } from "@/lib/program-templates";
 import { AiPasteDialog } from "@/components/ai-paste-dialog";
 import { PROMPT_JURNAL, parseJournalEntries, type ImportJournalEntry } from "@/lib/doc-import";
 import { StudentProgressDocs } from "@/components/student-progress-docs";
+import { TpManager } from "@/components/tp-manager";
 
 export const Route = createFileRoute("/_authenticated/guru/jurnal")({
   head: () => ({
@@ -95,11 +96,13 @@ function GuruDokumenPage() {
         <TabsList className="flex w-full flex-wrap">
           <TabsTrigger value="prota">{lang === "id" ? "Program Tahunan" : "Annual"}</TabsTrigger>
           <TabsTrigger value="prosem">{lang === "id" ? "Program Semester" : "Semester"}</TabsTrigger>
+          <TabsTrigger value="tp">{lang === "id" ? "Tujuan Pembelajaran (TP)" : "Learning Objectives"}</TabsTrigger>
           <TabsTrigger value="jurnal">{lang === "id" ? "Jurnal Guru" : "Journal"}</TabsTrigger>
           <TabsTrigger value="perkembangan">{lang === "id" ? "Perkembangan & Rapor" : "Progress & Reports"}</TabsTrigger>
         </TabsList>
         <TabsContent value="prota" className="mt-4"><ProgramPanel kind="annual" /></TabsContent>
         <TabsContent value="prosem" className="mt-4"><ProgramPanel kind="semester" /></TabsContent>
+        <TabsContent value="tp" className="mt-4"><TpManager /></TabsContent>
         <TabsContent value="jurnal" className="mt-4"><JournalSection /></TabsContent>
         <TabsContent value="perkembangan" className="mt-4"><StudentProgressDocs /></TabsContent>
       </Tabs>

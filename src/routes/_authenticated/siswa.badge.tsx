@@ -37,13 +37,17 @@ function SiswaBadgePage() {
     },
   });
 
+  // Badge yang sudah diraih tampil lebih dulu, lalu yang masih terkunci (urut syarat XP).
+  const sortedBadges = badges
+    .map((b: any) => ({ b, isEarned: earned.includes(b.id) || (b.xp_requirement > 0 && (profile?.xp ?? 0) >= b.xp_requirement) }))
+    .sort((x: any, y: any) => Number(y.isEarned) - Number(x.isEarned) || (x.b.xp_requirement ?? 0) - (y.b.xp_requirement ?? 0));
+
   return (
     <DashboardShell accent="siswa">
       <PageHeader title={t("navBadges")} subtitle={lang === "id" ? "Koleksi lencana yang sudah kamu raih" : "Your earned achievements"} />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {badges.map((b: any) => {
-          const isEarned = earned.includes(b.id) || (b.xp_requirement > 0 && (profile?.xp ?? 0) >= b.xp_requirement);
+        {sortedBadges.map(({ b, isEarned }) => {
           return (
             <div key={b.id} className={`rounded-2xl border-2 p-5 text-center shadow-card-rpg transition ${isEarned ? "border-coin bg-card" : "border-border bg-muted/30"}`}>
               <div className={`mx-auto grid size-20 place-items-center rounded-full text-4xl ${isEarned ? "bg-gradient-magic text-on-color shadow-magic" : "bg-muted text-muted-foreground"}`}>

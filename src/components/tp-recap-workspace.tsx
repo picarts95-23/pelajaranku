@@ -1,19 +1,17 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
-import { BookOpenCheck, ChevronDown, Copy, Pencil, Plus, Save, Sparkles, Trash2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { BookOpenCheck, ChevronDown, Copy, Pencil, Save } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { ExportMenu } from "@/components/export-menu";
 import { TpFields } from "@/components/tp-fields";
 import { useAuth } from "@/lib/auth-context";
 import { supabase } from "@/integrations/supabase/client";
 import { adabRowsFromDraft, computeTpRecap, tpShares, validateTpWeights, validateWeights, type Weights } from "@/lib/tp-recap";
-import { draftObjectives } from "@/lib/tp-ai.functions";
 import { applyStudentProgress, type ProgressRecord } from "@/lib/student-progress";
 import { StudentProgressEditor } from "@/components/student-progress-editor";
 
@@ -33,14 +31,10 @@ export function TpRecapWorkspace({ classId, subject, className, students }: {
 }) {
   const { user } = useAuth();
   const qc = useQueryClient();
-  const draftFn = useServerFn(draftObjectives);
   const [weights, setWeights] = useState<Weights>({ sumatif: 60, adab: 20, absensi: 20 });
   const [adabDraft, setAdabDraft] = useState<Record<string, number | "">>({});
   const [openStudent, setOpenStudent] = useState<string | null>(null);
   const [editStudent, setEditStudent] = useState<string | null>(null);
-  const [newTp, setNewTp] = useState({ code: "", description: "" });
-  const [ai, setAi] = useState({ grade: "", topic: "", count: 5 });
-  const [drafts, setDrafts] = useState<{ code: string; description: string }[]>([]);
 
   const { data: savedWeights } = useQuery({
     queryKey: ["grade-weights", user?.id], enabled: !!user,
@@ -104,7 +98,6 @@ export function TpRecapWorkspace({ classId, subject, className, students }: {
     return list.length ? Math.round(list.reduce((sum, a) => sum + a.score, 0) / list.length) : null;
   };
 
-  const invalidateTp = () => qc.invalidateQueries({ queryKey: ["learning-objectives"] });
   const saveWeights = useMutation({
     mutationFn: async () => {
       if (weightError) throw new Error(weightError);
@@ -123,37 +116,6 @@ export function TpRecapWorkspace({ classId, subject, className, students }: {
       if (error) throw error;
     },
     onSuccess: () => { toast.success("Nilai adab disimpan"); qc.invalidateQueries({ queryKey: ["rekap-adab"] }); },
-    onError: (e: Error) => toast.error(e.message),
-  });
-  const addTps = useMutation({
-    mutationFn: async (list: { code: string; description: string }[]) => {
-      const base = objectives.length;
-      const { error } = await supabase.from("learning_objectives").insert(list.map((o, i) => ({ teacher_id: user!.id, class_id: classId, subject, code: o.code.trim() || `TP${base + i + 1}`, description: o.description.trim(), sort_order: base + i })));
-      if (error) throw error;
-    },
-    onSuccess: () => { toast.success("TP disimpan"); setNewTp({ code: "", description: "" }); setDrafts([]); invalidateTp(); },
-    onError: (e: Error) => toast.error(e.message),
-  });
-  const updateTp = useMutation({
-    mutationFn: async (o: { id: string; code: string; description: string }) => {
-      const { error } = await supabase.from("learning_objectives").update({ code: o.code, description: o.description }).eq("id", o.id);
-      if (error) throw error;
-    },
-    onSuccess: () => { toast.success("TP diperbarui"); invalidateTp(); },
-    onError: (e: Error) => toast.error(e.message),
-  });
-  const deleteTp = useMutation({
-    mutationFn: async (id: string) => { const { error } = await supabase.from("learning_objectives").delete().eq("id", id); if (error) throw error; },
-    onSuccess: invalidateTp,
-    onError: (e: Error) => toast.error(e.message),
-  });
-  const genAi = useMutation({
-    mutationFn: async () => {
-      const r = await draftFn({ data: { subject, grade: ai.grade || className, topic: ai.topic, count: ai.count } });
-      if (r.error) throw new Error(r.error);
-      return r.objectives;
-    },
-    onSuccess: (list) => setDrafts(list.map((o, i) => ({ ...o, code: `TP${objectives.length + i + 1}` }))),
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -193,9 +155,9 @@ export function TpRecapWorkspace({ classId, subject, className, students }: {
 
           <section className="border-t border-border pt-4">
             <h2 className="font-display text-lg font-bold">Tujuan Pembelajaran</h2>
-            <div className="mt-3 space-y-2">{objectives.map((o) => <TpRow key={o.id + o.code + o.description} o={o} onSave={(v) => updateTp.mutate(v)} onDelete={() => deleteTp.mutate(o.id)} />)}{!objectives.length && <p className="text-sm text-muted-foreground">Belum ada TP. Tambahkan manual atau buat draft dengan AI.</p>}</div>
-            <div className="mt-3 grid gap-2 sm:grid-cols-[6rem_1fr_auto]"><Input placeholder={`TP${objectives.length + 1}`} value={newTp.code} onChange={(e) => setNewTp({ ...newTp, code: e.target.value })} /><Input placeholder="Deskripsi TP" value={newTp.description} onChange={(e) => setNewTp({ ...newTp, description: e.target.value })} /><Button onClick={() => addTps.mutate([newTp])} disabled={!newTp.description.trim()}><Plus className="size-4" /> Tambah</Button></div>
-            <details className="mt-3 rounded-xl border border-dashed border-border p-3"><summary className="cursor-pointer font-display font-semibold"><Sparkles className="mr-2 inline size-4 text-primary-ink" />Buat draft TP dengan AI</summary><div className="mt-3 grid gap-2 sm:grid-cols-[1fr_6rem]"><Input placeholder="Kelas/Fase (opsional)" value={ai.grade} onChange={(e) => setAi({ ...ai, grade: e.target.value })} /><Input type="number" min={1} max={10} value={ai.count} onChange={(e) => setAi({ ...ai, count: Number(e.target.value) })} aria-label="Jumlah TP" /></div><Textarea className="mt-2" placeholder="Materi atau Capaian Pembelajaran (CP)" value={ai.topic} onChange={(e) => setAi({ ...ai, topic: e.target.value })} /><Button className="mt-2" variant="outline" onClick={() => genAi.mutate()} disabled={genAi.isPending}><Sparkles className="size-4" /> {genAi.isPending ? "Membuat..." : "Buat Draft TP"}</Button>{drafts.length > 0 && <div className="mt-3 space-y-2">{drafts.map((d, i) => <div key={i} className="grid gap-2 sm:grid-cols-[6rem_1fr_auto]"><Input value={d.code} onChange={(e) => setDrafts(drafts.map((x, j) => j === i ? { ...x, code: e.target.value } : x))} /><Input value={d.description} onChange={(e) => setDrafts(drafts.map((x, j) => j === i ? { ...x, description: e.target.value } : x))} /><Button size="icon" variant="ghost" aria-label="Buang draft" onClick={() => setDrafts(drafts.filter((_, j) => j !== i))}><Trash2 className="size-4 text-destructive" /></Button></div>)}<Button onClick={() => addTps.mutate(drafts.filter((d) => d.description.trim()))}><Save className="size-4" /> Simpan Semua Draft</Button></div>}</details>
+            <p className="text-sm text-muted-foreground">TP dibuat dan diedit di menu Dokumen Pembelajaran (tab TP). Di sini tugas dan nilai manual cukup dihubungkan ke TP yang tersedia.</p>
+            <div className="mt-3 space-y-1.5">{objectives.map((o) => <div key={o.id} className="rounded-xl bg-muted/40 px-3 py-2 text-sm"><span className="font-display font-bold">{o.code}</span> · {o.description}</div>)}{!objectives.length && <p className="text-sm text-muted-foreground">Belum ada TP untuk mapel ini.</p>}</div>
+            <Link to="/guru/jurnal" className="mt-3 inline-flex items-center gap-2 rounded-xl border-2 border-border bg-card px-3 py-2 font-display text-sm font-bold hover:border-primary"><BookOpenCheck className="size-4" /> Kelola TP di Dokumen Pembelajaran</Link>
           </section>
           <TaggedAssessments subject={subject} classId={classId} objectives={objectives} assignments={assignments as any[]} onSaved={() => qc.invalidateQueries({ queryKey: ["tp-assignments"] })} />
         </div>
@@ -229,12 +191,6 @@ export function TpRecapWorkspace({ classId, subject, className, students }: {
   );
 }
 
-function TpRow({ o, onSave, onDelete }: { o: Objective; onSave: (v: { id: string; code: string; description: string }) => void; onDelete: () => void }) {
-  const [code, setCode] = useState(o.code);
-  const [desc, setDesc] = useState(o.description);
-  const dirty = code !== o.code || desc !== o.description;
-  return <div className="grid gap-2 sm:grid-cols-[6rem_1fr_auto_auto]"><Input value={code} onChange={(e) => setCode(e.target.value)} aria-label="Kode TP" /><Input value={desc} onChange={(e) => setDesc(e.target.value)} aria-label="Deskripsi TP" /><Button size="sm" variant="outline" disabled={!dirty || !desc.trim()} onClick={() => onSave({ id: o.id, code, description: desc })}><Save className="size-4" /></Button><Button size="icon" variant="ghost" aria-label="Hapus TP" onClick={onDelete}><Trash2 className="size-4 text-destructive" /></Button></div>;
-}
 
 function TaggedAssessments({ subject, classId, objectives, assignments, onSaved }: { subject: string; classId: string; objectives: Objective[]; assignments: TaggedA[]; onSaved: () => void }) {
   const [edit, setEdit] = useState<TaggedA | null>(null);
