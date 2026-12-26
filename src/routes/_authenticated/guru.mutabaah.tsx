@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester, scopeNow } from "@/lib/semester";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookOpenCheck, Plus, Trash2, AlertTriangle, CheckCircle2, Search, Filter, Pencil } from "lucide-react";
@@ -85,6 +86,7 @@ const emptyForm = (): MForm => ({
 
 function GuruMutabaahPage() {
   const { user, role, loading } = useAuth();
+  const { semester, classIds } = useSemester();
   const navigate = useNavigate();
   const { lang } = useLang();
   const qc = useQueryClient();
@@ -102,8 +104,8 @@ function GuruMutabaahPage() {
   useEffect(() => { if (!loading && role && role !== "guru") navigate({ to: role === "admin" ? "/admin" : "/dashboard/siswa" }); }, [role, loading, navigate]);
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name").order("name")).data ?? [],
+    queryKey: ["classes-list", user?.id, semester], enabled: !!user,
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").order("name")).data ?? [],
   });
 
   const { data: classStudents = [] } = useQuery({
@@ -120,7 +122,7 @@ function GuruMutabaahPage() {
   const { data: records = [] } = useQuery({
     queryKey: ["mutabaah", user?.id], enabled: !!user,
     queryFn: async () => {
-      const { data } = await (supabase as any).from("tahfidz_mutabaah").select("*, classes(name)").order("session_date", { ascending: false });
+      const { data } = await scopeNow((supabase as any).from("tahfidz_mutabaah").select("*, classes(name)")).order("session_date", { ascending: false });
       const rows = (data ?? []) as any[];
       const ids = Array.from(new Set(rows.map((r) => r.student_id)));
       if (ids.length === 0) return rows;

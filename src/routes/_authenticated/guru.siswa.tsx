@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Search, Trophy, Coins, Star, Eye, BookOpen, UserPlus, Loader2 } from "lucide-react";
@@ -46,6 +47,7 @@ type StudentRow = {
 
 function GuruSiswaPage() {
   const { user, role, loading } = useAuth();
+  const { semester, classIds } = useSemester();
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const qc = useQueryClient();
@@ -60,10 +62,10 @@ function GuruSiswaPage() {
   }, [role, loading, navigate]);
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id],
+    queryKey: ["classes-list", user?.id, semester],
     enabled: !!user,
     queryFn: async () => {
-      const { data } = await supabase.from("classes").select("id, name").order("name");
+      const { data } = await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").order("name");
       return data ?? [];
     },
   });

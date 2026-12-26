@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeNowOrGlobal } from "@/lib/semester";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Megaphone, Pin, MessageCircle, Send, Trash2 } from "lucide-react";
@@ -35,9 +36,9 @@ function SiswaPengumumanPage() {
   const { data: items = [] } = useQuery({
     queryKey: ["siswa-announcements", user?.id], enabled: !!user,
     queryFn: async () => {
-      const { data } = await supabase
+      const { data } = await scopeNowOrGlobal(supabase
         .from("announcements")
-        .select("*, classes(name), announcement_reactions(id, emoji, user_id), announcement_comments(id, body, user_id, created_at)")
+        .select("*, classes(name), announcement_reactions(id, emoji, user_id), announcement_comments(id, body, user_id, created_at)"))
         .order("pinned", { ascending: false })
         .order("created_at", { ascending: false });
       const rows = data ?? [];

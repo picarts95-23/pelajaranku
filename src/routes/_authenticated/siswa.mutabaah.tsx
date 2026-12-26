@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeNow } from "@/lib/semester";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpenCheck, Sparkles } from "lucide-react";
@@ -30,7 +31,7 @@ function SiswaMutabaahPage() {
 
   const { data: records = [] } = useQuery({
     queryKey: ["siswa-mutabaah", user?.id], enabled: !!user,
-    queryFn: async () => (await (supabase as any).from("tahfidz_mutabaah").select("*, classes(name)").order("session_date", { ascending: false })).data ?? [],
+    queryFn: async () => (await scopeNow((supabase as any).from("tahfidz_mutabaah").select("*, classes(name)")).order("session_date", { ascending: false })).data ?? [],
   });
 
   const list = records as any[];

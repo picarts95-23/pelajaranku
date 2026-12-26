@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { scopeNow } from "@/lib/semester";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -48,7 +49,7 @@ function SiswaDashboard() {
     queryKey: ["siswa-active", user?.id], enabled: !!user && !loading && role === "siswa",
     queryFn: async () => {
       if (!user) return [];
-      const { data, error } = await supabase.from("assignments").select("*, classes(name), submissions(status, student_id)").order("due_at", { ascending: true, nullsFirst: false });
+      const { data, error } = await scopeNow(supabase.from("assignments").select("*, classes(name), submissions(status, student_id)")).order("due_at", { ascending: true, nullsFirst: false });
       if (error) throw error;
       return (data ?? []).filter((a) => isActiveStudentWork(a, user.id));
     },

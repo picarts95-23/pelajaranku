@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Award, Trophy, Crown, Star, Coins, Plus, Pencil, Trash2, Gift, X, Sparkles, Users, Check, LibraryBig } from "lucide-react";
@@ -39,6 +40,7 @@ function slugCode(name: string) {
 
 function GuruGamifikasiPage() {
   const { user, role, loading } = useAuth();
+  const { semester, classIds } = useSemester();
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const qc = useQueryClient();
@@ -74,9 +76,9 @@ function GuruGamifikasiPage() {
   });
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["gami-classes", user?.id], enabled: !!user,
+    queryKey: ["gami-classes", user?.id, semester], enabled: !!user,
     queryFn: async () =>
-      (await supabase.from("classes").select("id, name").eq("teacher_id", user!.id).order("name")).data ?? [],
+      (await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").eq("teacher_id", user!.id).order("name")).data ?? [],
   });
 
   const studentIds = students.map((s: any) => s.id);

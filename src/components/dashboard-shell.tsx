@@ -1,3 +1,4 @@
+import { SemesterSwitch } from "@/lib/semester";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LogOut, Compass, LayoutDashboard, BookOpen, Users, ScrollText, CalendarCheck,
@@ -116,6 +117,7 @@ export function DashboardShell({
           </div>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+            <SemesterSwitch />
             <LangToggle />
             <Link to={accent === "guru" ? "/guru/profil" : "/siswa/profil"} aria-label={lang === "id" ? "Buka profil" : "Open profile"} className="flex items-center gap-3 rounded-2xl border-2 border-border bg-card p-0.5 shadow-soft transition-colors hover:border-foreground/30 md:px-3 md:py-1.5">
               <div className={cn("grid size-8 shrink-0 place-items-center overflow-hidden rounded-xl ring-2 md:size-10", accent === "guru" ? "ring-guru bg-guru/10" : "ring-siswa bg-siswa/10")}>

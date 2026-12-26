@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "../lib/auth-context";
+import { SemesterProvider } from "../lib/semester";
 import { LangContext, translations, type Key, type Lang } from "../lib/i18n";
 import { useState, useMemo } from "react";
 import { Toaster } from "../components/ui/sonner";
@@ -158,10 +159,12 @@ function RootComponent() {
       <AppThemeProvider>
       <LangContext.Provider value={{ lang, setLang, t }}>
         <AuthProvider>
-          <Outlet />
-          <OfflineOnboarding />
-          <IosInstallPrompt />
-          <Toaster richColors position="top-center" />
+          <SemesterProvider>
+            <Outlet />
+            <OfflineOnboarding />
+            <IosInstallPrompt />
+            <Toaster richColors position="top-center" />
+          </SemesterProvider>
         </AuthProvider>
       </LangContext.Provider>
       </AppThemeProvider>

@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Save, Trophy, SlidersHorizontal, RotateCcw } from "lucide-react";
@@ -58,6 +59,7 @@ function clampWeight(v: unknown, fallback: number): number {
 
 function GuruPresensiPage() {
   const { user, role, loading } = useAuth();
+  const { semester, classIds } = useSemester();
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const qc = useQueryClient();
@@ -132,8 +134,8 @@ function GuruPresensiPage() {
   }, [role, loading, navigate]);
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name").order("name")).data ?? [],
+    queryKey: ["classes-list", user?.id, semester], enabled: !!user,
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").order("name")).data ?? [],
   });
 
   const { data: students = EMPTY, isFetching: studentsFetching, isError: studentsError } = useQuery({

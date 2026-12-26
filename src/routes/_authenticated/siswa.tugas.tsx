@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { scopeNow } from "@/lib/semester";
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Sword, Sparkles, Coins, Send, BookOpen, FileQuestion, CheckCircle2, Trophy, Clock, Camera, ImageIcon, HelpCircle, X, Inbox, Paperclip, FileText } from "lucide-react";
@@ -52,7 +53,7 @@ function SiswaTugasPage() {
     queryKey: ["siswa-quests", user?.id], enabled: !!user && !loading && role === "siswa",
     queryFn: async () => {
       if (!user) return [];
-      const { data, error } = await supabase.from("assignments").select("*, classes(name), submissions(*)").neq("answer_format", "quiz").order("due_at", { ascending: true, nullsFirst: false });
+      const { data, error } = await scopeNow(supabase.from("assignments").select("*, classes(name), submissions(*)")).neq("answer_format", "quiz").order("due_at", { ascending: true, nullsFirst: false });
       if (error) throw error;
       return (data ?? []).map((a) => ({ ...a, mySubmission: a.submissions?.find((s) => s.student_id === user.id) }));
     },
@@ -63,7 +64,7 @@ function SiswaTugasPage() {
     queryKey: ["siswa-quizzes", user?.id], enabled: !!user && !loading && role === "siswa",
     queryFn: async () => {
       if (!user) return [];
-      const { data, error } = await supabase.from("assignments").select("*, classes(name), submissions(*)").eq("answer_format", "quiz").order("created_at", { ascending: false });
+      const { data, error } = await scopeNow(supabase.from("assignments").select("*, classes(name), submissions(*)")).eq("answer_format", "quiz").order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []).map((a) => ({ ...a, mySubmission: a.submissions?.find((s) => s.student_id === user.id) }));
     },

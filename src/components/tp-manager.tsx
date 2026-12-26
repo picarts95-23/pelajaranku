@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Plus, Save, Sparkles, Trash2 } from "lucide-react";
@@ -20,6 +21,7 @@ type Objective = { id: string; code: string; description: string; sort_order: nu
  */
 export function TpManager() {
   const { user } = useAuth();
+  const { semester, classIds } = useSemester();
   const qc = useQueryClient();
   const draftFn = useServerFn(draftObjectives);
   const [classId, setClassId] = useState("");
@@ -29,8 +31,8 @@ export function TpManager() {
   const [drafts, setDrafts] = useState<{ code: string; description: string }[]>([]);
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name, subjects, subject").order("name")).data ?? [],
+    queryKey: ["classes-list", user?.id, semester], enabled: !!user,
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name, subjects, subject"), classIds, "id").order("name")).data ?? [],
   });
   const { data: tpSubjects = [] } = useQuery({
     queryKey: ["tp-subjects", user?.id], enabled: !!user,

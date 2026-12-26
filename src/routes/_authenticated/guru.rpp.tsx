@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { NotebookPen, Plus, Trash2, CalendarRange, Pencil, Copy, BookOpen, Wand2 } from "lucide-react";
@@ -67,6 +68,7 @@ const emptyForm = (): RForm => {
 
 function GuruRppPage() {
   const { user, role, loading } = useAuth();
+  const { semester, classIds } = useSemester();
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const qc = useQueryClient();
@@ -103,8 +105,8 @@ function GuruRppPage() {
 
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name, subjects, subject").order("name")).data ?? [],
+    queryKey: ["classes-list", user?.id, semester], enabled: !!user,
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name, subjects, subject"), classIds, "id").order("name")).data ?? [],
   });
 
   const { data: plans = [] } = useQuery({

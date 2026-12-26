@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDown, ArrowUp, Database, Mic, Plus, Send, Trash2, X, BookOpenCheck, CheckCircle2, Pencil, Sparkles, ClipboardPaste, Copy } from "lucide-react";
@@ -531,6 +532,7 @@ function GuruBankSoalPage() {
 
 function TransferDialog({ open, onOpenChange, items, onDone }: { open: boolean; onOpenChange: (o: boolean) => void; items: any[]; onDone: () => void }) {
   const { user } = useAuth();
+  const { semester, classIds } = useSemester();
   const { lang } = useLang();
   const qc = useQueryClient();
   const [target, setTarget] = useState<"class" | "student">("class");
@@ -591,8 +593,8 @@ function TransferDialog({ open, onOpenChange, items, onDone }: { open: boolean; 
   }, [open, items]);
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id], enabled: !!user && open,
-    queryFn: async () => (await supabase.from("classes").select("id, name").order("name")).data ?? [],
+    queryKey: ["classes-list", user?.id, semester], enabled: !!user && open,
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").order("name")).data ?? [],
   });
 
   const { data: students = [] } = useQuery({

@@ -1,4 +1,5 @@
 import { TpFields } from "@/components/tp-fields";
+import { scopeToSemester, useSemester, scopeNow } from "@/lib/semester";
 import { validateTpWeights } from "@/lib/tp-recap";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
@@ -82,6 +83,7 @@ const EXAM_TYPES = [
 
 function GuruTugasPage() {
   const { user, role, loading } = useAuth();
+  const { semester, classIds } = useSemester();
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const qc = useQueryClient();
@@ -125,9 +127,9 @@ function GuruTugasPage() {
   }, [role, loading, navigate]);
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id],
+    queryKey: ["classes-list", user?.id, semester],
     enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name").order("name")).data ?? [],
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").order("name")).data ?? [],
   });
 
   const { data: students = [] } = useQuery({
@@ -144,8 +146,8 @@ function GuruTugasPage() {
     queryKey: ["assignments", user?.id],
     enabled: !!user,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("assignments").select("*, classes(name), assignee:profiles!assignments_assigned_student_id_fkey(full_name), submissions(id, status, score, student_id)")
+      const { data, error } = await scopeNow(supabase
+        .from("assignments").select("*, classes(name), assignee:profiles!assignments_assigned_student_id_fkey(full_name), submissions(id, status, score, student_id)"))
         .order("created_at", { ascending: false });
       if (error) throw error;
       return data ?? [];

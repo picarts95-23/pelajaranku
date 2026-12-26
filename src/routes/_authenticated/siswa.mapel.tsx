@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeNowOrGlobal } from "@/lib/semester";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookOpen, ExternalLink, GraduationCap, Library, CheckCircle2, Circle, Maximize2, Save } from "lucide-react";
@@ -43,8 +44,8 @@ function SiswaMapelPage() {
   const { data: materials = [] } = useQuery({
     queryKey: ["materials-siswa", user?.id], enabled: !!user,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("materials").select("*, classes(name)").order("created_at", { ascending: false });
+      const { data, error } = await scopeNowOrGlobal(supabase
+        .from("materials").select("*, classes(name)")).order("created_at", { ascending: false });
       if (error) throw error;
       return data ?? [];
     },

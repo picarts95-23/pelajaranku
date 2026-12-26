@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookOpenCheck, ChevronDown, FileText, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,14 +16,15 @@ type Student = { id: string; full_name: string };
 
 export function StudentProgressDocs() {
   const { user } = useAuth();
+  const { semester, classIds } = useSemester();
   const qc = useQueryClient();
   const [classId, setClassId] = useState("");
   const [subject, setSubject] = useState("");
   const [openStudent, setOpenStudent] = useState<string | null>(null);
   const [editStudent, setEditStudent] = useState<string | null>(null);
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name, subject, subjects").order("name")).data ?? [],
+    queryKey: ["classes-list", user?.id, semester], enabled: !!user,
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name, subject, subjects"), classIds, "id").order("name")).data ?? [],
   });
   const { data: students = [] } = useQuery({
     queryKey: ["progress-doc-students", classId], enabled: !!classId,

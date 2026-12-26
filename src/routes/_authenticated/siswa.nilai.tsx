@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeNow } from "@/lib/semester";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { GraduationCap, MessageCircle, Sparkles, History } from "lucide-react";
@@ -33,7 +34,7 @@ function SiswaNilaiPage() {
   const { data: graded = [] } = useQuery({
     queryKey: ["my-grades", user?.id], enabled: !!user,
     queryFn: async () => {
-      const { data } = await supabase.from("submissions").select("*, assignments(title, max_score, classes(name))").eq("student_id", user!.id).eq("status", "graded").order("graded_at", { ascending: false });
+      const { data } = await scopeNow(supabase.from("submissions").select("*, assignments!inner(title, max_score, class_id, classes(name))"), "assignments.class_id").eq("student_id", user!.id).eq("status", "graded").order("graded_at", { ascending: false });
       return data ?? [];
     },
   });

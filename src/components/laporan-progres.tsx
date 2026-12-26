@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useQuery } from "@tanstack/react-query";
 import { BarChart3, GraduationCap, Trophy, Coins, BookOpenCheck, Users2 } from "lucide-react";
 import { EmptyState } from "@/components/dashboard-shell";
@@ -24,14 +25,15 @@ function predicate(score: number, lang: string) {
  */
 export function LaporanProgres() {
   const { user } = useAuth();
+  const { semester, classIds } = useSemester();
   const { lang } = useLang();
   const [classId, setClassId] = useState<string>("all");
   const [subject, setSubject] = useState<string>("all");
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["laporan-classes", user?.id],
+    queryKey: ["laporan-classes", user?.id, semester],
     enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name, subjects, subject").eq("teacher_id", user!.id).order("name")).data ?? [],
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name, subjects, subject"), classIds, "id").eq("teacher_id", user!.id).order("name")).data ?? [],
   });
 
   const { data: assignments = [] } = useQuery({

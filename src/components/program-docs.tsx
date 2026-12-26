@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { CalendarPlus, CalendarRange, Copy, FileSpreadsheet, NotebookPen, Pencil, Plus, Sparkles, Trash2, Wand2, X } from "lucide-react";
@@ -85,6 +86,7 @@ const emptyForm = (kind: ProgramKind): Form => ({
  */
 export function ProgramPanel({ kind }: { kind: ProgramKind }) {
   const { user } = useAuth();
+  const { semester, classIds } = useSemester();
   const { lang } = useLang();
   const qc = useQueryClient();
   const navigate = useNavigate();
@@ -98,9 +100,9 @@ export function ProgramPanel({ kind }: { kind: ProgramKind }) {
   const [form, setForm] = useState<Form>(emptyForm(kind));
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id],
+    queryKey: ["classes-list", user?.id, semester],
     enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name").order("name")).data ?? [],
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").order("name")).data ?? [],
   });
 
   const { data: docs = [] } = useQuery({

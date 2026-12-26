@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester, scopeNowOrGlobal } from "@/lib/semester";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, NotebookPen, Pencil, Plus, Trash2, User, Wand2 } from "lucide-react";
@@ -112,6 +113,7 @@ function GuruDokumenPage() {
 
 function JournalSection() {
   const { user } = useAuth();
+  const { semester, classIds } = useSemester();
   const { t, lang } = useLang();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -123,8 +125,8 @@ function JournalSection() {
   const [aiSubject, setAiSubject] = useState("");
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name").order("name")).data ?? [],
+    queryKey: ["classes-list", user?.id, semester], enabled: !!user,
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").order("name")).data ?? [],
   });
 
   // Prefill dari "Salin ke Jurnal" pada fitur RPP.
@@ -148,7 +150,7 @@ function JournalSection() {
 
   const { data: journals = [] } = useQuery({
     queryKey: ["journals", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("journals").select("*, classes(name), profiles(full_name)").order("date", { ascending: false })).data ?? [],
+    queryFn: async () => (await scopeNowOrGlobal(supabase.from("journals").select("*, classes(name), profiles(full_name)")).order("date", { ascending: false })).data ?? [],
   });
 
   const createMut = useMutation({

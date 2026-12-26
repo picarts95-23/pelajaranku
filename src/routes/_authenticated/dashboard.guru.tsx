@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { scopeToSemester, useSemester, scopeNow } from "@/lib/semester";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -29,6 +30,7 @@ const MISSED_PREVIEW = 5;
 
 function GuruDashboard() {
   const { user, profile, role, loading } = useAuth();
+  const { semester, classIds } = useSemester();
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const [openSubs, toggleSubs] = useCollapsed("guru-subs");
@@ -49,7 +51,7 @@ function GuruDashboard() {
         supabase.from("classes").select("*", { count: "exact", head: true }),
         supabase.from("class_enrollments").select("student_id, classes!inner(teacher_id)").eq("classes.teacher_id", user!.id),
         supabase.from("submissions").select("status, assignments!inner(teacher_id)").eq("assignments.teacher_id", user!.id),
-        supabase.from("assignments").select("*", { count: "exact", head: true }),
+        scopeNow(supabase.from("assignments").select("*", { count: "exact", head: true })),
       ]);
       const studentSet = new Set((enrolls ?? []).map((e: any) => e.student_id));
       const pending = (subs ?? []).filter((s: any) => s.status === "submitted").length;
@@ -60,16 +62,16 @@ function GuruDashboard() {
   const { data: recentAssignments = [] } = useQuery({
     queryKey: ["guru-recent-ass", user?.id], enabled: !!user,
     queryFn: async () => {
-      const { data } = await supabase.from("assignments").select("*, classes(name), submissions(id, status)").order("created_at", { ascending: false }).limit(5);
+      const { data } = await scopeNow(supabase.from("assignments").select("*, classes(name), submissions(id, status)")).order("created_at", { ascending: false }).limit(5);
       return data ?? [];
     },
   });
 
   // Top students grouped per class (3 per class).
   const { data: topByClass = [] } = useQuery({
-    queryKey: ["guru-top-by-class", user?.id], enabled: !!user,
+    queryKey: ["guru-top-by-class", user?.id, semester], enabled: !!user,
     queryFn: async () => {
-      const { data: classes } = await supabase.from("classes").select("id, name").eq("teacher_id", user!.id).order("name");
+      const { data: classes } = await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").eq("teacher_id", user!.id).order("name");
       const clsList = (classes ?? []) as any[];
       if (clsList.length === 0) return [];
       const classIds = clsList.map((c) => c.id);
@@ -115,9 +117,9 @@ function GuruDashboard() {
   const { data: missed = [] } = useQuery({
     queryKey: ["guru-missed-tasks", user?.id], enabled: !!user,
     queryFn: async () => {
-      const { data: assigns } = await supabase
+      const { data: assigns } = await scopeNow(supabase
         .from("assignments")
-        .select("id, title, class_id, due_at, subject, classes(name)")
+        .select("id, title, class_id, due_at, subject, classes(name)"))
         .eq("teacher_id", user!.id)
         .not("due_at", "is", null)
         .lte("due_at", new Date().toISOString())

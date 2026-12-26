@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester, scopeNowOrGlobal } from "@/lib/semester";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Megaphone, Plus, Trash2, Pin, MessageCircle, Smile } from "lucide-react";
@@ -32,6 +33,7 @@ const emptyForm = (): AForm => ({ class_id: "", title: "", body: "", pinned: fal
 
 function GuruPengumumanPage() {
   const { user, role, loading } = useAuth();
+  const { semester, classIds } = useSemester();
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const qc = useQueryClient();
@@ -41,16 +43,16 @@ function GuruPengumumanPage() {
   useEffect(() => { if (!loading && role && role !== "guru") navigate({ to: role === "admin" ? "/admin" : "/dashboard/siswa" }); }, [role, loading, navigate]);
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name").eq("teacher_id", user!.id).order("name")).data ?? [],
+    queryKey: ["classes-list", user?.id, semester], enabled: !!user,
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").eq("teacher_id", user!.id).order("name")).data ?? [],
   });
 
   const { data: items = [] } = useQuery({
     queryKey: ["guru-announcements", user?.id], enabled: !!user,
     queryFn: async () => {
-      const { data } = await supabase
+      const { data } = await scopeNowOrGlobal(supabase
         .from("announcements")
-        .select("*, classes(name), announcement_reactions(emoji, user_id), announcement_comments(id, body, user_id, created_at)")
+        .select("*, classes(name), announcement_reactions(emoji, user_id), announcement_comments(id, body, user_id, created_at)"))
         .eq("teacher_id", user!.id)
         .order("pinned", { ascending: false })
         .order("created_at", { ascending: false });

@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeNowOrGlobal } from "@/lib/semester";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, MapPin } from "lucide-react";
@@ -38,9 +39,9 @@ function SiswaEventPage() {
     queryFn: async () => {
       // RLS ("Class members view events") already limits to classes the
       // student is enrolled in, so a plain SELECT is enough.
-      const { data } = await supabase
+      const { data } = await scopeNowOrGlobal(supabase
         .from("events")
-        .select("*, classes(name)")
+        .select("*, classes(name)"))
         .order("start_at", { ascending: true });
       return data ?? [];
     },

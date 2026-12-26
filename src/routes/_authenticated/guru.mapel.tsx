@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester, scopeNowOrGlobal } from "@/lib/semester";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookMarked, GraduationCap, Sparkles, Plus, Trash2, ExternalLink, Library, Loader2, CheckCircle2, ChevronDown, ChevronRight, Folder, FolderOpen, BookOpen, Pencil, Copy } from "lucide-react";
@@ -38,6 +39,7 @@ const emptyForm = (): MForm => ({ class_id: "", subject: "", title: "", descript
 
 function GuruMapelPage() {
   const { user, role, loading } = useAuth();
+  const { semester, classIds } = useSemester();
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const qc = useQueryClient();
@@ -80,15 +82,15 @@ function GuruMapelPage() {
   const { data: subjects = [] } = useTeacherSubjects();
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name").order("name")).data ?? [],
+    queryKey: ["classes-list", user?.id, semester], enabled: !!user,
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").order("name")).data ?? [],
   });
 
   const { data: materials = [] } = useQuery({
     queryKey: ["materials-guru", user?.id], enabled: !!user,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("materials").select("*, classes(name)").order("created_at", { ascending: false });
+      const { data, error } = await scopeNowOrGlobal(supabase
+        .from("materials").select("*, classes(name)")).order("created_at", { ascending: false });
       if (error) throw error;
       return data ?? [];
     },

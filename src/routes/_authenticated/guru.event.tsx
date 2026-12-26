@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester, scopeNowOrGlobal } from "@/lib/semester";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/_authenticated/guru/event")({
 
 function GuruEventPage() {
   const { user, role, loading } = useAuth();
+  const { semester, classIds } = useSemester();
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const qc = useQueryClient();
@@ -92,13 +94,13 @@ function GuruEventPage() {
 
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("classes").select("id, name").order("name")).data ?? [],
+    queryKey: ["classes-list", user?.id, semester], enabled: !!user,
+    queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name"), classIds, "id").order("name")).data ?? [],
   });
 
   const { data: events = [] } = useQuery({
     queryKey: ["events", user?.id], enabled: !!user,
-    queryFn: async () => (await supabase.from("events").select("*, classes(name)").order("start_at", { ascending: true })).data ?? [],
+    queryFn: async () => (await scopeNowOrGlobal(supabase.from("events").select("*, classes(name)")).order("start_at", { ascending: true })).data ?? [],
   });
 
   const saveMut = useMutation({

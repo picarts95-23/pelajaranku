@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookOpen, Copy, Plus, Trash2, Users, Search, UserPlus, X, Loader2, History, Sparkles, UserMinus, LogIn, Send, Pencil } from "lucide-react";
@@ -44,6 +45,7 @@ interface ClassRow {
 
 function GuruKelasPage() {
   const { user, role, loading } = useAuth();
+  const { semester, semesters, classIds } = useSemester();
   const navigate = useNavigate();
   const { t, lang } = useLang();
   const qc = useQueryClient();
@@ -58,11 +60,11 @@ function GuruKelasPage() {
   }, [role, loading, navigate]);
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes", user?.id],
+    queryKey: ["classes", user?.id, semester],
     enabled: !!user,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("classes").select("*, class_enrollments(count)")
+      const { data, error } = await scopeToSemester(supabase
+        .from("classes").select("*, class_enrollments(count)"), classIds, "id")
         .order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []) as ClassRow[];
@@ -78,6 +80,7 @@ function GuruKelasPage() {
         subject: payload.subjects[0] ?? null,
         academic_year: payload.academic_year || null,
         description: payload.description || null,
+        ...(semesters.length ? { semester: semester || "Semester 1" } : {}),
       });
       if (error) throw error;
     },
