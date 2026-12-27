@@ -6,34 +6,37 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DIFF_LABEL, SUBJECT_LIST, poolFor, type GameSubject } from "@/content/game/subjects";
 import { useAuth } from "@/lib/auth-context";
-import { BADGE_TIERS, MEDAL, fetchLeaderboard, fetchMyBadges, fetchMyStats, submitScore, tierFor } from "@/lib/game-api";
+import { BADGE_TIERS, MEDAL, playerLevel, fetchLeaderboard, fetchMyBadges, fetchMyStats, submitScore, tierFor } from "@/lib/game-api";
 import { cn } from "@/lib/utils";
 import { isMuted, setMuted } from "./game/common";
 import type { Config, Finish, GameProps } from "./game/common";
 import { Jalur } from "./game/jalur";
 import { BenarSalah, Kilat, Monster } from "./game/modes1";
 import { Kategori, Pasangan, TebakKata } from "./game/modes2";
-import { BalapPoki, Flashcard, SusunKata, UlarPoki } from "./game/poki";
+import { Flashcard, SusunKata } from "./game/poki";
+import { CariKata, LompatBatu, SusunPeribahasa } from "./game/puzzle";
+import { Bar } from "./game/common";
 
-type GameDef = { id: string; name: string; desc: string; emoji: string; gradient: string; needs: "mc" | "pairs" | "sorts" | "scrambles" | "words" | "cards" };
+type GameDef = { id: string; name: string; desc: string; emoji: string; gradient: string; needs: "mc" | "pairs" | "sorts" | "scrambles" | "words" | "cards"; unlock: number; bindoOnly?: boolean };
 const GAMES: GameDef[] = [
-  { id: "jalur", name: "Jalur Belajar", desc: "Jalur 20 level ala Duolingo: 3 nyawa, bintang, dan level terkunci yang terbuka satu per satu.", emoji: "🗺️", gradient: "from-emerald-500 to-teal-600", needs: "mc" },
-  { id: "kilat", name: "Kuis Kilat", desc: "Jawab cepat sebelum waktu habis. Makin beruntun, makin tinggi poin.", emoji: "⚡", gradient: "from-amber-400 to-orange-500", needs: "mc" },
-  { id: "monster", name: "Duel Monster", desc: "Kalahkan 3 monster dengan jawaban benar. Combo menambah serangan!", emoji: "🐲", gradient: "from-fuchsia-500 to-purple-600", needs: "mc" },
-  { id: "balap", name: "Balapan", desc: "Geser jalur untuk melewati gerbang jawaban benar, hindari rintangan 🚧 dan kumpulkan ⭐. Makin cepat makin seru!", emoji: "🏎️", gradient: "from-rose-500 to-red-600", needs: "mc" },
-  { id: "ular", name: "Ular Pintar (Snake)", desc: "Snake sungguhan: gerakkan ular, makan bola jawaban yang benar, hindari dinding dan badanmu sendiri.", emoji: "🐍", gradient: "from-lime-500 to-green-600", needs: "mc" },
-  { id: "benarsalah", name: "Benar atau Salah", desc: "45 detik: tebak pernyataan benar atau salah sebanyak mungkin.", emoji: "✅", gradient: "from-sky-500 to-blue-600", needs: "mc" },
-  { id: "tebakkata", name: "Tebak Kata", desc: "Tebak istilah rahasia dalam 6 kesempatan, huruf hijau berarti tepat.", emoji: "🔤", gradient: "from-indigo-500 to-violet-600", needs: "scrambles" },
-  { id: "pasangan", name: "Kartu Pasangan", desc: "Balik kartu dan cocokkan istilah dengan contohnya.", emoji: "🃏", gradient: "from-cyan-500 to-sky-600", needs: "pairs" },
-  { id: "kategori", name: "Tangkap Kategori", desc: "Masukkan tiap contoh ke kategori yang tepat secepat mungkin.", emoji: "🧺", gradient: "from-pink-500 to-rose-600", needs: "sorts" },
-  { id: "susunkata", name: "Susun Kata", desc: "Geser jari di roda huruf untuk merangkai sinonim, antonim, dan istilah dari petunjuk.", emoji: "🔠", gradient: "from-yellow-500 to-amber-600", needs: "words" },
-  { id: "flashcard", name: "Flashcard", desc: "Kartu geser: kanan jika sudah tahu, kiri jika belum. Kartu sulit muncul lagi.", emoji: "🗂️", gradient: "from-teal-500 to-cyan-600", needs: "cards" },
+  { id: "jalur", name: "Jalur Belajar", desc: "Jalur 20 level ala Duolingo: 3 nyawa, bintang, dan level yang terbuka satu per satu.", emoji: "🗺️", gradient: "from-emerald-500 to-teal-600", needs: "mc", unlock: 1 },
+  { id: "flashcard", name: "Flashcard", desc: "Kartu geser: kanan jika sudah tahu, kiri jika belum. Kartu sulit muncul lagi.", emoji: "🗂️", gradient: "from-teal-500 to-cyan-600", needs: "cards", unlock: 1 },
+  { id: "kilat", name: "Kuis Kilat", desc: "Jawab cepat sebelum waktu habis. Makin beruntun, makin tinggi poin.", emoji: "⚡", gradient: "from-amber-400 to-orange-500", needs: "mc", unlock: 2 },
+  { id: "pasangan", name: "Kartu Pasangan", desc: "Balik kartu dan cocokkan istilah dengan contohnya.", emoji: "🃏", gradient: "from-cyan-500 to-sky-600", needs: "pairs", unlock: 3 },
+  { id: "lompat", name: "Lompat Batu", desc: "Bantu katak menyeberang sungai dengan memilih batu teratai berisi jawaban benar. Santai, tanpa batas waktu.", emoji: "🐸", gradient: "from-green-500 to-emerald-600", needs: "mc", unlock: 4 },
+  { id: "susunkata", name: "Susun Kata", desc: "Geser jari di roda huruf untuk merangkai sinonim, antonim, dan istilah dari petunjuk.", emoji: "🔠", gradient: "from-yellow-500 to-amber-600", needs: "words", unlock: 5 },
+  { id: "tebakkata", name: "Tebak Kata", desc: "Tebak istilah rahasia dalam 6 kesempatan, huruf hijau berarti tepat.", emoji: "🔤", gradient: "from-indigo-500 to-violet-600", needs: "scrambles", unlock: 6 },
+  { id: "peribahasa", name: "Susun Peribahasa", desc: "Urutkan kata-kata acak menjadi peribahasa yang utuh berdasarkan maknanya.", emoji: "🧩", gradient: "from-orange-500 to-rose-500", needs: "cards", unlock: 7, bindoOnly: true },
+  { id: "carikata", name: "Cari Kata", desc: "Temukan jawaban petunjuk yang tersembunyi di kotak huruf.", emoji: "🔎", gradient: "from-sky-500 to-blue-600", needs: "words", unlock: 8 },
+  { id: "monster", name: "Duel Monster", desc: "Kalahkan 3 monster dengan jawaban benar. Combo menambah serangan!", emoji: "🐲", gradient: "from-fuchsia-500 to-purple-600", needs: "mc", unlock: 9 },
+  { id: "kategori", name: "Tangkap Kategori", desc: "Masukkan tiap contoh ke kategori yang tepat secepat mungkin.", emoji: "🧺", gradient: "from-pink-500 to-rose-600", needs: "sorts", unlock: 10 },
+  { id: "benarsalah", name: "Benar atau Salah", desc: "45 detik: tebak pernyataan benar atau salah sebanyak mungkin.", emoji: "✅", gradient: "from-sky-500 to-blue-600", needs: "mc", unlock: 10 },
 ];
-const MC_ONLY = new Set(["jalur", "kilat", "monster", "balap", "ular", "benarsalah"]);
-const ARCADE = new Set(["balap", "ular", "susunkata", "flashcard"]);
+const MC_ONLY = new Set(["jalur", "kilat", "monster", "lompat", "benarsalah"]);
+const ARCADE = new Set<string>();
 const RENDER: Record<string, ComponentType<GameProps & { progress?: Record<number, number> }>> = {
-  jalur: Jalur, kilat: Kilat, monster: Monster, balap: BalapPoki, ular: UlarPoki, benarsalah: BenarSalah,
-  tebakkata: TebakKata, pasangan: Pasangan, kategori: Kategori, susunkata: SusunKata, flashcard: Flashcard,
+  jalur: Jalur, kilat: Kilat, monster: Monster, benarsalah: BenarSalah, lompat: LompatBatu,
+  tebakkata: TebakKata, pasangan: Pasangan, kategori: Kategori, susunkata: SusunKata, flashcard: Flashcard, carikata: CariKata, peribahasa: SusunPeribahasa,
 };
 
 const LOCAL = "pelajaranku:game-path:";
@@ -60,6 +63,8 @@ export function GameBelajar() {
     return merged;
   }, [local, statsQ.data, pathKey]);
   const total = Object.values(statsQ.data?.bySubject ?? {}).reduce((a, b) => a + b, 0);
+  const lv = playerLevel(total);
+  const myLevel = isStudent ? lv.level : 99;
   const cfg: Config = { subject, topic, diff };
   const poolInfo = poolFor(subject, topic, diff);
 
@@ -109,6 +114,13 @@ export function GameBelajar() {
           <span className="font-display text-xl font-bold">{statsQ.data ? total : statsQ.isError || statsQ.data === null ? "—" : "…"} {tierFor(total) && <span title={tierFor(total)!.name}>{tierFor(total)!.icon}</span>}</span>
         </div>
       )}
+      {isStudent && (
+        <div className="rounded-2xl border-2 border-primary/40 bg-primary/5 px-4 py-3">
+          <div className="flex items-center justify-between font-display font-bold"><span>⭐ Level pemain {lv.level}{lv.max ? " (maks)" : ""}</span><span className="text-xs font-normal text-muted-foreground">{lv.max ? "Semua game terbuka" : `${total}/${lv.to} poin ke level ${lv.level + 1}`}</span></div>
+          {!lv.max && <div className="mt-2"><Bar value={total - lv.from} max={(lv.to ?? 1) - lv.from} className="bg-primary" /></div>}
+          {!lv.max && (() => { const nx = GAMES.filter((g) => g.unlock === lv.level + 1); return nx.length ? <p className="mt-1.5 text-xs text-muted-foreground">Level berikutnya membuka: {nx.map((g) => `${g.emoji} ${g.name}`).join(", ")}</p> : null; })()}
+        </div>
+      )}
       {tab === "rank" ? <Rank subjectId={subject.id} setSubject={setSubject} /> : (
         <>
           <section className="grid gap-3 rounded-3xl border-2 border-border bg-card p-3.5 shadow-card-rpg sm:p-5">
@@ -152,19 +164,21 @@ export function GameBelajar() {
           </section>
           <div className="grid gap-3 sm:grid-cols-2">
             {GAMES.map((g) => {
-              const n = g.needs === "mc" ? 1 : subject[g.needs].length >= (g.needs === "pairs" ? 4 : 1) ? 1 : 0;
+              const locked = g.unlock > myLevel;
+              const hasContent = g.bindoOnly && subject.id !== "bindo" ? 0 : g.needs === "mc" ? 1 : subject[g.needs].length >= (g.needs === "pairs" ? 4 : 1) ? 1 : 0;
+              const n = hasContent && !locked ? 1 : 0;
               const lvl = g.id === "jalur" ? Object.values(progress).filter((s) => s > 0).length : 0;
               return (
                 <button key={g.id} type="button" disabled={!n} onClick={() => { setGame(g.id); setRound((r) => r + 1); }}
                   className={cn("group overflow-hidden rounded-3xl border-2 border-border bg-card text-left shadow-card-rpg transition-all hover:-translate-y-0.5 hover:border-primary disabled:opacity-40", g.id === "jalur" && "sm:col-span-2")}>
                   <div className={cn("flex items-center gap-3 bg-gradient-to-r px-4 py-3 text-white", g.gradient)}>
-                    <span className="text-4xl drop-shadow">{g.emoji}</span>
+                    <span className={cn("text-4xl drop-shadow", locked && "grayscale")}>{locked ? "🔒" : g.emoji}</span>
                     <div className="font-display text-lg font-bold">{g.name}</div>
-                    {g.id === "jalur" && <span className="ml-auto rounded-full bg-white/25 px-2 py-0.5 text-xs font-bold">{lvl}/20 level</span>}
+                    {!locked && g.id === "jalur" && <span className="ml-auto rounded-full bg-white/25 px-2 py-0.5 text-xs font-bold">{lvl}/20 level</span>}
                     {ARCADE.has(g.id) && <span className="ml-auto rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold">ARCADE</span>}
                     {MC_ONLY.has(g.id) && g.id !== "jalur" && !ARCADE.has(g.id) && <span className="ml-auto rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold">materi & tingkat</span>}
                   </div>
-                  <p className="px-4 py-3 text-xs text-muted-foreground sm:text-sm">{n ? g.desc : "Belum ada konten untuk mapel ini."}</p>
+                  <p className="px-4 py-3 text-xs text-muted-foreground sm:text-sm">{locked ? `🔒 Terbuka di level pemain ${g.unlock}. Kumpulkan poin game untuk naik level.` : hasContent ? g.desc : "Belum ada konten untuk mapel ini."}</p>
                 </button>
               );
             })}

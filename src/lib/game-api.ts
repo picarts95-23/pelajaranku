@@ -56,3 +56,13 @@ export const BADGE_TIERS = [
 ];
 export const tierFor = (points: number) => BADGE_TIERS.find((t) => points >= t.min) ?? null;
 export const MEDAL = ["", "🥇", "🥈", "🥉"];
+
+/** Level pemain dari total poin game. Tiap level baru membuka game baru. */
+export const LEVEL_POINTS = [0, 60, 150, 300, 500, 800, 1200, 1700, 2300, 3000];
+export function playerLevel(points: number) {
+  let lv = 1;
+  LEVEL_POINTS.forEach((p, i) => { if (points >= p) lv = i + 1; });
+  const from = LEVEL_POINTS[lv - 1];
+  const to = LEVEL_POINTS[lv] ?? null;
+  return { level: lv, from, to, max: to === null };
+}

@@ -85,7 +85,7 @@ export function SemesterProvider({ children }: { children: ReactNode }) {
 /** Pemilih semester kecil untuk bilah atas. Hanya tampil bila ada lebih dari satu semester. */
 export function SemesterSwitch() {
   const { semester, setSemester, semesters } = useSemester();
-  if (semesters.length < 2) return null;
+  if (semesters.length < 1) return null;
   return (
     <select
       value={semester}
