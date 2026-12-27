@@ -6,6 +6,8 @@ import { DashboardShell, PageHeader } from "@/components/dashboard-shell";
 import { useAuth } from "@/lib/auth-context";
 import { useLang } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
+import { BADGE_TIERS, MEDAL, fetchMyBadges, fetchMyStats } from "@/lib/game-api";
+import { SUBJECT_LIST } from "@/content/game/subjects";
 
 export const Route = createFileRoute("/_authenticated/siswa/badge")({
   head: () => ({ meta: [{ title: "Badge Siswa · Pelajaranku" },
@@ -37,6 +39,11 @@ function SiswaBadgePage() {
     },
   });
 
+  const { data: gameBadges = [] } = useQuery({ queryKey: ["game-badges", user?.id], enabled: !!user, queryFn: fetchMyBadges });
+  const { data: gameStats } = useQuery({ queryKey: ["game-stats", user?.id], enabled: !!user, queryFn: () => fetchMyStats(user!.id) });
+  const gamePoints = Object.values(gameStats?.bySubject ?? {}).reduce((a, b) => a + b, 0);
+  const subjLabel = (id: string) => (id === "*" ? "Juara Umum" : SUBJECT_LIST.find((x) => x.id === id)?.label ?? id);
+
   // Badge yang sudah diraih tampil lebih dulu, lalu yang masih terkunci (urut syarat XP).
   const sortedBadges = badges
     .map((b: any) => ({ b, isEarned: earned.includes(b.id) || (b.xp_requirement > 0 && (profile?.xp ?? 0) >= b.xp_requirement) }))
@@ -45,6 +52,15 @@ function SiswaBadgePage() {
   return (
     <DashboardShell accent="siswa">
       <PageHeader title={t("navBadges")} subtitle={lang === "id" ? "Koleksi lencana yang sudah kamu raih" : "Your earned achievements"} />
+
+      <section className="mb-5 rounded-2xl border-2 border-amber-400/50 bg-amber-400/5 p-4">
+        <div className="mb-3 flex items-center justify-between"><h2 className="font-display text-lg font-bold">🎮 Badge Game</h2><span className="font-display font-bold text-amber-700 dark:text-amber-300">{gamePoints} poin game</span></div>
+        <div className="flex flex-wrap gap-2">
+          {gameBadges.map((b) => <div key={b.subject} className="rounded-2xl border-2 border-fuchsia-400 bg-fuchsia-400/10 px-3 py-2 text-center"><div className="text-3xl">{MEDAL[b.rank]}</div><div className="text-xs font-bold">Peringkat {b.rank}</div><div className="text-[10px] text-muted-foreground">{subjLabel(b.subject)}</div></div>)}
+          {BADGE_TIERS.map((t) => { const ok = gamePoints >= t.min; return <div key={t.name} className={`rounded-2xl border-2 px-3 py-2 text-center ${ok ? "border-amber-400 bg-amber-400/10" : "border-border opacity-50 grayscale"}`}><div className="text-3xl">{t.icon}</div><div className="text-xs font-bold">{t.name}</div><div className="text-[10px] text-muted-foreground">{t.min} poin</div></div>; })}
+        </div>
+        {!gameBadges.length && <p className="mt-2 text-xs text-muted-foreground">Raih peringkat 1–3 di sebuah mapel pada menu Game untuk mendapat badge juara.</p>}
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {sortedBadges.map(({ b, isEarned }) => {

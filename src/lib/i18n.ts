@@ -94,7 +94,7 @@ export const translations = {
   navGamification: { id: "Gamifikasi", en: "Gamification", ar: "التحفيز" },
   navMyQuests: { id: "Misi Saya", en: "My Quests", ar: "مهامي" },
   navGrades: { id: "Nilai Saya", en: "My Grades", ar: "درجاتي" },
-  navGame: { id: "Game Belajar", en: "Learning Games", ar: "ألعاب تعليمية" },
+  navGame: { id: "Game", en: "Games", ar: "ألعاب تعليمية" },
   navBadges: { id: "Badge", en: "Badges", ar: "الشارات" },
   navAiPractice: { id: "Latihan AI", en: "AI Practice", ar: "تدريب الذكاء" },
   navHistory: { id: "Riwayat", en: "History", ar: "السجل" },
