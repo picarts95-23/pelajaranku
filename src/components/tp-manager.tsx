@@ -10,9 +10,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from "@/lib/auth-context";
 import { supabase } from "@/integrations/supabase/client";
+import { fetchObjectives, type ScopedObjective } from "@/lib/objectives";
 import { draftObjectives } from "@/lib/tp-ai.functions";
 
-type Objective = { id: string; code: string; description: string; sort_order: number | null; class_id: string | null; indicators: string[] };
+type Objective = { id: string; code: string; description: string; sort_order: number | null; class_id: string | null; indicators: string[]; semester: string | null };
 
 /**
  * Pembuatan dan pengeditan Tujuan Pembelajaran (TP).
@@ -27,6 +28,7 @@ export function TpManager() {
   const [classId, setClassId] = useState("");
   const [subject, setSubject] = useState("");
   const [newKey, setNewKey] = useState(0);
+  const [showAll, setShowAll] = useState(false);
   const [ai, setAi] = useState({ grade: "", topic: "", count: 5 });
   const [drafts, setDrafts] = useState<{ code: string; description: string }[]>([]);
 
@@ -49,38 +51,42 @@ export function TpManager() {
   const activeClass = classes.find((c) => c.id === classId);
 
   const { data: objectives = [] } = useQuery({
-    queryKey: ["learning-objectives", "tp-manager", subject, classId], enabled: !!subject && !!classId,
-    queryFn: async () => {
-      const q = (cols: string) => supabase.from("learning_objectives").select(cols).eq("subject", subject).or(`class_id.is.null,class_id.eq.${classId}`).order("sort_order");
-      let res: any = await q("id, code, description, sort_order, class_id, indicators");
-      // Kolom indicators belum ada (docs/iktp.sql belum dijalankan) → baca tanpa IKTP.
-      if (res.error) res = await q("id, code, description, sort_order, class_id");
-      if (res.error) throw res.error;
-      return ((res.data ?? []) as any[]).map((r) => ({ ...r, indicators: r.indicators ?? [] })) as Objective[];
-    },
+    queryKey: ["learning-objectives", "tp-manager", subject, classId, semester, showAll], enabled: !!subject && !!classId,
+    queryFn: async () => (await fetchObjectives(subject, classId, semester, showAll)) as Objective[],
   });
   const invalidate = () => { qc.invalidateQueries({ queryKey: ["learning-objectives"] }); qc.invalidateQueries({ queryKey: ["tp-subjects"] }); };
 
   const addTps = useMutation({
-    mutationFn: async (list: { code: string; description: string; indicators?: string[] }[]) => {
+    mutationFn: async (list: { code: string; description: string; indicators?: string[]; semester?: string }[]) => {
       const base = objectives.length;
       const rows = list.map((o, i) => {
         const r: any = { teacher_id: user!.id, class_id: classId, subject, code: o.code.trim() || `TP${base + i + 1}`, description: o.description.trim(), sort_order: base + i };
+        if (o.semester ?? semester) r.semester = o.semester ?? semester;
         if (o.indicators?.length) r.indicators = o.indicators.map((x) => x.trim()).filter(Boolean);
         return r;
       });
       const { error } = await supabase.from("learning_objectives").insert(rows);
-      if (error) throw error;
+      if (error) throw new Error(/semester/.test(error.message) ? SEM_ERR : error.message);
     },
     onSuccess: () => { toast.success("TP disimpan"); setNewKey((k) => k + 1); setDrafts([]); invalidate(); },
     onError: (e: Error) => toast.error(e.message),
   });
   const updateTp = useMutation({
-    mutationFn: async (o: { id: string; code: string; description: string; indicators: string[] }) => {
-      const { error } = await supabase.from("learning_objectives").update({ code: o.code, description: o.description, indicators: o.indicators }).eq("id", o.id);
-      if (error) throw new Error(/indicators/.test(error.message) ? "Kolom IKTP belum ada. Jalankan docs/iktp.sql di Supabase SQL Editor." : error.message);
+    mutationFn: async (o: { id: string; code: string; description: string; indicators: string[]; semester: string }) => {
+      const { error } = await supabase.from("learning_objectives").update({ code: o.code, description: o.description, indicators: o.indicators, semester: o.semester || null } as any).eq("id", o.id);
+      if (error) throw new Error(/semester/.test(error.message) ? SEM_ERR : /indicators/.test(error.message) ? "Kolom IKTP belum ada. Jalankan docs/iktp.sql di Supabase SQL Editor." : error.message);
     },
     onSuccess: () => { toast.success("TP diperbarui"); invalidate(); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const tagAll = useMutation({
+    mutationFn: async (sem: string) => {
+      const ids = objectives.filter((o) => o.class_id).map((o) => o.id);
+      if (!ids.length) return;
+      const { error } = await supabase.from("learning_objectives").update({ semester: sem || null } as any).in("id", ids);
+      if (error) throw new Error(/semester/.test(error.message) ? SEM_ERR : error.message);
+    },
+    onSuccess: () => { toast.success("Semester TP diperbarui"); invalidate(); },
     onError: (e: Error) => toast.error(e.message),
   });
   const deleteTp = useMutation({
@@ -123,13 +129,26 @@ export function TpManager() {
       ) : (
         <section className="space-y-3 rounded-2xl border-2 border-border bg-card p-4">
           <h2 className="font-display text-lg font-bold">Tujuan Pembelajaran · {subject}</h2>
+          <div className="flex flex-wrap items-center gap-2 rounded-xl bg-muted/40 p-2 text-xs sm:text-sm">
+            <span className="font-semibold">{showAll ? "Menampilkan TP semua semester." : `Menampilkan TP ${semester} (+ TP yang berlaku untuk semua semester).`}</span>
+            <Button size="sm" variant="outline" onClick={() => setShowAll((v) => !v)}>{showAll ? `Hanya ${semester}` : "Tampilkan semua semester"}</Button>
+            {objectives.length > 0 && (
+              <span className="flex flex-wrap items-center gap-1">
+                <span className="text-muted-foreground">Tandai semua TP di bawah:</span>
+                {["Semester 1", "Semester 2", ""].map((x) => (
+                  <Button key={x || "all"} size="sm" variant="ghost" disabled={tagAll.isPending}
+                    onClick={() => { if (window.confirm(`Tandai ${objectives.filter((o) => o.class_id).length} TP di bawah sebagai "${x || "Semua semester"}"?`)) tagAll.mutate(x); }}>{x || "Semua semester"}</Button>
+                ))}
+              </span>
+            )}
+          </div>
           <div className="space-y-2">
-            {objectives.map((o, i) => <TpRow key={o.id + o.code + o.description + (o.indicators ?? []).join("|")} o={o} index={i} onSave={(v) => updateTp.mutate(v)} onDelete={() => { if (window.confirm(`Hapus ${o.code}? Tugas yang terhubung ke TP ini akan kehilangan tautannya.`)) deleteTp.mutate(o.id); }} />)}
+            {objectives.map((o, i) => <TpRow key={o.id + o.code + o.description + (o.semester ?? "") + (o.indicators ?? []).join("|")} o={o} index={i} onSave={(v) => updateTp.mutate(v)} onDelete={() => { if (window.confirm(`Hapus ${o.code}? Tugas yang terhubung ke TP ini akan kehilangan tautannya.`)) deleteTp.mutate(o.id); }} />)}
             {!objectives.length && <p className="text-sm text-muted-foreground">Belum ada TP. Tambahkan manual atau buat draft dengan AI.</p>}
           </div>
           <div className="rounded-xl border-2 border-dashed border-border p-3">
             <div className="mb-2 font-display text-sm font-bold">Tambah TP baru</div>
-            <TpEditor key={newKey} label={`TP ${objectives.length + 1}`} initial={{ code: "", description: "", indicators: [] }} saveLabel="Tambah TP" busy={addTps.isPending}
+            <TpEditor key={newKey} label={`TP ${objectives.length + 1}`} initial={{ code: "", description: "", indicators: [], semester }} saveLabel="Tambah TP" busy={addTps.isPending}
               onSave={(v) => addTps.mutate([v])} />
           </div>
           <details className="rounded-xl border border-dashed border-border p-3">
@@ -161,7 +180,8 @@ export function TpManager() {
 
 const IKTP_HINT = "Masukkan satu indikator pada setiap poin. Semua poin harus terisi dan akan tetap terpisah di RPM.";
 
-type TpValue = { code: string; description: string; indicators: string[] };
+type TpValue = { code: string; description: string; indicators: string[]; semester: string };
+const SEM_ERR = "Kolom semester TP belum ada. Jalankan docs/tp-semester.sql di Supabase SQL Editor.";
 
 /** Editor satu TP: kode, kalimat TP, dan daftar IKTP bernomor (tambah/hapus per poin). */
 function TpEditor({ label, initial, onSave, onDelete, saveLabel = "Simpan", busy }: {
@@ -171,12 +191,15 @@ function TpEditor({ label, initial, onSave, onDelete, saveLabel = "Simpan", busy
   const [code, setCode] = useState(initial.code);
   const [desc, setDesc] = useState(initial.description);
   const [inds, setInds] = useState<string[]>(initial.indicators);
-  const dirty = code !== initial.code || desc !== initial.description || JSON.stringify(inds) !== JSON.stringify(initial.indicators);
+  const [sem, setSem] = useState(initial.semester);
+  const { semesters } = useSemester();
+  const semOptions = Array.from(new Set(["Semester 1", "Semester 2", ...semesters]));
+  const dirty = code !== initial.code || desc !== initial.description || JSON.stringify(inds) !== JSON.stringify(initial.indicators) || sem !== initial.semester;
   const hasEmpty = inds.some((x) => !x.trim());
   const submit = () => {
     if (!desc.trim()) return toast.error("Kalimat TP wajib diisi");
     if (hasEmpty) return toast.error("Semua poin IKTP harus terisi atau hapus poin yang kosong");
-    onSave({ code: code.trim(), description: desc.trim(), indicators: inds.map((x) => x.trim()) });
+    onSave({ code: code.trim(), description: desc.trim(), indicators: inds.map((x) => x.trim()), semester: sem });
   };
   return (
     <div className="space-y-3">
@@ -185,6 +208,13 @@ function TpEditor({ label, initial, onSave, onDelete, saveLabel = "Simpan", busy
         <Input className="w-28" value={code} placeholder="Kode" onChange={(e) => setCode(e.target.value)} aria-label="Kode TP" />
         <div className="flex-1" />
         {onDelete && <Button size="icon" variant="ghost" aria-label="Hapus TP" onClick={onDelete}><Trash2 className="size-4 text-destructive" /></Button>}
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="text-sm font-display font-semibold" htmlFor={`sem-${label}`}>Berlaku untuk</label>
+        <select id={`sem-${label}`} value={sem} onChange={(e) => setSem(e.target.value)} className="rounded-xl border-2 border-border bg-background px-3 py-1.5 text-sm font-semibold">
+          <option value="">Semua semester</option>
+          {semOptions.map((x) => <option key={x} value={x}>{x}</option>)}
+        </select>
       </div>
       <Textarea rows={3} value={desc} placeholder="Tuliskan Tujuan Pembelajaran…" onChange={(e) => setDesc(e.target.value)} aria-label="Tujuan Pembelajaran" />
       {desc.trim() && <p className="text-xs text-muted-foreground"><span className="font-semibold">Kalimat TP:</span> {desc.trim()}</p>}
@@ -208,7 +238,7 @@ function TpEditor({ label, initial, onSave, onDelete, saveLabel = "Simpan", busy
 function TpRow({ o, index, onSave, onDelete }: { o: Objective; index: number; onSave: (v: { id: string } & TpValue) => void; onDelete: () => void }) {
   return (
     <div className="rounded-xl border-2 border-border bg-background p-3">
-      <TpEditor label={`TP ${index + 1}`} initial={{ code: o.code, description: o.description, indicators: o.indicators ?? [] }}
+      <TpEditor label={`TP ${index + 1}`} initial={{ code: o.code, description: o.description, indicators: o.indicators ?? [], semester: o.semester ?? "" }}
         onSave={(v) => onSave({ id: o.id, ...v })} onDelete={onDelete} />
     </div>
   );

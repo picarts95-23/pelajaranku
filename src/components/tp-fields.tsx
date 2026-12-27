@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
+import { useScopedObjectives } from "@/lib/objectives";
 import { validateTpWeights } from "@/lib/tp-recap";
 
 /** Formatif/Sumatif + multi-TP picker with proportional shares, shared by create and edit task forms. */
@@ -11,11 +12,12 @@ export function TpFields({ subject, classId, kind, objectiveId, weights, onKind,
   subject: string; classId?: string | null; kind: string; objectiveId: string; weights: Record<string, number>;
   onKind: (v: string) => void; onChange: (primaryId: string, weights: Record<string, number>) => void;
 }) {
+  const scoped = useScopedObjectives(subject, classId ?? "");
   const { data: objectives = [] } = useQuery({
-    queryKey: ["learning-objectives", subject], enabled: !!subject,
+    queryKey: ["learning-objectives", subject], enabled: !!subject && !classId,
     queryFn: async () => (await supabase.from("learning_objectives").select("id, code, description, class_id").eq("subject", subject).order("sort_order")).data ?? [],
   });
-  const list = objectives.filter((o) => !classId || !o.class_id || o.class_id === classId);
+  const list: { id: string; code: string; description: string }[] = classId ? (scoped.data ?? []) : objectives;
   const selected = Object.keys(weights).length ? Object.keys(weights) : objectiveId ? [objectiveId] : [];
   const current: Record<string, number> = Object.keys(weights).length ? weights : objectiveId ? { [objectiveId]: 100 } : {};
 

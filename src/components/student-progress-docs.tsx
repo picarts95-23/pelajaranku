@@ -1,3 +1,4 @@
+import { useScopedObjectives } from "@/lib/objectives";
 import { useMemo, useState } from "react";
 import { scopeToSemester, useSemester } from "@/lib/semester";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -50,14 +51,7 @@ export function StudentProgressDocs() {
     const selected = classes.find((item) => item.id === classId);
     return Array.from(new Set([...(selected?.subjects ?? []), selected?.subject, ...assignments.map((item) => item.subject)].filter((item): item is string => !!item))).sort();
   }, [classes, classId, assignments]);
-  const { data: objectives = [] } = useQuery({
-    queryKey: ["learning-objectives", subject, classId], enabled: !!classId && !!subject,
-    queryFn: async () => {
-      const { data, error } = await supabase.from("learning_objectives").select("id, code, description, sort_order").eq("subject", subject).or(`class_id.is.null,class_id.eq.${classId}`).order("sort_order");
-      if (error) throw error;
-      return data ?? [];
-    },
-  });
+  const { data: objectives = [] } = useScopedObjectives(subject, classId);
   const { data: attendance = [] } = useQuery({
     queryKey: ["rekap-attendance", classId], enabled: !!classId,
     queryFn: async () => (await supabase.from("attendance").select("student_id, status").eq("class_id", classId)).data ?? [],

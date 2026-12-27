@@ -793,6 +793,7 @@ export type Database = {
           description: string
           id: string
           indicators: string[]
+          semester: string | null
           sort_order: number
           subject: string
           teacher_id: string
@@ -805,6 +806,7 @@ export type Database = {
           description: string
           id?: string
           indicators?: string[]
+          semester?: string | null
           sort_order?: number
           subject: string
           teacher_id: string
@@ -817,6 +819,7 @@ export type Database = {
           description?: string
           id?: string
           indicators?: string[]
+          semester?: string | null
           sort_order?: number
           subject?: string
           teacher_id?: string

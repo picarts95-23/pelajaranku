@@ -1,3 +1,4 @@
+import { useScopedObjectives } from "@/lib/objectives";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -42,14 +43,7 @@ export function TpRecapWorkspace({ classId, subject, className, students }: {
   });
   useEffect(() => { if (savedWeights) setWeights(savedWeights); }, [savedWeights]);
 
-  const { data: objectives = [] } = useQuery({
-    queryKey: ["learning-objectives", subject, classId],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("learning_objectives").select("id, code, description, sort_order").eq("subject", subject).or(`class_id.is.null,class_id.eq.${classId}`).order("sort_order");
-      if (error) throw error;
-      return (data ?? []) as Objective[];
-    },
-  });
+  const { data: objectives = [] } = useScopedObjectives(subject, classId);
   const { data: assignments = [] } = useQuery({
     queryKey: ["tp-assignments", classId, subject],
     queryFn: async () => {

@@ -1,3 +1,4 @@
+import { semesterOk } from "@/lib/objectives";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { BarChart3, ChevronRight, GraduationCap, HeartHandshake, Info, Sparkles } from "lucide-react";
@@ -22,6 +23,12 @@ type Row = {
   final: number | null; description: string; weights: Weights;
 };
 
+function sameClass(all: { id: string; name: string; teacher_id: string }[], a: string, b: string) {
+  if (a === b) return true;
+  const x = all.find((c) => c.id === a), y = all.find((c) => c.id === b);
+  return !!x && !!y && x.name === y.name && x.teacher_id === y.teacher_id;
+}
+
 export function RekapNilaiSiswa({ compact = false }: { compact?: boolean }) {
   const { user } = useAuth();
   const { lang } = useLang();
@@ -30,19 +37,21 @@ export function RekapNilaiSiswa({ compact = false }: { compact?: boolean }) {
     queryFn: async () => {
       const { data: en } = await supabase.from("class_enrollments").select("class_id").eq("student_id", user!.id);
       const classIds = Array.from(new Set((en ?? []).map((e) => e.class_id)));
-      if (!classIds.length) return { classes: [], assignments: [], attendance: [], adab: [], objectives: [], weights: [], attempts: [], progressRecords: [] };
-      const classList = `(${classIds.join(",")})`;
+      if (!classIds.length) return { classes: [], assignments: [], attendance: [], adab: [], objectives: [], allClasses: [], weights: [], attempts: [], progressRecords: [] };
+      const allClasses = ((await (supabase as any).from("classes").select("id, name, teacher_id, semester")).data ?? []) as { id: string; name: string; teacher_id: string; semester: string | null }[];
+      const sibKeys = new Set(allClasses.filter((c) => classIds.includes(c.id)).map((c) => `${c.teacher_id}|${c.name}`));
+      const classList = `(${allClasses.filter((c) => classIds.includes(c.id) || sibKeys.has(`${c.teacher_id}|${c.name}`)).map((c) => c.id).join(",")})`;
       const [classes, assignments, attendance, adab, objectives, weights, attempts, progressRecords] = await Promise.all([
         supabase.from("classes").select("id, name, teacher_id, subjects, subject").in("id", classIds),
         supabase.from("assignments").select("id, class_id, subject, objective_id, objective_weights, assessment_kind, max_score, submissions(student_id, score, status, feedback)").in("class_id", classIds),
         supabase.from("attendance").select("class_id, student_id, status").eq("student_id", user!.id),
         supabase.from("adab_scores").select("class_id, student_id, subject, score").eq("student_id", user!.id),
-        supabase.from("learning_objectives").select("id, class_id, subject, code, description, sort_order").or(`class_id.is.null,class_id.in.${classList}`).order("sort_order"),
+        (async () => { const q = (c: string) => supabase.from("learning_objectives").select(c).or(`class_id.is.null,class_id.in.${classList}`).order("sort_order"); const r: any = await q("id, class_id, subject, code, description, sort_order, semester"); return r.error ? ((await q("id, class_id, subject, code, description, sort_order")) as any) : r; })(),
         supabase.from("grade_weights").select("teacher_id, sumatif, adab, absensi"),
         (supabase as any).from("practice_attempts").select("class_id, subject, score, feedback, created_at").eq("student_id", user!.id).order("created_at", { ascending: false }),
         supabase.from("student_progress_records").select("class_id, subject, student_id, objective_scores, report_description").eq("student_id", user!.id),
       ]);
-      return { classes: classes.data ?? [], assignments: assignments.data ?? [], attendance: attendance.data ?? [], adab: adab.data ?? [], objectives: objectives.data ?? [], weights: weights.data ?? [], attempts: attempts.data ?? [], progressRecords: progressRecords.data ?? [] };
+      return { classes: classes.data ?? [], assignments: assignments.data ?? [], attendance: attendance.data ?? [], adab: adab.data ?? [], objectives: objectives.data ?? [], allClasses, weights: weights.data ?? [], attempts: attempts.data ?? [], progressRecords: progressRecords.data ?? [] };
     },
   });
 
@@ -56,7 +65,7 @@ export function RekapNilaiSiswa({ compact = false }: { compact?: boolean }) {
       ((cls.subjects as string[] | null) ?? []).forEach((s) => { if (s) subjects.add(s); });
       if (cls.subject) subjects.add(cls.subject);
       for (const subject of [...subjects].sort()) {
-        const objectives = (data.objectives as any[]).filter((o) => o.subject === subject && (o.class_id === null || o.class_id === cls.id));
+        const objectives = (data.objectives as any[]).filter((o) => o.subject === subject && (o.class_id === null || sameClass(data.allClasses as any[], o.class_id, cls.id)) && semesterOk(o, ((data.allClasses as any[]).find((c) => c.id === cls.id)?.semester) || "Semester 1"));
         const saved = (data.weights as any[]).find((w) => w.teacher_id === cls.teacher_id);
         const weights: Weights = { sumatif: saved?.sumatif ?? 60, adab: saved?.adab ?? 20, absensi: saved?.absensi ?? 20 };
         const baseRecap = computeTpRecap({
