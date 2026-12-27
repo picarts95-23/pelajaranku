@@ -97,3 +97,24 @@ export function SemesterSwitch() {
     </select>
   );
 }
+
+/** Pilihan semester yang terlihat jelas di bagian atas halaman (TP, rekap nilai, tugas, dll). */
+export function SemesterBar() {
+  const { semester, setSemester, semesters } = useSemester();
+  if (!semesters.length) return null;
+  const next = `Semester ${semesters.length + 1}`;
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border-2 border-border bg-card px-3 py-2" role="group" aria-label="Pilih semester">
+      <span className="font-display text-xs font-bold text-muted-foreground sm:text-sm">📅 Data semester:</span>
+      {semesters.map((s) => (
+        <button key={s} type="button" onClick={() => setSemester(s)} aria-pressed={s === semester}
+          className={`rounded-xl border-2 px-3 py-1 font-display text-xs font-bold sm:text-sm ${s === semester ? "border-primary bg-primary/10 text-primary-ink" : "border-border bg-muted/30 hover:border-primary"}`}>
+          {s}
+        </button>
+      ))}
+      {semesters.length < 2 && (
+        <span className="rounded-xl border-2 border-dashed border-border px-3 py-1 text-xs text-muted-foreground" title="Dibuat oleh guru dengan mulai-semester-2.sql">{next} belum dibuat</span>
+      )}
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-import { SemesterSwitch } from "@/lib/semester";
+import { SemesterBar, SemesterSwitch } from "@/lib/semester";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LogOut, Compass, LayoutDashboard, BookOpen, Users, ScrollText, CalendarCheck,
@@ -230,7 +230,11 @@ export function PageHeader({
 }: {
   title: string; subtitle?: string; actions?: ReactNode;
 }) {
+  const path = useRouterState({ select: (r) => r.location.pathname });
+  const showSemester = SEMESTER_PAGES.some((p) => path === p || path.startsWith(p + "/"));
   return (
+    <>
+    {showSemester && <SemesterBar />}
     <div className="mb-5 grid min-w-0 grid-cols-1 items-start gap-3 sm:mb-6 sm:flex sm:items-end sm:justify-between">
       <div className="min-w-0">
         <h1 className="font-display text-2xl font-bold leading-tight sm:text-3xl">{title}</h1>
@@ -238,8 +242,14 @@ export function PageHeader({
       </div>
       {actions && <div className="flex min-w-0 flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">{actions}</div>}
     </div>
+    </>
   );
 }
+
+const SEMESTER_PAGES = [
+  "/guru/jurnal", "/guru/rekap", "/guru/kelas", "/guru/mapel", "/guru/tugas", "/guru/presensi", "/guru/mutabaah", "/guru/rpp", "/guru/siswa",
+  "/guru/bank-soal", "/guru/pengumuman", "/guru/event", "/guru/gamifikasi", "/siswa/tugas", "/siswa/nilai", "/siswa/mutabaah", "/siswa/mapel", "/siswa/event", "/siswa/pengumuman",
+];
 
 export function EmptyState({ message }: { message: string }) {
   return (
