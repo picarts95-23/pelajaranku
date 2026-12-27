@@ -31,7 +31,7 @@ export function TpManager() {
   const [drafts, setDrafts] = useState<{ code: string; description: string }[]>([]);
 
   const { data: classes = [] } = useQuery({
-    queryKey: ["classes-list", user?.id, semester], enabled: !!user,
+    queryKey: ["tp-classes", user?.id, semester], enabled: !!user,
     queryFn: async () => (await scopeToSemester(supabase.from("classes").select("id, name, subjects, subject"), classIds, "id").order("name")).data ?? [],
   });
   const { data: tpSubjects = [] } = useQuery({
@@ -49,7 +49,7 @@ export function TpManager() {
   const activeClass = classes.find((c) => c.id === classId);
 
   const { data: objectives = [] } = useQuery({
-    queryKey: ["learning-objectives", subject, classId], enabled: !!subject && !!classId,
+    queryKey: ["learning-objectives", "tp-manager", subject, classId], enabled: !!subject && !!classId,
     queryFn: async () => {
       const q = (cols: string) => supabase.from("learning_objectives").select(cols).eq("subject", subject).or(`class_id.is.null,class_id.eq.${classId}`).order("sort_order");
       let res: any = await q("id, code, description, sort_order, class_id, indicators");
@@ -124,7 +124,7 @@ export function TpManager() {
         <section className="space-y-3 rounded-2xl border-2 border-border bg-card p-4">
           <h2 className="font-display text-lg font-bold">Tujuan Pembelajaran · {subject}</h2>
           <div className="space-y-2">
-            {objectives.map((o, i) => <TpRow key={o.id + o.code + o.description + o.indicators.join("|")} o={o} index={i} onSave={(v) => updateTp.mutate(v)} onDelete={() => { if (window.confirm(`Hapus ${o.code}? Tugas yang terhubung ke TP ini akan kehilangan tautannya.`)) deleteTp.mutate(o.id); }} />)}
+            {objectives.map((o, i) => <TpRow key={o.id + o.code + o.description + (o.indicators ?? []).join("|")} o={o} index={i} onSave={(v) => updateTp.mutate(v)} onDelete={() => { if (window.confirm(`Hapus ${o.code}? Tugas yang terhubung ke TP ini akan kehilangan tautannya.`)) deleteTp.mutate(o.id); }} />)}
             {!objectives.length && <p className="text-sm text-muted-foreground">Belum ada TP. Tambahkan manual atau buat draft dengan AI.</p>}
           </div>
           <div className="rounded-xl border-2 border-dashed border-border p-3">
@@ -208,7 +208,7 @@ function TpEditor({ label, initial, onSave, onDelete, saveLabel = "Simpan", busy
 function TpRow({ o, index, onSave, onDelete }: { o: Objective; index: number; onSave: (v: { id: string } & TpValue) => void; onDelete: () => void }) {
   return (
     <div className="rounded-xl border-2 border-border bg-background p-3">
-      <TpEditor label={`TP ${index + 1}`} initial={{ code: o.code, description: o.description, indicators: o.indicators }}
+      <TpEditor label={`TP ${index + 1}`} initial={{ code: o.code, description: o.description, indicators: o.indicators ?? [] }}
         onSave={(v) => onSave({ id: o.id, ...v })} onDelete={onDelete} />
     </div>
   );
