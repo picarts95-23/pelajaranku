@@ -100,3 +100,20 @@ export function useTicker(ms: number, active: boolean, fn: () => void) {
 
 export const useMemoPick = (pool: Q[], n: number) => useMemo(() => pick(pool, n), []); // eslint-disable-line react-hooks/exhaustive-deps
 export { useState };
+
+/* ---------- Suara sederhana (WebAudio), dapat dimatikan ---------- */
+let actx: AudioContext | null = null;
+export const isMuted = () => { try { return localStorage.getItem("pelajaranku:mute") === "1"; } catch { return false; } };
+export const setMuted = (v: boolean) => { try { localStorage.setItem("pelajaranku:mute", v ? "1" : "0"); } catch { /* ignore */ } };
+export function beep(freq: number, dur = 0.12, type: OscillatorType = "sine") {
+  try {
+    if (isMuted()) return;
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    actx ??= new AC();
+    const o = actx.createOscillator(); const g = actx.createGain();
+    o.type = type; o.frequency.value = freq; g.gain.value = 0.05;
+    o.connect(g); g.connect(actx.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur); o.stop(actx.currentTime + dur);
+  } catch { /* ignore */ }
+}
+export const sfx = { good: () => { beep(660, 0.1); setTimeout(() => beep(880, 0.12), 90); }, bad: () => beep(160, 0.25, "sawtooth"), tick: () => beep(520, 0.05, "square") };

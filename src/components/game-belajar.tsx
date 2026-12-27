@@ -8,28 +8,32 @@ import { DIFF_LABEL, SUBJECT_LIST, poolFor, type GameSubject } from "@/content/g
 import { useAuth } from "@/lib/auth-context";
 import { BADGE_TIERS, MEDAL, fetchLeaderboard, fetchMyBadges, fetchMyStats, submitScore, tierFor } from "@/lib/game-api";
 import { cn } from "@/lib/utils";
+import { isMuted, setMuted } from "./game/common";
 import type { Config, Finish, GameProps } from "./game/common";
 import { Jalur } from "./game/jalur";
-import { BenarSalah, Balap, Kilat, Monster } from "./game/modes1";
-import { Kategori, Pasangan, Susun, TebakKata, Ular } from "./game/modes2";
+import { BenarSalah, Kilat, Monster } from "./game/modes1";
+import { Kategori, Pasangan, TebakKata } from "./game/modes2";
+import { BalapPoki, Flashcard, SusunKata, UlarPoki } from "./game/poki";
 
-type GameDef = { id: string; name: string; desc: string; emoji: string; gradient: string; needs: "mc" | "pairs" | "sorts" | "scrambles"; mc?: boolean };
+type GameDef = { id: string; name: string; desc: string; emoji: string; gradient: string; needs: "mc" | "pairs" | "sorts" | "scrambles" | "words" | "cards" };
 const GAMES: GameDef[] = [
   { id: "jalur", name: "Jalur Belajar", desc: "Jalur 20 level ala Duolingo: 3 nyawa, bintang, dan level terkunci yang terbuka satu per satu.", emoji: "🗺️", gradient: "from-emerald-500 to-teal-600", needs: "mc" },
   { id: "kilat", name: "Kuis Kilat", desc: "Jawab cepat sebelum waktu habis. Makin beruntun, makin tinggi poin.", emoji: "⚡", gradient: "from-amber-400 to-orange-500", needs: "mc" },
   { id: "monster", name: "Duel Monster", desc: "Kalahkan 3 monster dengan jawaban benar. Combo menambah serangan!", emoji: "🐲", gradient: "from-fuchsia-500 to-purple-600", needs: "mc" },
-  { id: "balap", name: "Balapan", desc: "Jawab benar untuk memajukan mobilmu dan menyalip lawan sampai garis finis.", emoji: "🏎️", gradient: "from-rose-500 to-red-600", needs: "mc" },
-  { id: "ular", name: "Ular Pintar", desc: "Snake: makan huruf jawaban yang benar, hindari dinding dan badanmu sendiri.", emoji: "🐍", gradient: "from-lime-500 to-green-600", needs: "mc" },
+  { id: "balap", name: "Balapan", desc: "Geser jalur untuk melewati gerbang jawaban benar, hindari rintangan 🚧 dan kumpulkan ⭐. Makin cepat makin seru!", emoji: "🏎️", gradient: "from-rose-500 to-red-600", needs: "mc" },
+  { id: "ular", name: "Ular Pintar (Snake)", desc: "Snake sungguhan: gerakkan ular, makan bola jawaban yang benar, hindari dinding dan badanmu sendiri.", emoji: "🐍", gradient: "from-lime-500 to-green-600", needs: "mc" },
   { id: "benarsalah", name: "Benar atau Salah", desc: "45 detik: tebak pernyataan benar atau salah sebanyak mungkin.", emoji: "✅", gradient: "from-sky-500 to-blue-600", needs: "mc" },
   { id: "tebakkata", name: "Tebak Kata", desc: "Tebak istilah rahasia dalam 6 kesempatan, huruf hijau berarti tepat.", emoji: "🔤", gradient: "from-indigo-500 to-violet-600", needs: "scrambles" },
   { id: "pasangan", name: "Kartu Pasangan", desc: "Balik kartu dan cocokkan istilah dengan contohnya.", emoji: "🃏", gradient: "from-cyan-500 to-sky-600", needs: "pairs" },
   { id: "kategori", name: "Tangkap Kategori", desc: "Masukkan tiap contoh ke kategori yang tepat secepat mungkin.", emoji: "🧺", gradient: "from-pink-500 to-rose-600", needs: "sorts" },
-  { id: "susun", name: "Susun Huruf", desc: "Urutkan huruf acak menjadi istilah yang benar.", emoji: "🔠", gradient: "from-yellow-500 to-amber-600", needs: "scrambles" },
+  { id: "susunkata", name: "Susun Kata", desc: "Geser jari di roda huruf untuk merangkai sinonim, antonim, dan istilah dari petunjuk.", emoji: "🔠", gradient: "from-yellow-500 to-amber-600", needs: "words" },
+  { id: "flashcard", name: "Flashcard", desc: "Kartu geser: kanan jika sudah tahu, kiri jika belum. Kartu sulit muncul lagi.", emoji: "🗂️", gradient: "from-teal-500 to-cyan-600", needs: "cards" },
 ];
 const MC_ONLY = new Set(["jalur", "kilat", "monster", "balap", "ular", "benarsalah"]);
+const ARCADE = new Set(["balap", "ular", "susunkata", "flashcard"]);
 const RENDER: Record<string, ComponentType<GameProps & { progress?: Record<number, number> }>> = {
-  jalur: Jalur, kilat: Kilat, monster: Monster, balap: Balap, ular: Ular, benarsalah: BenarSalah,
-  tebakkata: TebakKata, pasangan: Pasangan, kategori: Kategori, susun: Susun,
+  jalur: Jalur, kilat: Kilat, monster: Monster, balap: BalapPoki, ular: UlarPoki, benarsalah: BenarSalah,
+  tebakkata: TebakKata, pasangan: Pasangan, kategori: Kategori, susunkata: SusunKata, flashcard: Flashcard,
 };
 
 const LOCAL = "pelajaranku:game-path:";
@@ -44,6 +48,7 @@ export function GameBelajar() {
   const [diff, setDiff] = useState(0);
   const [game, setGame] = useState<string | null>(null);
   const [round, setRound] = useState(0);
+  const [mute, setMute] = useState(isMuted());
   const [local, setLocal] = useState<Record<string, Record<number, number>>>(() => (user ? loadLocal(user.id) : {}));
   const isStudent = role === "siswa";
 
@@ -82,7 +87,7 @@ export function GameBelajar() {
         <div className="flex items-center justify-between gap-2">
           <Button size="sm" variant="ghost" onClick={() => setGame(null)}><ArrowLeft className="size-4" /> Menu</Button>
           <span className="truncate text-sm font-semibold">{def.emoji} {def.name} · {subject.emoji} {subject.label}</span>
-          {game !== "jalur" && <Button size="sm" variant="outline" onClick={() => setRound((r) => r + 1)}><RotateCcw className="size-4" /> Ulang</Button>}
+          <div className="flex gap-1"><Button size="sm" variant="ghost" aria-label="Suara" onClick={() => { setMuted(!mute); setMute(!mute); }}>{mute ? "🔇" : "🔊"}</Button>{game !== "jalur" && <Button size="sm" variant="outline" onClick={() => setRound((r) => r + 1)}><RotateCcw className="size-4" /> Ulang</Button>}</div>
         </div>
         <Comp key={round} cfg={cfg} onFinish={finish} onExit={() => setGame(null)} progress={progress} />
       </div>
@@ -156,7 +161,8 @@ export function GameBelajar() {
                     <span className="text-4xl drop-shadow">{g.emoji}</span>
                     <div className="font-display text-lg font-bold">{g.name}</div>
                     {g.id === "jalur" && <span className="ml-auto rounded-full bg-white/25 px-2 py-0.5 text-xs font-bold">{lvl}/20 level</span>}
-                    {MC_ONLY.has(g.id) && g.id !== "jalur" && <span className="ml-auto rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold">materi & tingkat</span>}
+                    {ARCADE.has(g.id) && <span className="ml-auto rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold">ARCADE</span>}
+                    {MC_ONLY.has(g.id) && g.id !== "jalur" && !ARCADE.has(g.id) && <span className="ml-auto rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold">materi & tingkat</span>}
                   </div>
                   <p className="px-4 py-3 text-xs text-muted-foreground sm:text-sm">{n ? g.desc : "Belum ada konten untuk mapel ini."}</p>
                 </button>

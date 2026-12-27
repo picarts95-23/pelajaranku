@@ -1,5 +1,7 @@
 // Bank soal bertingkat untuk Game: setiap soal punya materi/BAB (t) dan tingkat kesulitan (d: 1 mudah, 2 sedang, 3 sulit).
 import { TAJWID, BINDO, HIJAIYAH, type Pair, type Sortable, type Scramble } from "./bank";
+import { BAB_QUESTIONS, BAB_TOPICS } from "./bab";
+import { CARDS, VOCAB_TOPICS, vocabQuestions, vocabWords, type Card } from "./vocab";
 
 export type Diff = 1 | 2 | 3;
 export type Q = { q: string; o: string[]; a: number; t: string; d: Diff };
@@ -7,6 +9,8 @@ export type Topic = { id: string; label: string };
 export type GameSubject = {
   id: string; label: string; emoji: string; gradient: string;
   topics: Topic[]; mc: Q[]; pairs: Pair[]; sorts: Sortable[]; scrambles: Scramble[];
+  /** Kartu kosakata (Flashcard) dan kata teka-teki (Susun Kata); materi = id topik. */
+  cards: Card[]; words: { word: string; hint: string; t: string }[];
 };
 
 export const DIFF_LABEL: Record<number, string> = { 0: "Semua tingkat", 1: "Mudah", 2: "Sedang", 3: "Sulit" };
@@ -190,21 +194,26 @@ const quranMc: Q[] = [
   x("adab", 2, "Sebaik-baik kalian ialah yang ...", "Belajar Al-Qur'an dan mengajarkannya", "Paling kaya", "Paling cepat membaca", "Paling keras suaranya"),
 ];
 
+const pairCards = (pairs: Pair[]): Card[] => pairs.map((p, i) => ({ t: "umum", f: p[0], b: p[1], d: (i % 3 + 1) as Diff }));
+
 export const SUBJECT_LIST: GameSubject[] = [
   {
     id: "tajwid", label: "Tajwid & Tahsin", emoji: "📖", gradient: "from-emerald-500 to-teal-600",
     topics: [{ id: "nun", label: "Nun sukun & tanwin" }, { id: "mim", label: "Mim sukun" }, { id: "mad", label: "Hukum mad" }, { id: "sifat", label: "Sifat huruf, tebal & tipis" }, { id: "makhraj", label: "Makhraj huruf" }, { id: "umum", label: "Waqaf & umum" }],
     mc: [...tajwidOld, ...tajwidNew], pairs: TAJWID.pairs, sorts: TAJWID.sorts, scrambles: TAJWID.scrambles,
+    cards: pairCards(TAJWID.pairs), words: TAJWID.scrambles.map((w) => ({ ...w, t: "umum" })),
   },
   {
     id: "bindo", label: "Bahasa Indonesia", emoji: "✍️", gradient: "from-sky-500 to-indigo-600",
-    topics: [{ id: "ejaan", label: "Ejaan & tanda baca" }, { id: "morfologi", label: "Imbuhan" }, { id: "kalimat", label: "Kalimat & jenis kata" }, { id: "kosakata", label: "Kosakata & peribahasa" }, { id: "majas", label: "Majas" }, { id: "prosa", label: "Cerpen & unsur intrinsik" }, { id: "puisi", label: "Puisi & pantun" }, { id: "paragraf", label: "Paragraf" }, { id: "teks", label: "Jenis teks" }],
-    mc: [...bindoOld, ...bindoNew], pairs: BINDO.pairs, sorts: BINDO.sorts, scrambles: BINDO.scrambles,
+    topics: [...BAB_TOPICS, ...VOCAB_TOPICS.map((v) => ({ id: v.id, label: `Kosakata · ${v.label}` })), { id: "ejaan", label: "Ejaan & tanda baca" }, { id: "morfologi", label: "Imbuhan" }, { id: "kalimat", label: "Kalimat & jenis kata" }, { id: "kosakata", label: "Kosakata & peribahasa" }, { id: "majas", label: "Majas" }, { id: "prosa", label: "Cerpen & unsur intrinsik" }, { id: "puisi", label: "Puisi & pantun" }, { id: "paragraf", label: "Paragraf" }, { id: "teks", label: "Jenis teks" }],
+    mc: [...bindoOld, ...bindoNew, ...BAB_QUESTIONS, ...vocabQuestions()], pairs: BINDO.pairs, sorts: BINDO.sorts, scrambles: BINDO.scrambles,
+    cards: CARDS, words: [...vocabWords(), ...BINDO.scrambles.filter((w) => /^[A-Z]{4,8}$/.test(w.word)).map((w) => ({ ...w, t: "istilah" }))],
   },
   {
     id: "hijaiyah", label: "Hijaiyah & Makhraj", emoji: "🕌", gradient: "from-amber-500 to-orange-600",
     topics: [{ id: "huruf", label: "Bentuk & titik huruf" }, { id: "harakat", label: "Harakat & tanda baca" }, { id: "makhraj", label: "Makhraj" }, { id: "sifat", label: "Sifat huruf" }],
     mc: [...hijaiyahOld, ...hijaiyahNew], pairs: HIJAIYAH.pairs, sorts: HIJAIYAH.sorts, scrambles: HIJAIYAH.scrambles,
+    cards: pairCards(HIJAIYAH.pairs), words: HIJAIYAH.scrambles.map((w) => ({ ...w, t: "umum" })),
   },
   {
     id: "quran", label: "Halaqoh Qur'an", emoji: "🌙", gradient: "from-violet-500 to-fuchsia-600",
@@ -216,11 +225,17 @@ export const SUBJECT_LIST: GameSubject[] = [
       ["Al-An'am", 0], ["Al-A'raf", 0], ["Yunus", 0], ["Hud", 0], ["Yusuf", 0], ["Ibrahim", 0], ["Al-Isra'", 0], ["Al-Kahf", 0], ["Maryam", 0], ["Thaha", 0],
       ["Al-Baqarah", 1], ["Ali 'Imran", 1], ["An-Nisa'", 1], ["Al-Ma'idah", 1], ["Al-Anfal", 1], ["At-Taubah", 1], ["An-Nur", 1], ["Al-Ahzab", 1], ["Muhammad", 1], ["Al-Hujurat", 1],
     ] }],
+    cards: [], words: [],
     scrambles: [{ word: "MURAJAAH", hint: "Mengulang hafalan" }, { word: "TAHFIDZ", hint: "Menghafal Al-Qur'an" }, { word: "TAHSIN", hint: "Memperbaiki bacaan" }, { word: "TALAQQI", hint: "Belajar langsung dari guru" },
       { word: "HALAQOH", hint: "Majelis belajar melingkar" }, { word: "MUSHAF", hint: "Kumpulan lembaran Al-Qur'an" }, { word: "FATIHAH", hint: "Pembuka Al-Qur'an" }, { word: "ZIYADAH", hint: "Menambah hafalan baru" },
       { word: "TARTIL", hint: "Membaca pelan dan jelas" }, { word: "KAUTSAR", hint: "Surah terpendek" }],
   },
 ];
+
+// Halaqoh Qur'an: kartu & kata dilengkapi setelah daftar dibuat
+const quran = SUBJECT_LIST.find((x) => x.id === "quran")!;
+quran.cards = pairCards(quran.pairs);
+quran.words = quran.scrambles.map((w) => ({ ...w, t: "umum" }));
 
 export const bySubject = (id: string) => SUBJECT_LIST.find((s) => s.id === id) ?? SUBJECT_LIST[0];
 
