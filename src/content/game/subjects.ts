@@ -3,6 +3,7 @@ import { TAJWID, BINDO, HIJAIYAH, type Pair, type Sortable, type Scramble } from
 import { BAB_QUESTIONS, BAB_TOPICS } from "./bab";
 import { SOAL_A } from "./tahsin/latihan-a";
 import { SOAL_B } from "./tahsin/latihan-b";
+import { MODUL_CARDS, MODUL_PAIRS, MODUL_SORTS, MODUL_SCRAMBLES } from "./tajwid-modul";
 import { CARDS, VOCAB_TOPICS, vocabQuestions, vocabWords, type Card } from "./vocab";
 
 export type Diff = 1 | 2 | 3;
@@ -230,9 +231,9 @@ const pairCards = (pairs: Pair[]): Card[] => pairs.map((p, i) => ({ t: "umum", f
 export const SUBJECT_LIST: GameSubject[] = [
   {
     id: "tajwid", label: "Tajwid & Tahsin", emoji: "📖", gradient: "from-emerald-500 to-teal-600",
-    topics: [...MODUL_BAB.map((b) => ({ id: b.id, label: b.label })), { id: "umum", label: "Campuran (istilah & contoh)" }],
-    mc: MODUL_QS, pairs: TAJWID.pairs, sorts: TAJWID.sorts, scrambles: TAJWID.scrambles,
-    cards: pairCards(TAJWID.pairs), words: TAJWID.scrambles.map((w) => ({ ...w, t: "umum" })),
+    topics: [...MODUL_BAB.map((b) => ({ id: b.id, label: b.label }))],
+    mc: MODUL_QS, pairs: MODUL_PAIRS, sorts: MODUL_SORTS, scrambles: MODUL_SCRAMBLES,
+    cards: MODUL_CARDS, words: MODUL_SCRAMBLES,
   },
   {
     id: "bindo", label: "Bahasa Indonesia", emoji: "✍️", gradient: "from-sky-500 to-indigo-600",
