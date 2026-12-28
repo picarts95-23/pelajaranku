@@ -155,7 +155,7 @@ export function Monster({ cfg, onFinish, onExit }: GameProps) {
         <div className={cn("my-2 text-center text-7xl transition", hit === "monster" && "animate-bounce opacity-60", picked === null && "animate-pulse")}>{mon.e}</div>
         <Bar value={hp} max={mon.hp} className="bg-rose-500" />
         <div className="mt-2 flex items-center justify-between text-sm"><span className={cn(hit === "player" && "animate-pulse text-rose-500")}>🧙 Kamu</span><Hearts lives={lives} /><span className="flex items-center gap-1"><Timer className="size-4" />{left}s</span></div>
-        {combo >= 2 && <div className="mt-1 text-center text-xs font-bold text-orange-500">🔥 Benar {combo} kali berturut-turut! Serangan +10</div>}
+        {combo >= 2 && <div className="mt-1 text-center text-xs font-bold text-orange-500">🔥 Combo x{combo}! Serangan +10</div>}
       </Panel>
       <Panel><p className="font-display text-lg font-bold leading-snug"><T s={q.q} /></p></Panel>
       <div className="grid gap-2 sm:grid-cols-2">

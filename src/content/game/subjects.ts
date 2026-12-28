@@ -1,6 +1,8 @@
 // Bank soal bertingkat untuk Game: setiap soal punya materi/BAB (t) dan tingkat kesulitan (d: 1 mudah, 2 sedang, 3 sulit).
 import { TAJWID, BINDO, HIJAIYAH, type Pair, type Sortable, type Scramble } from "./bank";
 import { BAB_QUESTIONS, BAB_TOPICS } from "./bab";
+import { SOAL_A } from "./tahsin/latihan-a";
+import { SOAL_B } from "./tahsin/latihan-b";
 import { CARDS, VOCAB_TOPICS, vocabQuestions, vocabWords, type Card } from "./vocab";
 
 export type Diff = 1 | 2 | 3;
@@ -34,34 +36,34 @@ const hijaiyahOld = tag(HIJAIYAH.mc, [
   ["huruf", 1], ["huruf", 2], ["huruf", 2], ["huruf", 3], ["makhraj", 2], ["makhraj", 1], ["sifat", 1], ["sifat", 1], ["harakat", 2], ["harakat", 1], ["harakat", 1], ["harakat", 1],
 ]);
 
-/** Soal selaras Buku PAI & Budi Pekerti Kemendikbud 2022 (Kelas 7 Bab I & VI, Kelas 8 Bab 1). Soal dibuat sendiri. */
-const tajwidBuku: Q[] = [
-  x("alif-lam", 1, "Alif lam syamsiyah dibaca ...", "Lam tidak dibaca dan melebur ke huruf sesudahnya", "Lam dibaca jelas", "Lam dibaca dengung", "Lam dibaca memantul"),
-  x("alif-lam", 1, "Alif lam qamariyah dibaca ...", "Lam dibaca jelas dan tidak melebur", "Lam tidak dibaca", "Lam dilebur ke huruf sesudahnya", "Lam dibaca panjang 6 harakat"),
-  x("alif-lam", 1, "Jumlah huruf syamsiyah dan huruf qamariyah masing-masing ialah ...", "14 huruf", "10 huruf", "17 huruf", "28 huruf"),
-  x("alif-lam", 2, "Ciri alif lam syamsiyah pada tulisan Arab ialah huruf sesudah alif lam ...", "Bertasydid", "Bertanwin", "Bersukun", "Berharakat kasrah"),
-  x("alif-lam", 2, "Kata اَلشَّمْسُ (asy-syamsu) termasuk alif lam ...", "Syamsiyah", "Qamariyah", "Mad", "Gunnah"),
-  x("alif-lam", 2, "Kata اَلْقَمَرُ (al-qamaru) termasuk alif lam ...", "Qamariyah", "Syamsiyah", "Ikhfa", "Idgham"),
-  x("alif-lam", 2, "Huruf berikut yang termasuk huruf syamsiyah ialah ...", "ش", "ب", "ج", "م"),
-  x("alif-lam", 2, "Huruf berikut yang termasuk huruf qamariyah ialah ...", "ك", "ر", "س", "ن"),
-  x("alif-lam", 3, "Kata اَلنَّاسُ dibaca \"an-nāsu\" karena alif lam bertemu huruf ...", "Nun (syamsiyah)", "Nun (qamariyah)", "Mim (qamariyah)", "Alif (syamsiyah)"),
-  x("alif-lam", 3, "Kata اَلْحَمْدُ dibaca \"al-hamdu\" karena alif lam bertemu huruf ...", "Ha (qamariyah)", "Ha (syamsiyah)", "Dal (syamsiyah)", "Mim (syamsiyah)"),
-  x("gunnah", 1, "Gunnah artinya ...", "Dengung", "Samar", "Pantulan", "Panjang"),
-  x("gunnah", 2, "Huruf yang wajib dibaca dengan gunnah bila bertasydid ialah ...", "Nun dan mim", "Lam dan ra", "Ba dan ta", "Alif dan ya"),
-  x("gunnah", 2, "Gunnah keluar dari ...", "Rongga hidung (khaisyum)", "Tenggorokan", "Bibir", "Ujung lidah"),
-  x("gunnah", 2, "Lama membaca gunnah kira-kira ...", "2 harakat", "4 harakat", "6 harakat", "1 harakat"),
-  x("gunnah", 3, "Kata إِنَّ dibaca dengan ...", "Gunnah pada nun bertasydid", "Qalqalah", "Mad wajib", "Tarqiq"),
-  x("gunnah", 3, "Kata ثُمَّ dibaca dengan ...", "Gunnah pada mim bertasydid", "Izhar syafawi", "Mad asli", "Qalqalah kubra"),
-  x("lamra", 1, "Tafkhim artinya dibaca ...", "Tebal", "Tipis", "Dengung", "Panjang"),
-  x("lamra", 1, "Tarqiq artinya dibaca ...", "Tipis", "Tebal", "Dengung", "Pendek"),
-  x("lamra", 2, "Lam jalalah dibaca tafkhim bila didahului harakat ...", "Fathah atau dhammah", "Kasrah", "Tanwin kasrah", "Sukun setelah kasrah"),
-  x("lamra", 2, "Lam jalalah dibaca tarqiq bila didahului harakat ...", "Kasrah", "Fathah", "Dhammah", "Fathatain"),
-  x("lamra", 2, "Lam jalalah pada سُبْحَانَ اللّٰهِ dibaca ...", "Tafkhim (tebal)", "Tarqiq (tipis)", "Dengung", "Memantul"),
-  x("lamra", 2, "Huruf ra dibaca tafkhim bila berharakat ...", "Fathah atau dhammah", "Kasrah", "Kasratain", "Ya sukun"),
-  x("lamra", 2, "Huruf ra dibaca tarqiq bila berharakat ...", "Kasrah", "Fathah", "Dhammah", "Fathatain"),
-  x("lamra", 3, "Ra pada رِزْقًا dibaca ...", "Tarqiq karena berharakat kasrah", "Tafkhim karena berharakat fathah", "Tafkhim karena sukun", "Gunnah"),
-  x("lamra", 3, "Ra pada قُرْبَةً (ra sukun didahului dhammah) dibaca ...", "Tafkhim", "Tarqiq", "Gunnah", "Ikhfa"),
+/**
+ * Soal Tajwid & Makhraj bersumber dari modul "Tajwid Praktis" (metode Imam Syafi'i): pilihan ganda dan benar/salah
+ * tiap pelajaran, diubah menjadi soal game. Tingkat kesulitan dibagi menurut urutan soal dalam pelajaran.
+ */
+const MODUL_BAB: { id: string; label: string }[] = [
+  { id: "p1", label: "I. Isti'adzah, basmalah & cara membaca" },
+  { id: "p2", label: "II. Makharijul huruf (makhraj)" },
+  { id: "p3", label: "III. Sifat huruf" },
+  { id: "p4", label: "IV. Nun sukun & tanwin" },
+  { id: "p5", label: "V. Mim sukun" },
+  { id: "p6", label: "VI. Idgham" },
+  { id: "p7", label: "VII. Hukum mad" },
+  { id: "p8", label: "VIII. Hukum bacaan ra" },
 ];
+const modulQuestions = (): Q[] => {
+  const all: Record<string, any[]> = { ...SOAL_A, ...SOAL_B };
+  const out: Q[] = [];
+  for (const bab of MODUL_BAB) {
+    const items = (all[bab.id] ?? []).filter((m) => m.k === "pg" || m.k === "bs");
+    items.forEach((m, i) => {
+      const d = (i < items.length / 3 ? 1 : i < (items.length * 2) / 3 ? 2 : 3) as Diff;
+      if (m.k === "pg") out.push({ q: m.q, o: m.o, a: m.a, t: bab.id, d });
+      else out.push({ q: `Benar atau salah? ${m.q}`, o: ["Benar", "Salah"], a: m.a ? 0 : 1, t: bab.id, d });
+    });
+  }
+  return out;
+};
+const MODUL_QS = modulQuestions();
 
 const tajwidNew: Q[] = [
   x("nun", 1, "Huruf izhar halqi ialah ...", "ء ه ع ح غ خ", "ل ر", "ي ر م ل و ن", "ب"),
@@ -228,8 +230,8 @@ const pairCards = (pairs: Pair[]): Card[] => pairs.map((p, i) => ({ t: "umum", f
 export const SUBJECT_LIST: GameSubject[] = [
   {
     id: "tajwid", label: "Tajwid & Tahsin", emoji: "📖", gradient: "from-emerald-500 to-teal-600",
-    topics: [{ id: "alif-lam", label: "Alif lam syamsiyah & qamariyah (Kelas 7 Bab I)" }, { id: "gunnah", label: "Gunnah (Kelas 7 Bab VI)" }, { id: "lamra", label: "Lam jalalah & ra: tafkhim–tarqiq (Kelas 8 Bab 1)" }, { id: "nun", label: "Nun sukun & tanwin" }, { id: "mim", label: "Mim sukun" }, { id: "mad", label: "Hukum mad" }, { id: "sifat", label: "Sifat huruf, tebal & tipis" }, { id: "makhraj", label: "Makhraj huruf" }, { id: "umum", label: "Waqaf & umum" }],
-    mc: [...tajwidOld, ...tajwidNew, ...tajwidBuku], pairs: TAJWID.pairs, sorts: TAJWID.sorts, scrambles: TAJWID.scrambles,
+    topics: [...MODUL_BAB.map((b) => ({ id: b.id, label: b.label })), { id: "umum", label: "Campuran (istilah & contoh)" }],
+    mc: MODUL_QS, pairs: TAJWID.pairs, sorts: TAJWID.sorts, scrambles: TAJWID.scrambles,
     cards: pairCards(TAJWID.pairs), words: TAJWID.scrambles.map((w) => ({ ...w, t: "umum" })),
   },
   {
@@ -241,7 +243,7 @@ export const SUBJECT_LIST: GameSubject[] = [
   {
     id: "hijaiyah", label: "Hijaiyah & Makhraj", emoji: "🕌", gradient: "from-amber-500 to-orange-600",
     topics: [{ id: "huruf", label: "Bentuk & titik huruf" }, { id: "harakat", label: "Harakat & tanda baca" }, { id: "makhraj", label: "Makhraj" }, { id: "sifat", label: "Sifat huruf" }],
-    mc: [...hijaiyahOld, ...hijaiyahNew], pairs: HIJAIYAH.pairs, sorts: HIJAIYAH.sorts, scrambles: HIJAIYAH.scrambles,
+    mc: [...[...hijaiyahOld, ...hijaiyahNew].filter((m) => m.t !== "makhraj" && m.t !== "sifat"), ...MODUL_QS.filter((m) => m.t === "p2" || m.t === "p3").map((m) => ({ ...m, t: m.t === "p2" ? "makhraj" : "sifat" }))], pairs: HIJAIYAH.pairs, sorts: HIJAIYAH.sorts, scrambles: HIJAIYAH.scrambles,
     cards: pairCards(HIJAIYAH.pairs), words: HIJAIYAH.scrambles.map((w) => ({ ...w, t: "umum" })),
   },
   {

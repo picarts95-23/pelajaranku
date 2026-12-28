@@ -54,7 +54,7 @@ function SiswaBadgePage() {
       <PageHeader title={t("navBadges")} subtitle={lang === "id" ? "Koleksi lencana yang sudah kamu raih" : "Your earned achievements"} />
 
       <section className="mb-5 rounded-2xl border-2 border-amber-400/50 bg-amber-400/5 p-4">
-        <div className="mb-3 flex items-center justify-between"><h2 className="font-display text-lg font-bold">🎮 Lencana Game</h2><span className="font-display font-bold text-amber-700 dark:text-amber-300">{gamePoints} poin game</span></div>
+        <div className="mb-3 flex items-center justify-between"><h2 className="font-display text-lg font-bold">🎮 Badge Game</h2><span className="font-display font-bold text-amber-700 dark:text-amber-300">{gamePoints} poin game</span></div>
         <div className="flex flex-wrap gap-2">
           {gameBadges.map((b) => <div key={b.subject} className="rounded-2xl border-2 border-fuchsia-400 bg-fuchsia-400/10 px-3 py-2 text-center"><div className="text-3xl">{MEDAL[b.rank]}</div><div className="text-xs font-bold">Peringkat {b.rank}</div><div className="text-[10px] text-muted-foreground">{subjLabel(b.subject)}</div></div>)}
           {BADGE_TIERS.map((t) => { const ok = gamePoints >= t.min; return <div key={t.name} className={`rounded-2xl border-2 px-3 py-2 text-center ${ok ? "border-amber-400 bg-amber-400/10" : "border-border opacity-50 grayscale"}`}><div className="text-3xl">{t.icon}</div><div className="text-xs font-bold">{t.name}</div><div className="text-[10px] text-muted-foreground">{t.min} poin</div></div>; })}
