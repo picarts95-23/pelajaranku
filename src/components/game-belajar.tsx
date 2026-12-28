@@ -19,8 +19,8 @@ import { Bar } from "./game/common";
 
 type GameDef = { id: string; name: string; desc: string; emoji: string; gradient: string; needs: "mc" | "pairs" | "sorts" | "scrambles" | "words" | "cards"; unlock: number; bindoOnly?: boolean };
 const GAMES: GameDef[] = [
-  { id: "jalur", name: "Jalur Belajar", desc: "Jalur 20 level ala Duolingo: 3 nyawa, bintang, dan level yang terbuka satu per satu.", emoji: "🗺️", gradient: "from-emerald-500 to-teal-600", needs: "mc", unlock: 1 },
-  { id: "flashcard", name: "Flashcard", desc: "Kartu geser: kanan jika sudah tahu, kiri jika belum. Kartu sulit muncul lagi.", emoji: "🗂️", gradient: "from-teal-500 to-cyan-600", needs: "cards", unlock: 1 },
+  { id: "jalur", name: "Jalur Belajar", desc: "Jalur 20 tingkat: 3 nyawa, bintang, dan tingkat yang terbuka satu per satu.", emoji: "🗺️", gradient: "from-emerald-500 to-teal-600", needs: "mc", unlock: 1 },
+  { id: "flashcard", name: "Kartu Hafalan", desc: "Kartu geser: kanan jika sudah tahu, kiri jika belum. Kartu sulit muncul lagi.", emoji: "🗂️", gradient: "from-teal-500 to-cyan-600", needs: "cards", unlock: 1 },
   { id: "kilat", name: "Kuis Kilat", desc: "Jawab cepat sebelum waktu habis. Makin beruntun, makin tinggi poin.", emoji: "⚡", gradient: "from-amber-400 to-orange-500", needs: "mc", unlock: 2 },
   { id: "pasangan", name: "Kartu Pasangan", desc: "Balik kartu dan cocokkan istilah dengan contohnya.", emoji: "🃏", gradient: "from-cyan-500 to-sky-600", needs: "pairs", unlock: 3 },
   { id: "lompat", name: "Lompat Batu", desc: "Bantu katak menyeberang sungai dengan memilih batu teratai berisi jawaban benar. Santai, tanpa batas waktu.", emoji: "🐸", gradient: "from-green-500 to-emerald-600", needs: "mc", unlock: 4 },
@@ -28,7 +28,7 @@ const GAMES: GameDef[] = [
   { id: "tebakkata", name: "Tebak Kata", desc: "Tebak istilah rahasia dalam 6 kesempatan, huruf hijau berarti tepat.", emoji: "🔤", gradient: "from-indigo-500 to-violet-600", needs: "scrambles", unlock: 6 },
   { id: "peribahasa", name: "Susun Peribahasa", desc: "Urutkan kata-kata acak menjadi peribahasa yang utuh berdasarkan maknanya.", emoji: "🧩", gradient: "from-orange-500 to-rose-500", needs: "cards", unlock: 7, bindoOnly: true },
   { id: "carikata", name: "Cari Kata", desc: "Temukan jawaban petunjuk yang tersembunyi di kotak huruf.", emoji: "🔎", gradient: "from-sky-500 to-blue-600", needs: "words", unlock: 8 },
-  { id: "monster", name: "Duel Monster", desc: "Kalahkan 3 monster dengan jawaban benar. Combo menambah serangan!", emoji: "🐲", gradient: "from-fuchsia-500 to-purple-600", needs: "mc", unlock: 9 },
+  { id: "monster", name: "Duel Monster", desc: "Kalahkan 3 monster dengan jawaban benar. Jawaban benar berturut-turut menambah serangan!", emoji: "🐲", gradient: "from-fuchsia-500 to-purple-600", needs: "mc", unlock: 9 },
   { id: "kategori", name: "Tangkap Kategori", desc: "Masukkan tiap contoh ke kategori yang tepat secepat mungkin.", emoji: "🧺", gradient: "from-pink-500 to-rose-600", needs: "sorts", unlock: 10 },
   { id: "benarsalah", name: "Benar atau Salah", desc: "45 detik: tebak pernyataan benar atau salah sebanyak mungkin.", emoji: "✅", gradient: "from-sky-500 to-blue-600", needs: "mc", unlock: 10 },
 ];
@@ -104,7 +104,7 @@ export function GameBelajar() {
       <div className="flex items-center gap-2">
         {(["main", "rank"] as const).map((t) => (
           <button key={t} type="button" onClick={() => setTab(t)} className={cn("flex-1 rounded-2xl border-2 border-b-4 px-3 py-2 font-display text-sm font-bold", tab === t ? "border-primary bg-primary/10 text-primary-ink" : "border-border bg-card")}>
-            {t === "main" ? "🎮 Main" : "🏆 Peringkat & Badge"}
+            {t === "main" ? "🎮 Main" : "🏆 Peringkat & Lencana"}
           </button>
         ))}
       </div>
@@ -116,9 +116,9 @@ export function GameBelajar() {
       )}
       {isStudent && (
         <div className="rounded-2xl border-2 border-primary/40 bg-primary/5 px-4 py-3">
-          <div className="flex items-center justify-between font-display font-bold"><span>⭐ Level pemain {lv.level}{lv.max ? " (maks)" : ""}</span><span className="text-xs font-normal text-muted-foreground">{lv.max ? "Semua game terbuka" : `${total}/${lv.to} poin ke level ${lv.level + 1}`}</span></div>
+          <div className="flex items-center justify-between font-display font-bold"><span>⭐ Tingkat pemain {lv.level}{lv.max ? " (maks)" : ""}</span><span className="text-xs font-normal text-muted-foreground">{lv.max ? "Semua permainan terbuka" : `${total}/${lv.to} poin ke tingkat ${lv.level + 1}`}</span></div>
           {!lv.max && <div className="mt-2"><Bar value={total - lv.from} max={(lv.to ?? 1) - lv.from} className="bg-primary" /></div>}
-          {!lv.max && (() => { const nx = GAMES.filter((g) => g.unlock === lv.level + 1); return nx.length ? <p className="mt-1.5 text-xs text-muted-foreground">Level berikutnya membuka: {nx.map((g) => `${g.emoji} ${g.name}`).join(", ")}</p> : null; })()}
+          {!lv.max && (() => { const nx = GAMES.filter((g) => g.unlock === lv.level + 1); return nx.length ? <p className="mt-1.5 text-xs text-muted-foreground">Tingkat berikutnya membuka: {nx.map((g) => `${g.emoji} ${g.name}`).join(", ")}</p> : null; })()}
         </div>
       )}
       {tab === "rank" ? <Rank subjectId={subject.id} setSubject={setSubject} /> : (
@@ -178,7 +178,7 @@ export function GameBelajar() {
                     {ARCADE.has(g.id) && <span className="ml-auto rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold">ARCADE</span>}
                     {MC_ONLY.has(g.id) && g.id !== "jalur" && !ARCADE.has(g.id) && <span className="ml-auto rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold">materi & tingkat</span>}
                   </div>
-                  <p className="px-4 py-3 text-xs text-muted-foreground sm:text-sm">{locked ? `🔒 Terbuka di level pemain ${g.unlock}. Kumpulkan poin game untuk naik level.` : hasContent ? g.desc : "Belum ada konten untuk mapel ini."}</p>
+                  <p className="px-4 py-3 text-xs text-muted-foreground sm:text-sm">{locked ? `🔒 Terbuka di tingkat pemain ${g.unlock}. Kumpulkan poin game untuk naik tingkat.` : hasContent ? g.desc : "Belum ada konten untuk mapel ini."}</p>
                 </button>
               );
             })}
@@ -204,7 +204,7 @@ function Rank({ subjectId, setSubject }: { subjectId: string; setSubject: (s: Ga
   return (
     <div className="grid gap-4">
       <section className="rounded-3xl border-2 border-border bg-card p-4 shadow-card-rpg">
-        <div className="mb-2 font-display font-bold">Badge Game saya</div>
+        <div className="mb-2 font-display font-bold">Lencana Game saya</div>
         <div className="flex flex-wrap gap-2">
           {BADGE_TIERS.map((t) => {
             const earned = total >= t.min;

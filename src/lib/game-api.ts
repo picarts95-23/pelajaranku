@@ -49,7 +49,7 @@ export async function fetchMyStats(userId: string): Promise<{ bySubject: Record<
 }
 
 export const BADGE_TIERS = [
-  { min: 2500, name: "Legenda Game", icon: "👑" },
+  { min: 2500, name: "Legenda Permainan", icon: "👑" },
   { min: 1000, name: "Juara Emas", icon: "🥇" },
   { min: 500, name: "Pemain Perak", icon: "🥈" },
   { min: 100, name: "Pemain Perunggu", icon: "🥉" },
@@ -57,7 +57,7 @@ export const BADGE_TIERS = [
 export const tierFor = (points: number) => BADGE_TIERS.find((t) => points >= t.min) ?? null;
 export const MEDAL = ["", "🥇", "🥈", "🥉"];
 
-/** Level pemain dari total poin game. Tiap level baru membuka game baru. */
+/** Tingkat pemain dari total poin game. Tiap level baru membuka game baru. */
 export const LEVEL_POINTS = [0, 60, 150, 300, 500, 800, 1200, 1700, 2300, 3000];
 export function playerLevel(points: number) {
   let lv = 1;

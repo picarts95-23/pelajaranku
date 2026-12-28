@@ -1,13 +1,13 @@
-import { SemesterBar, SemesterSwitch } from "@/lib/semester";
+import { SemesterBar } from "@/lib/semester";
+import { HeaderSettings } from "@/components/header-settings";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LogOut, Compass, LayoutDashboard, BookOpen, Users, ScrollText, CalendarCheck,
   NotebookPen, CalendarDays, Database, Trophy, Sword, GraduationCap, Award, Menu, X, UserCircle2, History,
-  Library, BarChart3, ArrowLeft, BookOpenCheck, Megaphone, Inbox, HelpCircle, Sparkles, Gamepad2 } from "lucide-react";
+  Library, BarChart3, ArrowLeft, BookOpenCheck, Megaphone, Inbox, HelpCircle, Sparkles, Gamepad2, Home } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { LangToggle } from "@/components/lang-toggle";
 import { AiAssistant } from "@/components/ai-assistant";
 import { useAuth } from "@/lib/auth-context";
 import { useLang, type Key } from "@/lib/i18n";
@@ -107,9 +107,9 @@ export function DashboardShell({
             <Button size="icon" variant="ghost" className="lg:hidden" onClick={() => setOpen((v) => !v)} aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open} aria-controls="dashboard-navigation">
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </Button>
-            <Link to="/" className="flex items-center gap-2">
+            <Link to={accent === "guru" ? "/dashboard/guru" : "/dashboard/siswa"} aria-label="Beranda" title="Beranda" className="flex items-center gap-2">
               <div className="grid size-9 place-items-center rounded-xl bg-gradient-magic shadow-soft">
-                <Compass className="size-4 text-primary-foreground" />
+                <Home className="size-4 text-primary-foreground" />
               </div>
               <span className="hidden font-display text-lg font-bold sm:inline">
                 <span className="text-gradient-magic">Pelajaranku</span>
@@ -117,9 +117,8 @@ export function DashboardShell({
             </Link>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
-            <SemesterSwitch />
-            <LangToggle />
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <HeaderSettings />
             <Link to={accent === "guru" ? "/guru/profil" : "/siswa/profil"} aria-label={lang === "id" ? "Buka profil" : "Open profile"} className="flex items-center gap-3 rounded-2xl border-2 border-border bg-card p-0.5 shadow-soft transition-colors hover:border-foreground/30 md:px-3 md:py-1.5">
               <div className={cn("grid size-8 shrink-0 place-items-center overflow-hidden rounded-xl ring-2 md:size-10", accent === "guru" ? "ring-guru bg-guru/10" : "ring-siswa bg-siswa/10")}>
                 <img src={avatarSrc} alt={profile?.full_name ?? "Avatar"} width={40} height={40} className="size-full object-cover" loading="lazy" />
@@ -131,8 +130,8 @@ export function DashboardShell({
                 <div className="truncate font-display text-sm font-semibold">{profile?.full_name ?? "—"}</div>
               </div>
             </Link>
-            <Button variant="outline" size="sm" onClick={handleLogout}>
-              <LogOut className="size-4" /> <span className="hidden sm:inline">{t("logout")}</span>
+            <Button variant="outline" size="sm" onClick={handleLogout} aria-label={t("logout")} title={t("logout")} className="size-10 shrink-0 rounded-full p-0 md:h-9 md:w-auto md:rounded-xl md:px-3">
+              <LogOut className="size-4" /> <span className="hidden md:inline">{t("logout")}</span>
             </Button>
           </div>
         </div>

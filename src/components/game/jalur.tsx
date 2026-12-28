@@ -28,7 +28,7 @@ export function Jalur({ cfg, onFinish, onExit, progress = {} }: GameProps & { pr
   const totalStars = Object.values(progress).reduce((a, b) => a + b, 0);
 
   if (done) {
-    return <FinishCard title={done.ok ? `Level ${done.level} selesai!` : "Nyawa habis, coba lagi!"} emoji={done.ok ? "🎉" : "💪"} stars={done.ok ? done.stars : 0} points={done.points}
+    return <FinishCard title={done.ok ? `Tingkat ${done.level} selesai!` : "Nyawa habis, coba lagi!"} emoji={done.ok ? "🎉" : "💪"} stars={done.ok ? done.stars : 0} points={done.points}
       lines={[`${done.first}/${done.total} benar di percobaan pertama`]} onDone={() => { setDone(null); setLevel(null); }} />;
   }
   if (level !== null) {
@@ -107,11 +107,11 @@ function Lesson({ cfg, level, onEnd, onQuit }: { cfg: GameProps["cfg"]; level: n
   return (
     <div className="grid gap-3">
       <div className="flex items-center gap-3">
-        <button type="button" onClick={onQuit} className="text-xl text-muted-foreground" aria-label="Keluar dari level">✕</button>
+        <button type="button" onClick={onQuit} className="text-xl text-muted-foreground" aria-label="Keluar dari tingkat">✕</button>
         <div className="flex-1"><Bar value={i} max={queue.length} className="bg-emerald-500" /></div>
         <Hearts lives={lives} />
       </div>
-      <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground"><span>Level {level}</span>{streak > 1 && <span className="text-orange-500">🔥 {streak} beruntun</span>}</div>
+      <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground"><span>Tingkat {level}</span>{streak > 1 && <span className="text-orange-500">🔥 {streak} beruntun</span>}</div>
       <Panel>
         {cur.shown !== null ? (
           <div className="space-y-3">
